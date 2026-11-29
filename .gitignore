@@ -1,0 +1,5 @@
+# 授業・考査の資料（PDF・Word・Excel・PowerPoint）は上げない
+*.pdf
+*.docx
+*.xlsx
+*.pptx
