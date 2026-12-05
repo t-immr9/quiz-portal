@@ -64,5 +64,15 @@ th{background:var(--card)}
 .ro{font-size:14px;color:var(--mut);margin-top:8px;line-height:1.7;min-height:3.4em}
 .ro b{color:var(--fg)}
 
+/* 参考資料(既存のコラムの .source-list と同じ大きさ・余白。色は既存の #9fb6d6 と同じ役割の --mut) */
+.source-list{font-size:.82rem;color:var(--mut);padding-left:1.4em}
+.source-list li{margin-bottom:8px}
+
+/* 札(タップした札の説明が出る。勝手には切りかわらない) */
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.chips button{font:inherit;font-size:14px;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:22px;background:var(--card);color:var(--fg);cursor:pointer}
+.chips button[aria-pressed="true"]{background:var(--a);border-color:var(--a);color:var(--card);font-weight:700}
+.chips button:focus-visible{outline:3px solid var(--a);outline-offset:2px}
+
 @media (max-width:640px){.article{padding:0 16px 72px}.topbar{padding-left:16px;padding-right:16px}.fig{padding:12px 10px}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}

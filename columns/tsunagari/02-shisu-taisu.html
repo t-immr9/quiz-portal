@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>桁違いの世界をコンパクトに読み解く 指数関数と対数関数｜なぜ学ぶ？数学のつながり</title>
+<link rel="stylesheet" href="../../vendor/katex/katex.min.css">
+<link rel="stylesheet" href="motion.css">
+</head>
+<body>
+<div class="topbar"><div class="topbar-inner"><a href="../../">&larr; 数学演習室に戻る</a></div></div>
+<article class="article">
+<div class="article-meta"><span class="pill">なぜ学ぶ？数学のつながり</span><span class="article-date">第2回・数学Ⅱ（指数関数・対数関数）</span></div>
+<h1 class="article-title">桁違いの世界をコンパクトに読み解く<br>指数関数と対数関数の探求旅</h1>
+<p class="article-lead">「2を何回かけたか」を数えるだけで、膨大な計算が楽になり、巨大な地震のエネルギーも手頃な数に収まります。そんな魔法のような道具を、動く図で体験します。</p>
+<div class="article-body">
+
+<h2>1. はじめに</h2>
+<p>この記事は、中学の累乗から出発し、高校数学の核心、そして大学数学や最先端の研究へとつながる旅です。</p>
+<div class="box"><b>この記事で分かること</b><ul><li>「かけ算の回数」から「実数全体」へ指数が広がる仕組み</li><li>なぜかけ算が足し算に化けるのか</li><li>爆発的な変化や桁違いのデータを扱う視点</li><li>オイラーの公式、薬の効き目、データ圧縮、素数の謎へのつながり</li></ul></div>
+
+<h2>2. 大きな数を小さくたたむ？ 歴史のドラマ</h2>
+<p>16〜17世紀の大航海時代、船乗りは星の位置を頼りに進みました。現在地を知るために、天文学者は8桁×8桁もの小数のかけ算を手計算で何百回もこなす必要がありました。1回のミスが遭難につながる時代です。</p>
+<p>この「計算地獄」から人々を救ったのが、スコットランドの領主で数学者のジョン・ネイピアです。20年以上かけて「かけ算を足し算に変えるアイデア」、つまり<b>対数</b>を作りました。その後、ヘンリー・ブリッグスが10を底とする常用対数を完成させ、対数表が広まります。フランスのラプラスは、対数は計算の手間を減らして、天文学者の寿命を倍に延ばした、と称えました。</p>
+<p>対数は、今も身のまわりで使われています。</p>
+<div class="cards"><div><b>地震のマグニチュード</b><br>M が2増えると、エネルギーは約1000倍（\(10^3\) 倍）。</div><div><b>水溶液の pH</b><br>0.01 〜 0.00000000001 の極小の数を「pH 2」「pH 11」のように表す。</div><div><b>音の大きさ（dB）</b><br>聞こえる音の圧力の範囲は、最小と最大で100万倍以上。それを整った目盛りにそろえる。</div></div>
+
+<h2>3. 中学数学からのジャンプ：かけ算の回数を数える冒険</h2>
+<p>中学の累乗では、\(2^3=2\times2\times2=8\) の「2」を<b>底</b>、「3」を<b>指数</b>と呼びました。指数には 1, 2, 3… の自然数だけが入りました。高校では、これを 0、負の数、分数、無理数へ広げます。</p>
+<p>大事なのは、勝手に決めたのではないことです。自然数で成り立っていた指数法則 \(a^m\times a^n=a^{m+n}\) が、<b>広げても壊れないように</b>ルールを決めたのです。</p>
+<ul><li>\(a^0=1\)：\(a^3\div a^3=1\) と \(a^{3-3}=a^0\) を矛盾させないため</li><li>\(a^{-n}=\dfrac{1}{a^n}\)：\(a^3\times a^{-3}=a^0=1\)、つまり逆数にするため</li><li>\(a^{1/n}=\sqrt[n]{a}\)：\((a^{1/2})^2=a\) となるのは、平方根のことだから</li></ul>
+<figure class="fig" id="fig-ext">
+<figcaption>図1　とびとびの点が、なめらかな曲線になる（y = 2ˣ）</figcaption>
+<p class="look"><b>見るところ</b>段階を進めるごとに、点と点のすき間がどう埋まるか</p>
+<p class="guess"><b>予想</b>2⁰、2⁻¹ は、どの高さの点になる？</p>
+<div class="steps" role="group" aria-label="段階"></div>
+<svg viewBox="0 0 360 236" role="img" aria-label="2の累乗の点が、0・マイナス・分数の指数で増えていき、y=2のx乗の曲線になる図"></svg>
+<div class="ro"></div>
+</figure>
+
+<h2>4. 核心：指数と対数は「同じコインの裏表」</h2>
+<p>対数は難しくありません。指数と対数は、同じ関係を「表から見るか、裏から見るか」の違いだけです。</p>
+<div class="fm">\[a^x=M\iff x=\log_aM\]</div>
+<p>\(2^3=8\) なので、「2を何乗したら8か」の答えは3です。これを \(\log_28=3\) と書きます。</p>
+<p><b>なぜかけ算が足し算になるのか。</b>下の図で、指数 p、q を動かしてみてください。かけ算のとき、指数のブロックが「つなぎ足される」のが見えます。</p>
+<figure class="fig" id="fig-mul">
+<figcaption>図2　\(2^p\times2^q=2^{p+q}\)：かけ算は指数の足し算</figcaption>
+<p class="look"><b>見るところ</b>いちばん下の列のブロックの数</p>
+<p class="guess"><b>予想</b>p と q を1ずつ増やすと、かけ算の答えは何倍になる？</p>
+<svg viewBox="0 0 360 206" role="img" aria-label="指数pとqのブロックをつなぐと、かけ算の答えの指数p+qになる図"></svg>
+<div class="ctl"><label>p <input type="range" id="s-p" min="0" max="8" step="1" value="3"></label><label>q <input type="range" id="s-q" min="0" max="8" step="1" value="2"></label></div>
+<div class="ro"></div>
+</figure>
+<p>これを証明してみます。\(p=\log_aM\)（つまり \(M=a^p\)）、\(q=\log_aN\)（つまり \(N=a^q\)）とおくと、\(MN=a^p\times a^q=a^{p+q}\) です。対数に裏返すと \(\log_a(MN)=p+q\) となり、次の式が完成します。</p>
+<div class="fm">\[\log_a(MN)=\log_aM+\log_aN\]</div>
+<p><b>つまずきやすい条件も、グラフで一発です。</b></p>
+<ul><li><b>真数条件</b> \(M>0\)：正の数は何乗しても正だから、真数は必ず正。</li><li><b>底の条件</b> \(a>0,\ a\neq1\)：1は何乗しても1で、変化がないから除く。</li><li><b>不等号の反転</b>：\(a>1\) は右肩上がりで大小が同じ向き、\(0&lt;a&lt;1\) は右肩下がりで逆向き。</li></ul>
+<figure class="fig" id="fig-base">
+<figcaption>図3　底 a を動かす：y = aˣ（青）と y = logₐx（緑）</figcaption>
+<p class="look"><b>見るところ</b>a が 1 をまたぐときの、2本の曲線の向き</p>
+<p class="guess"><b>予想</b>a をどんな値にしても、2本の曲線がいつも通る点はある？</p>
+<svg viewBox="0 0 360 330" role="img" aria-label="底aを変えたときの、y=aのx乗とy=log a xのグラフ"></svg>
+<div class="ctl"><label>底 a <input type="range" id="s-base" min="0.2" max="5" step="0.05" value="2"></label><button type="button" id="p-base">▶ 再生</button></div>
+<div class="ro"></div>
+</figure>
+
+<h2>5. なぜ高校でこれを学ぶのか</h2>
+<p>最大の理由は、現実にある<b>爆発的な変化</b>（倍々で増える）や<b>桁違いの差</b>を、数で扱うためです。感染症の広がり、SNS での拡散、複利による資産の増加は、指数関数的に変化します。一方、人間の五感は対数的です。音や光の感じ方は、刺激が2倍、4倍…と倍になるごとに、同じだけ強くなったように感じます。おおよそ、刺激の対数に比例するのです（ウェーバー・フェヒナーの法則）。対数を使えば、人間の感覚に合った目盛りで自然現象を整理できます。</p>
+<p>もう1つの学びが「条件の監査力」です。たとえば \(t=2^x\) と置いて2次方程式にするとき、<b>\(t>0\)</b> という隠れた制限を忘れてはいけません。対数の方程式では、式変形の前に、真数 \(>0\)、底 \(>0,\ \neq1\) を先に確認します。前提を固めてから計算する。この思考の型が、高校での大切な学びです。</p>
+
+<h2>6. 大学数学への翼</h2>
+<p><b>微分積分学</b>　底として特別な数 \(e\)（ネイピア数、約 2.71828）が登場します。\(e^x\) は微分しても変わりません。変化の割合が自分自身の大きさに等しいので、物理や工学の変化の現象を描く基本になります。</p>
+<div class="fm">\[(e^x)'=e^x\]</div>
+<p><b>線形代数学</b>　数だけでなく行列を指数の肩に乗せた \(e^{At}\)（行列指数関数）を学びます。絡み合った連立微分方程式を解けるので、ロボットの制御や回路の解析に使われます。</p>
+<p><b>複素解析学</b>　指数に虚数 \(i\) を入れると、オイラーの公式が現れ、指数関数と三角関数がつながります（第1回の三角関数とも再会します）。</p>
+<div class="fm">\[e^{i\theta}=\cos\theta+i\sin\theta\]</div>
+<p>さらに、複素数の世界で対数を考えると、角が \(2\pi\) 回るごとに値が増え、答えが無数にある<b>多価関数</b>になります。</p>
+<div class="fm">\[\log z=\ln|z|+i(\theta+2\pi k)\quad(k\text{ は整数})\]</div>
+<p>リーマンは、これを1つの滑らかな曲面として扱うために、複素平面を無限の螺旋階段のように重ねた<b>リーマン面</b>を考えました。原点のまわりを1周すると、1段上のシートへ移るイメージです。</p>
+
+<h2>7. 身の回りの科学と実社会</h2>
+<p><b>薬学・医学（薬物動態学）</b>　薬を飲んだあと、血中濃度は指数関数的に減ります。濃度が半分になるまでの時間が<b>半減期</b>で、医師や薬剤師は、これをもとに「何時間ごとに何mg」という投与計画を立てます。</p>
+<div class="fm">\[C(t)=C_0e^{-k_et}\qquad t_{1/2}=\frac{\ln2}{k_e}\approx\frac{0.693}{k_e}\]</div>
+<figure class="fig" id="fig-half">
+<figcaption>図4　縦軸を対数の目盛りにすると、曲線が一直線に化ける</figcaption>
+<p class="look"><b>見るところ</b>対数の目盛りにしたときの、線の形と傾き</p>
+<p class="guess"><b>予想</b>半減期を長くすると、対数の目盛りの直線の傾きはどうなる？</p>
+<div class="steps" role="group" aria-label="縦軸の目盛り"></div>
+<svg viewBox="0 0 360 216" role="img" aria-label="血中濃度が半減期ごとに半分になるグラフを、ふつうの目盛りと対数の目盛りで見る図"></svg>
+<div class="ctl"><label>半減期 T <input type="range" id="s-half" min="1" max="6" step="0.5" value="3"></label></div>
+<div class="ro"></div>
+</figure>
+<p><b>情報理論</b>　クロード・シャノンは、情報の「あやふやさ」を対数で表しました（エントロピー）。データ圧縮の限界サイズや、通信エラーを防ぐ技術は、底を2とする対数（ビット）の計算がもとです。</p>
+<div class="fm">\[H(X)=-\sum p(x)\log_2p(x)\]</div>
+<p>ほかにも、化学の放射性物質の半減期、環境工学の騒音（dB）や水質（pH）、経済学の複利計算などで使われています。</p>
+
+<h2>8. 今も広がる数学の最前線</h2>
+<p>2, 3, 5, 7, 11, 13… と気まぐれに並ぶ素数は、x までに何個あるのでしょうか。その個数 \(\pi(x)\) を調べると、対数が現れます。これが<b>素数定理</b>です。</p>
+<div class="fm">\[\lim_{x\to\infty}\frac{\pi(x)}{x/\ln x}=1\]</div>
+<p>つまり、数が大きくなるほど、素数の密度は \(\ln x\) に反比例して下がっていきます。もっと精度のよい近似が、対数積分 \(\mathrm{Li}(x)\) です。</p>
+<div class="fm">\[\mathrm{Li}(x)=\int_2^x\frac{dt}{\ln t}\]</div>
+<figure class="fig" id="fig-prime">
+<figcaption>図5　素数の階段（青）に、なめらかな曲線が重なっていく</figcaption>
+<p class="look"><b>見るところ</b>青い階段と、橙・緑の曲線とのずれ</p>
+<p class="guess"><b>予想</b>x を大きくすると、どちらの曲線が階段に近い？</p>
+<svg viewBox="0 0 360 214" role="img" aria-label="x以下の素数の個数の階段と、x/ln x、Li(x) の曲線を比べる図"></svg>
+<div class="ctl"><label>x の範囲 <input type="range" id="s-prime" min="10" max="2000" step="10" value="200"></label><button type="button" id="p-prime">▶ 再生</button></div>
+<div class="ro"></div>
+</figure>
+<p>素数の真の規則性の鍵を握るのが、100年以上解けていない<b>リーマン予想</b>です。ゼータ関数という複素関数のゼロ点の場所を問う予想で、複素対数の性質も深く関わります。現代の研究者は、紙とペンの理論に加えて、Lean のような定理証明支援ソフトや計算機も使い、この問いに挑み続けています。</p>
+
+<h2>9. 難しい用語の言い換え</h2>
+<div class="tw"><table><tr><th>用語</th><th>身近なたとえ</th></tr>
+<tr><td>底</td><td>かけ算のベース（\(2^3\) の 2）。何倍ずつ増えるかの基準</td></tr>
+<tr><td>指数</td><td>かけ算の回数（\(2^3\) の 3）</td></tr>
+<tr><td>真数</td><td>かけ算した結果の数（\(\log_28\) の 8）</td></tr>
+<tr><td>累乗根</td><td>○乗するとその数になる「根っこ」。\(a^{1/n}\) のこと</td></tr>
+<tr><td>漸近線</td><td>どこまで行っても届かない限界の壁</td></tr>
+<tr><td>多価関数</td><td>1つの入力に答えが複数（無数）出てくる関数</td></tr>
+<tr><td>リーマン面</td><td>多価関数をきれいに見るための、無限の螺旋階段</td></tr>
+<tr><td>単調増加／減少</td><td>ずっと右肩上がり／ずっと右肩下がり</td></tr></table></div>
+
+<h2>10. まとめ</h2>
+<ul><li><b>指数の拡張</b>：法則を保ったまま、自然数から実数全体へ広がった。</li><li><b>表裏一体</b>：\(a^x=M\iff x=\log_aM\)。</li><li><b>対数の力</b>：積を和に変え、桁違いの量を人間サイズの目盛りに整える。</li><li><b>広がる応用</b>：薬の半減期、データ圧縮、オイラーの公式、素数定理まで。</li></ul>
+<div class="box"><b>考えてみよう</b><br>① 図2で、p と q をどう選んでも、成り立つ関係は何？<br>② 図3で、底 a を 1 より小さくすると、何が逆になる？<br>③ 図4で、半減期を変えても、対数目盛りで一直線になるのはなぜ？</div>
+<h2>参考資料</h2><ul class="source-list"><li><a href="https://www.ndl.go.jp/math/s1/c8_3.html" target="_blank" rel="noopener noreferrer">国立国会図書館「コラム 対数表 | 江戸の数学」</a></li><li><a href="https://sukyojuku.com/naze-log-hatsumei/" target="_blank" rel="noopener noreferrer">数強塾「対数の発明と対数表の使い方｜計算尺・桁数・誤差を図と9題で解説」</a></li><li><a href="https://www.himawari-math.com/note/exp-logfunction/exp-logfunction1/" target="_blank" rel="noopener noreferrer">ひまわり数学教室「第5章 指数関数・対数関数 1．指数の拡張【スライド】」</a></li><li><a href="https://ja.wikipedia.org/wiki/%E8%A4%87%E7%B4%A0%E5%AF%BE%E6%95%B0%E5%87%BD%E6%95%B0" target="_blank" rel="noopener noreferrer">Wikipedia「複素対数函数」</a></li><li><a href="https://caplicapli.com/multivalued-functions-and-riemann-surfaces/" target="_blank" rel="noopener noreferrer">「多価関数とは何か/リーマン面とその分岐点をわかりやすく解説」</a></li></ul>
+</div>
+<div class="series-nav"><a href="01-sankaku.html">&larr; 前の回へ：波と回転の数学（三角関数）</a><a href="03-data.html">次の回へ：データの整理・分析 &rarr;</a></div>
+<div class="article-footer"><a class="back-link" href="../../">&larr; 数学演習室に戻る</a></div>
+</article>
+<script src="../../vendor/katex/katex.min.js"></script>
+<script src="../../vendor/katex/contrib/auto-render.min.js"></script>
+<script src="motion.js"></script>
+<script>
+(function () {
+'use strict';
+const { S, plot, axes, endLabels, fig, num, nice } = MF;
+MF.math();
+
+/* 図1 指数を広げる(段階:①自然数 ②0とマイナス ③½きざみ ④もっと細かく) */
+fig('fig-ext', {
+  steps: { labels: ['① 1, 2, 3 乗', '② 0 とマイナス', '③ ½ きざみ', '④ もっと細かく'], start: 1 },
+  draw(F) {
+    const st = F.step;
+    const P = plot({ x: [-3.4, 3.4], y: [-0.5, 8.8], box: [34, 10, 316, 196] }), X = P.X, Y = P.Y;
+    let s = axes(P, { x: { step: 1 }, y: { ticks: [2, 4, 6, 8] }, origin: 'O' });
+    if (st >= 4) {
+      s += S.path(S.fn(x => 2 ** x, -3.4, 3.15, 200, P), 'line', 2);
+      for (let k = -27; k <= 24; k++) if (k % 4) s += S.dot(X(k / 8), Y(2 ** (k / 8)), 2.2, 'mut');
+      s += S.label(X(2.55) - 10, Y(2 ** 2.55), 'y ＝ 2ˣ', 'mut', 'end');
+    }
+    if (st >= 3) for (const x of [-2.5, -1.5, -0.5, 0.5, 1.5, 2.5]) s += S.dot(X(x), Y(2 ** x), 4, 'c');
+    if (st >= 2) for (const x of [0, -1, -2, -3]) s += S.dot(X(x), Y(2 ** x), 4.5, 'd');
+    for (const x of [1, 2, 3]) s += S.dot(X(x), Y(2 ** x), 5, 'a');
+    // 名前は、その段階で新しく出た点に付ける(①②では 1, 2, 3 乗にも)
+    if (st <= 2) s += S.label(X(1) + 9, Y(2) + 4, '2¹ ＝ 2', 'a', 'start') + S.label(X(2) + 9, Y(4) + 4, '2² ＝ 4', 'a', 'start') + S.label(X(3) - 9, Y(8) + 4, '2³ ＝ 8', 'a', 'end');
+    if (st === 2) s += S.label(X(0) + 9, Y(1) + 4, '2⁰ ＝ 1', 'd', 'start') + S.label(X(-1) - 6, Y(0.5) - 10, '2⁻¹ ＝ ½', 'd', 'end');
+    if (st === 3) s += S.label(X(0.5) + 8, Y(Math.SQRT2) - 8, '√2 ≈ 1.41', 'c', 'start');
+    const outs = [
+      '指数が 1, 2, 3 の点。1つ右へ進むごとに、高さが2倍になります。',
+      '左へ1つ進むごとに、高さは半分。2⁰ ＝ 1、2⁻¹ ＝ ½、2⁻² ＝ ¼、2⁻³ ＝ ⅛（＝ 0.125）。指数法則を壊さないように決めた値です。',
+      '½ きざみの点。2<sup>1/2</sup> ＝ √2 ≈ <b>1.414</b>（2乗すると2）。2<sup>3/2</sup> ＝ 2√2 ≈ <b>2.828</b>。すき間に、ちょうど「かけ算の半分の回数」の点が入ります。',
+      '⅛ きざみまで細かくすると、点がつながって、なめらかな曲線 y ＝ 2ˣ になります。無理数の指数も、この曲線の上の点として決まります。'
+    ];
+    return { svg: s, out: outs[st - 1] };
+  }
+});
+
+/* 図2 かけ算は指数の足し算 */
+fig('fig-mul', {
+  params: { p: { input: 's-p' }, q: { input: 's-q' } },
+  draw(F) {
+    const p = Math.round(F.p.p), q = Math.round(F.p.q), x0 = 20, bw = 20;
+    const row = (n, y, c, sx) => { let g = ''; for (let i = 0; i < n; i++) g += S.rect(x0 + (sx + i) * bw + 1, y, bw - 3, 20, c, 'rx="4"'); return g; };
+    const P = plot({ x: [0, 16], y: [0, 1], box: [x0, 164, 16 * bw, 0] });
+    let s = S.label(x0, 18, `2 を p 回かける（p ＝ ${p}）`, 'a', 'start') + row(p, 24, 'a', 0)
+      + S.label(x0, 64, `2 を q 回かける（q ＝ ${q}）`, 'd', 'start') + row(q, 70, 'd', 0)
+      + S.label(x0, 110, `かけ算すると、つながる（p＋q ＝ ${p + q}）`, 'c', 'start') + row(p, 116, 'a', 0) + row(q, 116, 'd', p)
+      + axes(P, { x: { step: 2 }, y: false }) + S.text(x0 + 16 * bw, 200, '横：指数（2をかけた回数）', 'mut', 'end');
+    const A = 2 ** p, B = 2 ** q;
+    const out = `2<sup>${p}</sup> ＝ <b>${A}</b>、2<sup>${q}</sup> ＝ <b>${B}</b>　→　${A} × ${B} ＝ <b>${A * B}</b> ＝ 2<sup>${p + q}</sup><br>`
+      + `log₂${A * B} ＝ log₂${A} ＋ log₂${B} ＝ ${p} ＋ ${q} ＝ <b>${p + q}</b>`;
+    return { svg: s, out };
+  }
+});
+
+/* 図3 底 a を動かす */
+fig('fig-base', {
+  params: { a: { input: 's-base' } },
+  play: { param: 'a', button: 'p-base', speed: 0.6, loop: true, rmStep: 0.4 },
+  draw(F) {
+    const a = F.p.a, P = plot({ x: [-4.3, 4.3], y: [-4.3, 4.3], box: [34, 10, 300, 300] }), X = P.X, Y = P.Y;
+    const one = Math.abs(a - 1) < 0.04, lim = v => (Math.abs(v) <= 4.6 ? v : NaN);
+    let s = axes(P, { x: { step: 1 }, y: { step: 1 }, origin: 'O' })
+      + S.line(X(-4.2), Y(-4.2), X(4.2), Y(4.2), 'mut', 1, 'stroke-dasharray="4 4"') + S.label(X(-3.3) + 6, Y(-3.3) + 4, 'y ＝ x', 'mut', 'start');
+    if (one) s += S.label(X(-2.1), Y(3), '底 a ＝ 1 は使えない', 'b', 'middle') + S.label(X(-2.1), Y(3) + 18, '（何乗しても 1）', 'b', 'middle');
+    else {
+      const la = Math.log(a), up = a > 1;
+      s += S.path(S.fn(x => lim(Math.exp(la * x)), -4.3, 4.3, 300, P), 'a', 3)
+        + S.path(S.fn(x => lim(Math.log(x) / la), 0.003, 4.3, 600, P), 'c', 3)
+        + S.dot(X(0), Y(1), 4, 'fg') + S.dot(X(1), Y(0), 4, 'fg');
+      // 名前は、もう1本の曲線と y ＝ x が通らない側に書く。
+      // y ＝ aˣ:x 軸に近づいていく側(a＞1 なら x ＝ −2.5、a＜1 なら x ＝ 2.5)の点の上
+      const xa = up ? -2.5 : 2.5;
+      s += S.label(X(xa), Y(Math.exp(la * xa)) - 9, 'y ＝ aˣ', 'a', 'middle');
+      // y ＝ logₐx:y 軸に近づいていく側(a＞1 なら高さ −2.5、a＜1 なら高さ 2.5)の点の右
+      const yl = up ? -2.5 : 2.5, xl = Math.exp(la * yl);
+      s += S.label(X(xl) + 8, Y(yl) + 5, 'y ＝ logₐx', 'c', 'start');
+    }
+    const out = one ? 'a を 1 から離してみましょう。'
+      : `底 a ＝ <b>${num(a)}</b>　${a > 1 ? 'a ＞ 1：右肩上がり。数が大きいほど対数も大きい（不等号の向きはそのまま）。' : '0 ＜ a ＜ 1：右肩下がり。大小が逆転（不等号の向きが変わる）。'}<br>`
+        + `点線 y ＝ x で折り返すと、2本のグラフが重なります（逆関数）。どちらも (0, 1)、(1, 0) を通ります。例：a<sup>2</sup> ＝ ${num(a * a, 3)}、log<sub>a</sub>${num(a * a, 3)} ＝ 2`;
+    return { svg: s, out };
+  }
+});
+
+/* 図4 半減期:ふつうの目盛りと対数の目盛り。線は y ＝ 2^(−t/T) から計算する */
+fig('fig-half', {
+  params: { T: { input: 's-half' } },
+  steps: { labels: ['ふつうの目盛り', '対数の目盛り'], start: 1 },
+  draw(F) {
+    const T = F.p.T, lg = F.step === 2, tmax = 12.5, box = [52, 16, 258, 160];
+    const P = lg ? plot({ x: [0, tmax], y: [-5.4, 0.25], box }) : plot({ x: [0, tmax], y: [0, 1.08], box });
+    const X = P.X, Y = P.Y;
+    const val = t => (lg ? -t / T : 2 ** (-t / T));                 // 対数の目盛りの高さは log₂(濃度) ＝ −t/T
+    let s = axes(P, {
+      x: { step: 2 }, origin: null, yAt: lg ? -5.4 : 0,
+      y: { ticks: lg ? [[0, '1'], [-1, '1/2'], [-2, '1/4'], [-3, '1/8'], [-4, '1/16']] : [[1, '1'], [0.5, '1/2'], [0.25, '1/4'], [0.125, '1/8']] }
+    });
+    // 半減期ごとの点と、その高さまでの点線
+    for (let k = 0; k * T <= tmax + 1e-9 && k <= 5; k++) {
+      const t = k * T, v = val(t);
+      if (lg && v < -5.4) break;
+      s += S.line(X(0), Y(v), X(t), Y(v), 'line', 1, 'stroke-dasharray="3 3"') + S.dot(X(t), Y(v), 4, 'd');
+    }
+    s += S.path(S.fn(t => { const v = val(t); return lg && v < -5.4 ? NaN : v; }, 0, tmax, 250, P), 'a', 3)
+      + S.label(X(7.2), lg ? Y(-0.55) : Y(0.62), '血中濃度（はじめを 1）', 'a', 'start')
+      + S.text(X(tmax), 210, '横：時間 t（時間）', 'mut', 'end');
+    const out = lg
+      ? `<b>対数の目盛り</b>：1目盛り下がるごとに半分。半減期 T ＝ <b>${num(T, 1)}</b> 時間ごとに1目盛りずつ下がる直線になります。<br>`
+        + `傾き ＝ −1 ÷ T ＝ <b>${num(-1 / T, 3)}</b> 目盛り／時間（log₂(濃度) ＝ −t ÷ ${num(T, 1)}）。半減期が長いほど、傾きはゆるやか。`
+      : `<b>ふつうの目盛り</b>：半減期 T ＝ <b>${num(T, 1)}</b> 時間ごとに、1 → 1/2 → 1/4 → 1/8 … と半分ずつ減る曲線。<br>`
+        + `k ＝ ln2 ÷ T ＝ <b>${num(Math.LN2 / T, 3)}</b>（1時間あたり）。t ＝ ${num(2 * T, 1)} 時間で 1/4、${num(3 * T, 1)} 時間で 1/8。`;
+    return { svg: s, out };
+  }
+});
+
+/* 図5 素数の個数と、x/ln x、Li(x) */
+const sg = v => (v > 0 ? '＋' : '') + num(v, 1);                     // 符号付き(＋1.2、−3.4)
+const NM = 2000, sv = new Uint8Array(NM + 1), pc = new Array(NM + 1).fill(0), li = new Array(NM + 1).fill(0);
+for (let i = 2; i <= NM; i++) { if (!sv[i]) for (let j = i * i; j <= NM; j += i) sv[j] = 1; pc[i] = pc[i - 1] + (sv[i] ? 0 : 1); }
+for (let i = 3; i <= NM; i++) {                                     // Li(x) ＝ ∫₂ˣ dt/ln t を台形の公式で(1 を 10 等分)
+  let a = 0;
+  for (let j = 0; j < 10; j++) { const t0 = i - 1 + j / 10; a += 0.05 * (1 / Math.log(t0) + 1 / Math.log(t0 + 0.1)); }
+  li[i] = li[i - 1] + a;
+}
+fig('fig-prime', {
+  params: { x: { input: 's-prime' } },
+  play: { param: 'x', button: 'p-prime', speed: 150, loop: false, rmStops: [50, 100, 200, 500, 1000, 2000] },
+  draw(F) {
+    const xm = Math.max(10, Math.min(NM, Math.round(F.p.x))), ym = Math.max(pc[xm], li[xm], xm / Math.log(xm)) * 1.12;
+    const P = plot({ x: [0, xm], y: [0, ym], box: [44, 14, 232, 164] }), X = P.X, Y = P.Y;
+    let st = `M${X(2)} ${Y(0)}V${Y(1)}`;
+    for (let i = 3; i <= xm; i++) if (pc[i] !== pc[i - 1]) st += `H${X(i)}V${Y(pc[i])}`;
+    st += `H${X(xm)}`;
+    let b = '', c = '';
+    for (let i = 0; i <= 160; i++) {
+      const x = 2 + (xm - 2) * i / 160, ix = Math.min(xm, Math.round(x));
+      b += (i ? 'L' : 'M') + X(x) + ' ' + Y(x / Math.log(x));
+      c += (i ? 'L' : 'M') + X(x) + ' ' + Y(li[ix]);
+    }
+    const s = axes(P, { x: { step: nice(xm, 4) }, y: { step: nice(ym, 4) }, origin: null })
+      + S.path(b, 'd', 2.5) + S.path(c, 'c', 2.5) + S.path(st, 'a', 2)
+      + endLabels([
+        { y: Y(pc[xm]), text: 'π(x)', c: 'a' },
+        { y: Y(xm / Math.log(xm)), text: 'x / ln x', c: 'd' },
+        { y: Y(li[xm]), text: 'Li(x)', c: 'c' }
+      ], X(xm) + 6, { gap: 16, top: 16, bottom: 176 });
+    const out = `x ＝ <b>${xm}</b>　素数の個数 π(x) ＝ <b>${pc[xm]}</b>　x / ln x ≈ <b>${num(xm / Math.log(xm), 1)}</b>　Li(x) ≈ <b>${num(li[xm], 1)}</b><br>`
+      + `階段とのずれ（曲線 − 階段）：x / ln x は <b>${sg(xm / Math.log(xm) - pc[xm])}</b>、Li(x) は <b>${sg(li[xm] - pc[xm])}</b>。`
+      + (xm >= 140 ? 'x が大きくなるほど、Li(x) のほうが階段にずっと近くなります。' : 'x が小さいうちは、どちらも同じくらいずれています。x を大きくしてみましょう。');
+    return { svg: s, out };
+  }
+});
+})();
+</script>
+</body>
+</html>
