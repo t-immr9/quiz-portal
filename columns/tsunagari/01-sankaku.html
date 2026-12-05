@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>波と回転の数学 中学生でもわかる三角関数の世界｜なぜ学ぶ？数学のつながり</title>
+<link rel="stylesheet" href="../../vendor/katex/katex.min.css">
+<link rel="stylesheet" href="motion.css">
+</head>
+<body>
+<div class="topbar"><div class="topbar-inner"><a href="../../">&larr; 数学演習室に戻る</a></div></div>
+<article class="article">
+<div class="article-meta"><span class="pill">なぜ学ぶ？数学のつながり</span><span class="article-date">第1回・数学Ⅰ・Ⅱ（三角比・三角関数）</span></div>
+<h1 class="article-title">波と回転の数学<br>中学生でもわかる三角関数の世界</h1>
+<p class="article-lead">古代の星の観測から、ノイズキャンセリング、そして今も続く数学者の挑戦まで。動く図をさわりながら、「なぜ高校で三角関数を学ぶのか」をたどります。</p>
+<div class="article-body">
+
+<h2>1. はじめに</h2>
+<p>sin、cos と聞くと、難しい公式がたくさんあって何の役に立つのか分からない、と感じるかもしれません。でも、スマホの通信、ヘッドホンのノイズキャンセリング、音楽データ、ゲームの3Dグラフィックの裏側では、三角関数が働いています。</p>
+<div class="box"><b>この記事で分かること</b><ul><li>三角関数が古代の天文学から生まれた理由</li><li>中学の直角三角形から高校の「単位円」へ広がる理由</li><li>弧度法（ラジアン）と加法定理が「なぜ必要か」</li><li>大学数学・他教科・最新技術・研究へのつながり</li></ul></div>
+
+<h2>2. 歴史の入口：星までの距離をどう測る？</h2>
+<p>2000年以上前の人々は、夜空を見上げて「遠い星や太陽の位置は、どうすれば測れるのだろう」と考えました。直接行けない距離を測るために生まれたのが、三角法のルーツです。アレクサンドリアの天文学者プトレマイオス（トレミー）は、円の中の線分（<b>弦</b>）の長さと中心角の関係を細かく計算し、有名な<b>弦の表</b>を作りました。円に内接する四角形 ABCD については、トレミーの定理が成り立ちます。</p>
+<div class="fm">\[AC\cdot BD=AB\cdot CD+AD\cdot BC\]</div>
+<p>プトレマイオスは、この定理から、2つの角の和や差にあたる弦の長さを求める関係式を導きました（今の加法定理にあたります）。これに半角の関係も組み合わせて、0.5° きざみの弦の表を作りました。</p>
+<figure class="fig" id="fig-chord">
+<figcaption>図1　中心角を変えると、弦の長さはどう変わる？</figcaption>
+<p class="look"><b>見るところ</b>赤い弦と青い弧の長さのちがい（下の棒）</p>
+<p class="guess"><b>予想</b>角が小さいとき、弦と弧の長さはどれくらいちがう？</p>
+<svg viewBox="0 0 360 292" role="img" aria-label="半径1の円で、中心角を変えたときの弦と弧の長さを比べる図"></svg>
+<div class="ctl"><label>中心角 <input type="range" id="s-chord" min="0" max="360" step="1" value="60"></label><button type="button" id="p-chord">▶ 再生</button></div>
+<div class="ro"></div>
+</figure>
+<p>半径を1とすると、弦の長さは次の式で表せます。これは、のちの sin そのものです。</p>
+<div class="fm">\[\text{弦の長さ}=2\sin\frac{\theta}{2}\]</div>
+
+<h2>3. 中学数学からのつながり</h2>
+<p>中学で習った三角形の相似を思い出してください。角度が同じなら、三角形をどれだけ拡大・縮小しても「高さ÷斜辺」などの比は変わりません。たとえば 30°・60°・90° の三角形の辺の比は、いつでも \(1:2:\sqrt{3}\) です。高校数学Ⅰの<b>三角比</b>は、この性質を使います。</p>
+<div class="fm">\[\begin{gathered}\sin\theta=\frac{\text{高さ}}{\text{斜辺}}\\ \cos\theta=\frac{\text{底辺}}{\text{斜辺}}\\ \tan\theta=\frac{\text{高さ}}{\text{底辺}}\end{gathered}\]</div>
+<p>下の図で、角が 30° の直角三角形の大きさを変えてみましょう。そのあと「回してみる」を押すと、斜辺を1にそろえた三角形が、円の中で回る針に変わります。</p>
+<figure class="fig" id="fig-sim">
+<figcaption>図2　相似な直角三角形と、単位円の中の針</figcaption>
+<p class="look"><b>見るところ</b>斜辺の長さを変えたときの、下の3つの比</p>
+<p class="guess"><b>予想</b>三角形を2倍に拡大すると、sin 30° も2倍になる？</p>
+<svg viewBox="0 0 360 272" role="img" aria-label="角が30度の直角三角形を拡大・縮小し、そのあと斜辺1の三角形を単位円の中で回す図"></svg>
+<div class="ctl"><label>斜辺の長さ <input type="range" id="s-sim" min="0.5" max="2" step="0.05" value="1.5"></label><button type="button" id="p-sim">▶ 回してみる</button></div>
+<div class="ro"></div>
+</figure>
+<p>ここまでは「静かな三角形の決まりごと」です。ただ、直角三角形のままでは 90° 以上の角やマイナスの角を考えられません。そこで高校数学Ⅱでは、三角形を「ぐるぐる回る点」として捉え直します。</p>
+
+<h2>4. 核心：なぜ単位円とラジアンを使うのか</h2>
+<p><b>理由1：単位円</b>　半径1の円を座標平面に描き、中心から伸びた針を角 \(\theta\) だけ回したときの点を P とします。斜辺が1なので割り算が要らず、座標がそのまま三角比になります。これで 360° を超える角や負の角も自由に扱えます。</p>
+<div class="fm">\[\mathrm{P}(\cos\theta,\ \sin\theta)\]</div>
+<p><b>理由2：弧度法（ラジアン）</b>　「1周＝360度」は昔の人が決めた約束です。微分や積分では、度数法のままだと \(\pi/180\) という余計な数が毎回出てきます。そこで「半径と同じ長さの弧に対する角を1ラジアン」と決めます。すると弧の長さは \(s=r\theta\) とシンプルになり、微分の式もきれいになります。</p>
+<div class="tw"><table><tr><th>度</th><th>\(30^\circ\)</th><th>\(45^\circ\)</th><th>\(60^\circ\)</th><th>\(90^\circ\)</th><th>\(180^\circ\)</th><th>\(360^\circ\)</th></tr><tr><th>ラジアン</th><td>\(\frac{\pi}{6}\)</td><td>\(\frac{\pi}{4}\)</td><td>\(\frac{\pi}{3}\)</td><td>\(\frac{\pi}{2}\)</td><td>\(\pi\)</td><td>\(2\pi\)</td></tr></table></div>
+<p>下の図で点を回してみましょう。点の高さ（y座標）を横に伸ばすと、きれいな波が描かれます。</p>
+<figure class="fig" id="fig-wave">
+<figcaption>図3　単位円の点の高さ ＝ sin の波</figcaption>
+<p class="look"><b>見るところ</b>点 P の高さと、かべに映る影の動き</p>
+<p class="guess"><b>予想</b>点 P が1周すると、影を横に伸ばした線はどんな形になる？</p>
+<div class="steps" role="group" aria-label="段階"></div>
+<svg viewBox="0 0 360 222" role="img" aria-label="単位円の上を回る点Pの高さが、横に伸ばすとsinの波になる図"></svg>
+<div class="ctl"><label>角 θ <input type="range" id="s-wave" min="0" max="360" step="1" value="40"></label><button type="button" id="p-wave">▶ 再生</button></div>
+<div class="ro"></div>
+</figure>
+<p><b>加法定理</b>は、2つの角を足したときの点の位置を、単位円の上で追いかけて導きます。</p>
+<div class="fm">\[\begin{gathered}\sin(\alpha+\beta)=\sin\alpha\cos\beta+\cos\alpha\sin\beta\\ \cos(\alpha+\beta)=\cos\alpha\cos\beta-\sin\alpha\sin\beta\end{gathered}\]</div>
+<figure class="fig" id="fig-add">
+<figcaption>図4　加法定理を数値で確かめる</figcaption>
+<p class="look"><b>見るところ</b>下の結果の、左の数と右の数</p>
+<p class="guess"><b>予想</b>α と β をどう変えても、左右の数は同じになる？</p>
+<svg viewBox="0 0 360 270" role="img" aria-label="単位円の上で、角αと角βを足した点の高さが sin(α+β) になることを確かめる図"></svg>
+<div class="ctl"><label>α <input type="range" id="s-a" min="0" max="180" step="1" value="50"></label><label>β <input type="range" id="s-b" min="0" max="180" step="1" value="40"></label></div>
+<div class="ro"></div>
+</figure>
+
+<h2>5. なぜ高校でこれを学ぶのか</h2>
+<p>中学までの数学は、主に固まった図形を扱っていました。でも現実には、動くものや繰り返すものがあふれています。</p>
+<ul><li>振り子の揺れ、バネの振動</li><li>海の波、空気の振動（音）</li><li>コンセントから来る電気（交流）</li><li>昼と夜、季節のくり返し</li></ul>
+<p>三角関数を学ぶ目的は、<b>繰り返す波や回転を数式で表し、分析して予測するため</b>です。図3の点を観覧車、y座標を壁に映る影の高さだと思ってください。影の上下運動は、sin のグラフとぴったり一致します。波には「高さ（振幅）」と「1回のくり返しの長さ（周期）」があり、sin と cos の周期は \(2\pi\) です。こうして数学は、図形のお勉強から「自然界の現象を解き明かす道具」に変わります。</p>
+
+<h2>6. 大学数学へのつながり</h2>
+<p><b>複素解析学</b>では、2乗すると −1 になる数 \(i\)（虚数）を学びます。そこに現れる<b>オイラーの公式</b>は、全く別物に見えた指数関数と三角関数が1つにつながることを示します。</p>
+<div class="fm">\[e^{i\theta}=\cos\theta+i\sin\theta\]</div>
+<p>\(\theta=\pi\) を入れると、\(e^{i\pi}+1=0\) という有名な式になります。</p>
+<p><b>フーリエ解析学</b>では、「どんな複雑な波も、いろいろな高さと周期の sin と cos を足し合わせれば作れる」ことを学びます。カクカクした四角い波を、丸いサイン波で作ってみましょう。</p>
+<figure class="fig" id="fig-four">
+<figcaption>図5　サイン波を重ねると、四角い波になる</figcaption>
+<p class="look"><b>見るところ</b>緑の線の、かど（段差）の近くの形</p>
+<p class="guess"><b>予想</b>本数を30本にすると、点線の四角い波にぴったり重なる？</p>
+<svg viewBox="0 0 360 186" role="img" aria-label="サイン波を1本ずつ足していくと、四角い波に近づく図"></svg>
+<div class="ctl"><label>本数 <input type="range" id="s-four" min="1" max="30" step="1" value="1"></label><button type="button" id="p-four">▶ 再生</button></div>
+<div class="ro"></div>
+</figure>
+<div class="fm">\[\frac{4}{\pi}\left(\sin x+\frac{1}{3}\sin 3x+\frac{1}{5}\sin 5x+\cdots\right)\]</div>
+
+<h2>7. 他教科・実社会へのつながり</h2>
+<div class="cards"><div><b>物理</b><br>振り子や光・音の波の性質を計算する基本</div><div><b>電気・電子工学</b><br>家庭の交流の電気は正弦波。電圧・電流の計算に必須</div><div><b>画像・音声圧縮</b><br>JPEG や MP3 では、波の成分に分解して不要なデータを減らす（離散コサイン変換）</div><div><b>医療（CT）</b><br>いろいろな角度のX線データを三角関数を使った計算で処理し、体内の立体画像を作る</div><div><b>経済学</b><br>景気の波や季節による売上の変動の分析</div></div>
+<p>身近な例が<b>ノイズキャンセリング</b>です。イヤホンはまわりの騒音をマイクで拾い、真逆の形の波（逆位相）をぶつけて打ち消します。波の重ね合わせの考え方です。</p>
+<figure class="fig" id="fig-noise">
+<figcaption>図6　騒音（青）＋ずらした波（橙）＝ 合成波（緑）</figcaption>
+<p class="look"><b>見るところ</b>緑の合成波の、山の高さ</p>
+<p class="guess"><b>予想</b>何度ずらすと、緑の線が平らになる？</p>
+<svg viewBox="0 0 360 196" role="img" aria-label="騒音の波と、ずらした波を足した合成波の図"></svg>
+<div class="ctl"><label>ずらし <input type="range" id="s-noise" min="0" max="360" step="1" value="90"></label><button type="button" id="p-noise">▶ 再生</button></div>
+<div class="ro"></div>
+</figure>
+
+<h2>8. 今も研究されている問い</h2>
+<p>「三角関数は何百年も前に完成した古い数学」と思うかもしれません。でも、数学者は今も新しい謎を追っています。</p>
+<p><b>掛谷問題</b>　1917年、日本の数学者・掛谷宗一が問いを立てました。「長さ1の針を、平面の中で1回転させられる図形のうち、面積が最小のものは何か」。長さ1の針が回れる直径1の円なら、面積は \(\pi/4\approx0.785\) です。ところが、工夫した形にすると、面積をいくらでも0に近づけられることを、アブラム・ベシコヴィッチが示しました。この針を回せる図形を<b>掛谷集合</b>といいます。</p>
+<p>この問題は、波（三角関数）の重ね合わせを高次元で調べる<b>現代調和解析学</b>の未解決問題「フーリエ制限予想」と深く関わっています。古い道具を新しい角度から見直し、科学技術の土台になる理論をつくる。それが研究者の仕事の1つです。</p>
+
+<h2>9. 難しい用語の言い換え</h2>
+<div class="tw"><table><tr><th>用語</th><th>身近なたとえ</th></tr>
+<tr><td>三角比</td><td>直角三角形の形の決まり（角度が決まれば比は変わらない）</td></tr>
+<tr><td>一般角</td><td>何周でも回る時計の針の角度（逆回りも OK）</td></tr>
+<tr><td>単位円</td><td>半径1の観察用スクリーン。x座標が cos、y座標が sin</td></tr>
+<tr><td>弧度法（ラジアン）</td><td>弧の長さで測る、数学にいちばん合った角の測り方</td></tr>
+<tr><td>加法定理</td><td>角度の足し算・引き算の合成レシピ</td></tr>
+<tr><td>周期</td><td>1回リピートするのにかかる時間や角度</td></tr></table></div>
+
+<h2>10. まとめ</h2>
+<ul><li>ルーツは、古代の天文学者が星を測るために作った<b>弦の表</b>。</li><li>高校では直角三角形から<b>単位円</b>へ広げ、回転や波を扱えるようにする。</li><li><b>ラジアン</b>を使うと、微分積分の計算が圧倒的にシンプルになる。</li><li>ノイズキャンセリング、JPEG、交流の電気など、現代技術の裏で働いている。</li><li>掛谷問題のように、数学者は今も三角関数の新しい謎に挑んでいる。</li></ul>
+<div class="box"><b>考えてみよう</b><br>① 図3で、点が1周するとき、グラフはどんな形になる？<br>② 図6で、ずらしを何度にすると騒音が消える？ それはなぜ？<br>③ 身のまわりで「くり返すもの」を3つ探してみよう。</div>
+<p class="sm">※ NotebookLM（21件のソース）のまとめをもとに構成しています。</p>
+</div>
+<div class="series-nav"><span></span><span></span></div>
+<div class="article-footer"><a class="back-link" href="../../">&larr; 数学演習室に戻る</a></div>
+</article>
+<script src="../../vendor/katex/katex.min.js"></script>
+<script src="../../vendor/katex/contrib/auto-render.min.js"></script>
+<script src="motion.js"></script>
+<script>
+(function () {
+'use strict';
+const { S, plot, axes, endLabels, fig, num } = MF;
+const PI = Math.PI, D = PI / 180;
+MF.math();
+
+/* 図1 弦と弧 */
+fig('fig-chord', {
+  params: { t: { input: 's-chord' } },
+  play: { param: 't', button: 'p-chord', speed: 30, loop: true, cyclic: true, rmStep: 30 },
+  draw(F) {
+    const deg = F.p.t, t = deg * D, cx = 180, cy = 118, r = 88;
+    const ux = Math.cos(t / 2), uy = -Math.sin(t / 2);          // 角の二等分の向き(画面)
+    const bx = cx + r * Math.cos(t), by = cy - r * Math.sin(t);
+    const chord = 2 * Math.sin(t / 2), arc = t;
+    let s = S.ring(cx, cy, r, 'line', 1.5)
+      + S.line(cx, cy, cx + r, cy, 'mut', 1.5) + S.line(cx, cy, bx, by, 'mut', 1.5)
+      + S.arc(cx, cy, r, 0, t, 'a', 4) + S.line(cx + r, cy, bx, by, 'b', 3.5)
+      + S.arc(cx, cy, 20, 0, t, 'd', 2)
+      + S.dot(cx + r, cy, 4, 'fg') + S.dot(bx, by, 4, 'fg') + S.dot(cx, cy, 3, 'fg')
+      // 半径の名前:弦が下を通る 180° より先では、半径の上に書く
+      + S.label(cx + 0.72 * r, deg <= 180 ? cy + 18 : cy - 8, '半径 1', 'mut', 'middle');
+    if (deg > 0) {
+      // θ は角の始まりの近く(40°をこえたら 20° の向き)。
+      // 弦の名前:70°までは弦の内側、180°までは弦と青い弧の間、180°より先は弦の外側(青い弧と反対の側)
+      const rc = r * Math.cos(t / 2), ta = Math.min(t / 2, 20 * D), dc = deg <= 70 || deg > 180 ? rc - 16 : (rc + r) / 2;
+      s += S.label(cx + 34 * Math.cos(ta), cy - 34 * Math.sin(ta) + 5, 'θ', 'd', 'middle')
+        + S.label(cx + (r + 16) * ux, cy + (r + 16) * uy + 5, '弧', 'a', 'middle');
+      if (deg < 360) s += S.label(cx + dc * ux, cy + dc * uy + 5, '弦', 'b', 'middle');
+    }
+    // 下の棒:長さを比べる
+    const P = plot({ x: [0, 6.6], y: [0, 1], box: [44, 232, 300, 34] });
+    s += S.rect(P.X(0), 232, P.X(chord) - P.X(0), 11, 'b') + S.rect(P.X(0), 251, P.X(arc) - P.X(0), 11, 'a')
+      + S.label(38, 242, '弦', 'b', 'end') + S.label(38, 261, '弧', 'a', 'end')
+      + axes(P, { x: { step: 1 }, y: false });
+    const out = `中心角 <b>${Math.round(deg)}°</b>（${num(t)} ラジアン）<br>`
+      + `弦（赤）＝ 2 sin(θ/2) ＝ <b>${num(chord, 3)}</b>　弧（青）＝ θ ＝ <b>${num(arc, 3)}</b>　差 <b>${num(arc - chord, 3)}</b>（半径1のとき）`
+      + (deg > 0 && deg <= 30 ? '<br>角が小さいうちは、弦と弧はほぼ同じ長さです。' : '');
+    return { svg: s, out };
+  }
+});
+
+/* 図2 相似な直角三角形 → 単位円の中の針 */
+const A0 = 30 * D;
+fig('fig-sim', {
+  params: {
+    c: { input: 's-sim', onInput: F => { F.p.u = 0; } },
+    u: { value: 0, min: 0, max: 1 }                      // 0〜0.3:斜辺を1にそろえる 0.3〜1:回す
+  },
+  play: { param: 'u', button: 'p-sim', speed: 0.2, loop: false, label: '▶ 回してみる', rmLabel: '▶ 1段ずつ回す', rmStops: [0.3, 0.475, 0.825, 1] },  // 30°→60°→120°→150°
+  draw(F) {
+    const u = F.p.u, k = Math.min(1, u / 0.3), c = F.p.c + (1 - F.p.c) * k;
+    const ang = u <= 0.3 ? A0 : A0 + (u - 0.3) / 0.7 * 120 * D;
+    const rot = u > 0.3 + 1e-9, deg = ang / D;
+    const P = plot({ x: [-1.25, 2.15], y: [-1.15, 1.2], box: [24, 18, 323, 223.25] }), X = P.X, Y = P.Y, sc = X(1) - X(0);
+    const cs = Math.cos(ang), sn = Math.sin(ang), ax = c * cs, by = c * sn;
+    const upright = Math.abs(cs) < 0.35;                  // 真上に近い(70°〜110°):針と高さが近く、針の名前は書かない
+    // 円を先に描き、軸の数値(ふちどり付き)を上に重ねる
+    let s = (u > 0 ? S.ring(X(0), Y(0), sc, 'mut', 1.5, `stroke-dasharray="5 4" opacity="${k.toFixed(2)}"`) : '')
+      + axes(P, { x: { step: 0.5 }, y: { ticks: [-1, 1] }, origin: 'O' })
+      + (k > 0.5 ? S.label(X(0.98), Y(-0.86) + 5, '単位円（半径1）', 'mut', 'start') : '');
+    // 三角形
+    s += `<path d="${S.pts([[X(0), Y(0)], [X(ax), Y(0)], [X(ax), Y(by)]])}Z" fill="var(--a)" fill-opacity=".1" stroke="none"/>`;
+    const sg = cs >= -1e-9 ? 1 : -1;
+    s += S.path(S.pts([[X(ax) - 9 * sg, Y(0)], [X(ax) - 9 * sg, Y(0) - 9], [X(ax), Y(0) - 9]]), 'mut', 1.2)
+      + S.line(X(0), Y(0), X(ax), Y(0), 'c', 3.5) + S.line(X(ax), Y(0), X(ax), Y(by), 'b', 3.5) + S.line(X(0), Y(0), X(ax), Y(by), 'a', 3.5)
+      + S.arc(X(0), Y(0), 22, 0, ang, 'd', 2) + S.dot(X(ax), Y(by), 4.5, 'fg');
+    // 名前:角
+    s += S.label(X(0) + 36 * Math.cos(ang / 2), Y(0) - 36 * Math.sin(ang / 2) + 5, rot ? 'θ' : '30°', 'd', 'middle');
+    // 名前:斜辺(針)。三角形の外側に、線に沿って書く
+    if (!(rot && upright)) {
+      const nx = sg > 0 ? -sn : sn, ny = sg > 0 ? cs : -cs;          // 三角形から離れる向き(数学の向き)
+      const mx = X(0) + (X(ax) - X(0)) * 0.56 + nx * 9, my = Y(0) + (Y(by) - Y(0)) * 0.56 - ny * 9;  // 角の印をよけて、少し先の側
+      s += S.label(mx, my, rot ? '針（長さ1）' : '斜辺 ' + num(c), 'a', 'middle', sg > 0 ? -deg : 180 - deg);
+    }
+    // 名前:高さ・底辺
+    const hy = (Y(0) + Y(by)) / 2 + 5;
+    if (!rot) {
+      const fits = X(ax) + 6 + 64 <= 354;                            // 右に書ける?(書けなければ三角形の内側)
+      s += S.label(fits ? X(ax) + 6 : X(ax) - 6, hy, '高さ ' + num(by), 'b', fits ? 'start' : 'end')
+        + S.label(Math.max(X(ax / 2), X(0) + 34), Y(0) + 32, '底辺 ' + num(ax), 'c', 'middle');
+    } else {
+      // sin θ は赤い線の外側(縦軸から遠い側)。ほぼ真上のときは右
+      if (upright) s += S.label(X(ax) + 8, hy, 'sin θ', 'b', 'start');
+      else s += S.label(X(ax) + 6 * sg, hy, 'sin θ', 'b', sg > 0 ? 'start' : 'end')
+        + S.label(X(ax / 2), Y(0) + 32, 'cos θ', 'c', 'middle');
+      // 左側では、縦軸の数値「1」をよけて少し左に書く
+      s += S.label(Math.min(Math.max(X(ax) - (cs < 0 ? 25 : 0), 50), 300), Y(by) - (cs < 0 ? 22 : 15), 'P(cos θ, sin θ)', 'fg', 'middle');
+    }
+    let out;
+    if (u === 0) {
+      out = `斜辺 <b>${num(c)}</b>　高さ <b>${num(by)}</b>　底辺 <b>${num(ax)}</b><br>`
+        + `sin 30° ＝ 高さ÷斜辺 ＝ <b>${num(by / c, 3)}</b>　cos 30° ＝ 底辺÷斜辺 ＝ <b>${num(ax / c, 3)}</b>　tan 30° ＝ 高さ÷底辺 ＝ <b>${num(by / ax, 3)}</b><br>`
+        + '大きさを変えても、3つの比は変わりません。';
+    } else if (!rot) {
+      out = `斜辺を 1 にそろえています（斜辺 <b>${num(c)}</b>）。<br>斜辺が1なら、高さ÷斜辺 ＝ 高さ、底辺÷斜辺 ＝ 底辺 です。`;
+    } else {
+      out = `θ ＝ <b>${Math.round(deg)}°</b>　P ＝ (cos θ, sin θ) ＝ (<b>${num(cs, 3)}</b>, <b>${num(sn, 3)}</b>)<br>`
+        + '斜辺が1なので、底辺がそのまま cos θ、高さがそのまま sin θ。90° をこえても、点 P の座標で sin・cos が決まります。'
+        + (cs < 0 ? '（左側では cos θ がマイナス）' : '');
+    }
+    return { svg: s, out };
+  }
+});
+
+/* 図3 単位円の点と sin の波(段階:①点を回す ②高さ(影)を見る ③横に伸ばして波にする) */
+fig('fig-wave', {
+  params: { t: { input: 's-wave' } },
+  steps: { labels: ['① 点を回す', '② 高さ（影）を見る', '③ 横に伸ばして波にする'], start: 1 },
+  play: { param: 't', button: 'p-wave', speed: 36, loop: true, cyclic: true, rmStep: 30 },
+  draw(F) {
+    const deg = F.p.t, th = deg * D, st = F.step, cx = 84, cy = 100, r = 68;
+    const C = plot({ x: [-1.2, 1.2], y: [-1.2, 1.2], box: [cx - 1.2 * r, cy - 1.2 * r, 2.4 * r, 2.4 * r] });
+    const W = plot({ x: [0, 2 * PI + 0.25], y: [-1.2, 1.2], box: [186, cy - 1.2 * r, 166, 2.4 * r] });  // 縦の目盛りは円と同じ
+    const cs = Math.cos(th), sn = Math.sin(th), px = C.X(cs), py = C.Y(sn), wx = W.X(0);
+    let s = S.ring(cx, cy, r, 'mut', 1.5) + axes(C, { x: { ticks: [-1, 1] }, y: { ticks: [-1, 1] }, origin: 'O' });
+    if (st >= 2) {
+      s += st >= 3
+        ? axes(W, { x: { ticks: [[0, '0'], [PI / 2, 'π/2'], [PI, 'π'], [1.5 * PI, '3π/2'], [2 * PI, '2π']] }, y: { ticks: [-1, 1] }, origin: null, xLabels: 'bottom' })
+        : axes(W, { x: false, y: { ticks: [-1, 1] } }) + S.label(wx, W.Y(-1.2) + 17, 'かべ', 'mut', 'middle');
+    }
+    if (st >= 3) {
+      const tr = Math.min(th, 2 * PI);
+      s += S.path(S.fn(Math.sin, 0, 2 * PI, 120, W), 'line', 2)
+        + (tr > 0 ? S.path(S.fn(Math.sin, 0, tr, Math.max(2, Math.round(120 * tr / (2 * PI))), W), 'a', 3) : '')
+        + S.label(W.X(PI / 2), W.Y(1) - 8, 'y ＝ sin θ', 'a', 'middle')
+        + S.line(px, py, W.X(th), py, 'd', 1.5, 'stroke-dasharray="4 4"') + S.dot(W.X(th), py, 5, 'b')
+        + S.text(W.X(2 * PI), 216, '横：角 θ（ラジアン）', 'mut', 'end');
+    }
+    if (st >= 2) {
+      s += S.line(px, py, px, cy, 'b', 3);
+      // sin θ の名前:赤い線の外側(縦軸から遠い側)に書く。外に入らない左はしでは内側。
+      // 赤い線が短いとき・右はしで入らないときは書かない(下の説明に値が出る)
+      if (Math.abs(sn) >= 0.35) {
+        const ly = (py + cy) / 2 + 5, w = 36;
+        if (cs >= 0) { if (px + 5 + w <= wx - 10) s += S.label(px + 5, ly, 'sin θ', 'b', 'start'); }
+        else if (px - 5 - w >= 2) s += S.label(px - 5, ly, 'sin θ', 'b', 'end');
+        else s += S.label(px + 5, ly, 'sin θ', 'b', 'start');
+      }
+      if (st === 2) {
+        s += S.line(px, py, wx, py, 'd', 1.5, 'stroke-dasharray="4 4"') + S.dot(wx, py, 5, 'b');
+        const nearTick = Math.abs(Math.abs(sn) - 1) < 0.25;
+        s += S.label(nearTick ? wx + 8 : wx - 8, py + 5, '影', 'b', nearTick ? 'start' : 'end');
+      }
+    }
+    s += S.line(cx, cy, px, py, 'fg', 2) + S.arc(cx, cy, 16, 0, th, 'd', 2) + S.dot(px, py, 5, 'fg');
+    if (deg > 0) s += S.label(cx + 27 * Math.cos(th / 2), cy - 27 * Math.sin(th / 2) + 5, 'θ', 'd', 'middle');
+    // P の名前:円の外側。軸の近くでは、軸の数値をよけて書く
+    if (Math.abs(cs) < 0.35) s += S.label(px + (cs < -0.1 ? -8 : 8), py + (sn > 0 ? -2 : 12), 'P', 'fg', cs < -0.1 ? 'end' : 'start');
+    else if (Math.abs(sn) < 0.35) s += S.label(px + (cs < 0 ? -2 : 8), py + (sn >= 0 ? -8 : 18), 'P', 'fg', cs < 0 ? 'end' : 'start');
+    else s += S.label(cx + (r + 12) * cs, cy - (r + 12) * sn + 5, 'P', 'fg', 'middle');
+    let out = `θ ＝ <b>${Math.round(deg)}°</b>（<b>${num(th)}</b> ラジアン）　P ＝ (cos θ, sin θ) ＝ (<b>${num(cs)}</b>, <b>${num(sn)}</b>)`;
+    if (st === 1) out += '<br>点 P は、半径1の円の上を回ります。';
+    if (st >= 2) out += `<br>P の高さ（赤）＝ sin θ ＝ <b>${num(sn)}</b>。かべに映る影も同じ高さです。`;
+    if (st >= 3) out += '<br>影を、角 θ の分だけ右にずらして記録すると、sin の波になります。1周（2π）で波1つ分。';
+    return { svg: s, out };
+  }
+});
+
+/* 図4 加法定理 */
+fig('fig-add', {
+  params: { a: { input: 's-a' }, b: { input: 's-b' } },
+  draw(F) {
+    const a = F.p.a * D, b = F.p.b * D, cx = 180, cy = 132, r = 100;
+    const C = plot({ x: [-1.2, 1.2], y: [-1.2, 1.2], box: [cx - 120, cy - 120, 240, 240] });
+    const qx = C.X(Math.cos(a)), qy = C.Y(Math.sin(a)), sx = C.X(Math.cos(a + b)), sy = C.Y(Math.sin(a + b));
+    const cab = Math.cos(a + b) >= 0;
+    let s = S.ring(cx, cy, r, 'mut', 1.5) + axes(C, { x: { ticks: [-1, 1] }, y: { ticks: [-1, 1] }, origin: 'O' })
+      + S.line(cx, cy, qx, qy, 'a', 2.5) + S.line(cx, cy, sx, sy, 'fg', 2.5)
+      + S.arc(cx, cy, 22, 0, a, 'a', 2) + S.arc(cx, cy, r, a, a + b, 'd', 4)
+      + S.line(sx, sy, sx, cy, 'c', 3.5) + S.dot(qx, qy, 5, 'a') + S.dot(sx, sy, 5, 'fg');
+    if (F.p.a > 0) s += S.label(cx + 34 * Math.cos(a / 2), cy - 34 * Math.sin(a / 2) + 5, 'α', 'a', 'middle');
+    if (F.p.b > 0) s += S.label(cx + (r + 18) * Math.cos(a + b / 2), cy - (r + 18) * Math.sin(a + b / 2) + 5, 'β', 'd', 'middle');
+    // sin(α+β) の名前:緑の線の、円の内側(縦軸の側)。横軸の数値から 24 以上はなす
+    const sab = Math.sin(a + b);
+    if (Math.abs(sab) > 0.3) {
+      const left = cab || Math.abs(Math.cos(a + b)) < 0.3;
+      const ly = cy + (sab > 0 ? -1 : 1) * Math.max(Math.abs(sy - cy) / 2, 24) + 5;
+      s += S.label(sx + (left ? -6 : 6), ly, 'sin(α+β)', 'c', left ? 'end' : 'start');
+    }
+    const l = Math.sin(a + b), rr = Math.sin(a) * Math.cos(b) + Math.cos(a) * Math.sin(b);
+    const l2 = Math.cos(a + b), rr2 = Math.cos(a) * Math.cos(b) - Math.sin(a) * Math.sin(b);
+    const ok = Math.abs(l - rr) < 1e-9 && Math.abs(l2 - rr2) < 1e-9;
+    const out = `α ＝ <b>${F.p.a}°</b>、β ＝ <b>${F.p.b}°</b>、α＋β ＝ <b>${F.p.a + F.p.b}°</b><br>`
+      + `sin(α+β) ＝ <b>${num(l, 4)}</b>　／　sinα cosβ ＋ cosα sinβ ＝ <b>${num(rr, 4)}</b><br>`
+      + `cos(α+β) ＝ <b>${num(l2, 4)}</b>　／　cosα cosβ − sinα sinβ ＝ <b>${num(rr2, 4)}</b>${ok ? '（どちらも一致！）' : ''}`;
+    return { svg: s, out };
+  }
+});
+
+/* 図5 フーリエ(四角い波) */
+fig('fig-four', {
+  params: { n: { input: 's-four' } },
+  play: { param: 'n', button: 'p-four', speed: 2.5, loop: true, rmStep: 1 },
+  draw(F) {
+    const N = Math.max(1, Math.min(30, Math.floor(F.p.n + 1e-9)));
+    const P = plot({ x: [0, 4 * PI], y: [-1.4, 1.4], box: [36, 14, 304, 150] }), X = P.X, Y = P.Y;
+    const sq = x => {
+      let v = 0;
+      for (let k = 1; k <= N; k++) v += Math.sin((2 * k - 1) * x) / (2 * k - 1);
+      return v * 4 / PI;
+    };
+    let s = axes(P, { x: { ticks: [[0, '0'], [PI, 'π'], [2 * PI, '2π'], [3 * PI, '3π'], [4 * PI, '4π']] }, y: { ticks: [-1, 1] }, origin: null, xLabels: 'bottom' })
+      + S.path(`M${X(0)} ${Y(1)}H${X(PI)}V${Y(-1)}H${X(2 * PI)}V${Y(1)}H${X(3 * PI)}V${Y(-1)}H${X(4 * PI)}`, 'mut', 1.5, 'stroke-dasharray="5 4"')
+      + S.path(S.fn(sq, 0, 4 * PI, 480, P), 'c', 2.5)
+      + S.label(X(PI / 2), Y(1.4) + 8, 'めざす四角い波（点線）', 'mut', 'middle')
+      + S.label(X(2.5 * PI), Y(1.4) + 8, `サイン波 ${N} 本の和`, 'c', 'middle');
+    const out = `重ねたサイン波：<b>${N}</b> 本（sin x、sin 3x、…、sin ${2 * N - 1}x）<br>`
+      + '本数を増やすほど四角い波に近づきます。ただし、段差のすぐそばの小さな飛び出し（段差の大きさの約9%）は、本数を増やしても消えません。';
+    return { svg: s, out };
+  }
+});
+
+/* 図6 ノイズキャンセリング */
+fig('fig-noise', {
+  params: { ph: { input: 's-noise' } },
+  play: { param: 'ph', button: 'p-noise', speed: 40, loop: true, cyclic: true, rmStep: 30 },
+  draw(F) {
+    const ph = F.p.ph * D;
+    const P = plot({ x: [0, 4 * PI], y: [-2.2, 2.2], box: [36, 10, 250, 160] }), X = P.X, Y = P.Y;
+    const n1 = x => Math.sin(x), n2 = x => Math.sin(x + ph), sum = x => n1(x) + n2(x);
+    let s = axes(P, { x: { ticks: [[0, '0'], [PI, 'π'], [2 * PI, '2π'], [3 * PI, '3π'], [4 * PI, '4π']] }, y: { ticks: [-2, -1, 1, 2] }, origin: null, xLabels: 'bottom' })
+      + S.path(S.fn(n1, 0, 4 * PI, 240, P), 'a', 1.8) + S.path(S.fn(n2, 0, 4 * PI, 240, P), 'd', 1.8)
+      + S.path(S.fn(sum, 0, 4 * PI, 240, P), 'c', 3.5)
+      + endLabels([
+        { y: Y(n1(4 * PI)), text: '騒音', c: 'a' },
+        { y: Y(n2(4 * PI)), text: 'ずらした波', c: 'd' },
+        { y: Y(sum(4 * PI)), text: '合成波', c: 'c' }
+      ], X(4 * PI) + 6, { gap: 18, top: 14, bottom: 172 });
+    const m = Math.abs(2 * Math.cos(ph / 2));
+    const out = `ずらし <b>${Math.round(F.p.ph)}°</b>　合成波の山の高さ ＝ <b>${num(m)}</b>（騒音だけなら 1 → 最大 2）`
+      + (m < 0.1 ? '<br>★ 180° ずらす（逆位相）と、波が打ち消し合って静かになります！' : '');
+    return { svg: s, out };
+  }
+});
+})();
+</script>
+</body>
+</html>

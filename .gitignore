@@ -3,3 +3,6 @@
 *.docx
 *.xlsx
 *.pptx
+
+# 下書きは上げない
+_drafts/
