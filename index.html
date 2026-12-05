@@ -127,6 +127,38 @@ section.blk{scroll-margin-top:calc(110px + env(safe-area-inset-top));margin:18px
 /* ゆっくり左へ自動で動く棚(JSが .auto を付ける。さわると止まる) */
 .shelf.auto{scroll-snap-type:none}
 
+/* コラムのシリーズの入口(SERIES に書いたシリーズ。いまは「なぜ学ぶ？数学のつながり」)。自動では動かない大きなカード。差し色は青紫 */
+:root{--series:#3B5BDB;--series-soft:#E8EDFF;--series-bg1:#EAEFFF;--series-bg2:#FFFFFF}
+@media (prefers-color-scheme:dark){:root{--series:#9DB0FF;--series-soft:#22305E;--series-bg1:#26346A;--series-bg2:#172C4D}}
+.series{background:linear-gradient(135deg,var(--series-bg1),var(--series-bg2) 70%);border:2px solid var(--series);border-radius:20px;padding:16px;box-shadow:0 0 22px -6px color-mix(in srgb,var(--series) 45%,transparent),var(--shadow);margin:8px 0 30px}
+.series-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px}
+.series-name{font:900 1.32rem/1.3 var(--head);color:var(--series)}
+.badge{font:700 .74rem/1 var(--head);color:var(--series);background:var(--series-soft);padding:6px 10px;border-radius:999px;white-space:nowrap}
+@media (prefers-color-scheme:dark){.badge{border:1px solid var(--series)}}
+.series-lead{font-size:.86rem;line-height:1.7;color:var(--sub);margin:8px 0 4px}
+.eps{display:grid;gap:8px;margin-top:10px}
+@media (min-width:720px){.eps{grid-template-columns:1fr 1fr}}
+.ep{display:grid;grid-template-columns:auto 1fr;column-gap:12px;align-items:start;padding:12px;background:var(--card);border:1px solid var(--line);border-radius:14px;transition:transform .12s,border-color .2s}
+.ep:active{transform:scale(.985)}
+@media (hover:hover){.ep:hover{border-color:var(--series)}}
+.ep .no{font:900 .78rem/1.2 var(--head);color:var(--series);background:var(--series-soft);border-radius:10px;padding:8px 6px;text-align:center;min-width:3.8em}
+.ep .t{font:700 .98rem/1.45 var(--head)}
+.ep .d{font-size:.8rem;color:var(--sub);line-height:1.6}
+.ep.latest{border-color:var(--series)}
+/* 各回の小さな図(動かない。読み上げない)。図のない回は、番号の札だけ */
+.ep-fig{width:56px;height:44px;display:block;padding:4px;border-radius:10px;background:var(--series-soft)}
+.ep-fig .ax{stroke:var(--series);stroke-width:1.2;opacity:.45;fill:none}
+.ep-fig .ln{stroke:var(--series);stroke-width:2.4;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.ep-fig .bx{stroke:var(--series);stroke-width:2;fill:color-mix(in srgb,var(--series) 22%,transparent)}
+.ep-b{display:flex;flex-direction:column;gap:3px;min-width:0}
+.ep-top{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.ep-top:empty{display:none}
+.no-s{font:900 .76rem/1 var(--head);color:var(--series)}
+.pin{display:inline-block;font:700 .68rem/1 var(--head);color:var(--card);background:var(--series);padding:4px 7px;border-radius:999px}
+.all{display:flex;justify-content:center;align-items:center;gap:6px;margin-top:12px;min-height:44px;border-radius:12px;background:var(--series);color:var(--card);font:700 .9rem/1 var(--head)}
+.all:active{transform:scale(.98)}
+@media (max-width:600px){.ep .d{display:none}}   /* スマホでは各回の説明文を出さない(小さな図は残す) */
+
 .empty{background:var(--card);border:1px dashed var(--line);border-radius:16px;padding:18px;color:var(--sub);text-align:center}
 .count{color:var(--sub);font-size:.85rem;margin:6px 0 10px}
 .foot{max-width:760px;margin:0 auto;padding:10px 16px 40px;color:var(--sub);font-size:.8rem}
@@ -469,6 +501,42 @@ const GRADES = {
     }
   }
 
+  /* ===== コラムの棚の順番と、シリーズの入口 ===== */
+  // コラムの棚の順番:ここに書いたシリーズを先頭に(書いた順)。書いていないシリーズは、APPS に出てきた順でその後ろ
+  const COLUMN_ORDER = ['なぜ学ぶ？数学のつながり'];
+  // 棚の代わりに「入口のカード」を出すシリーズ。回の順番は APPS の行の順。回の数・最新の回は APPS から自動で数える
+  const SERIES = {
+    'なぜ学ぶ？数学のつながり': {
+      lead: '小中で学んだことが、高校・大学の数学へどうつながるのか。動く図をさわりながらたどる読みもの。', list: 'columns/tsunagari/', badge: '動く図つき',
+      // 各回の小さな図(記事の href → 図の種類)。種類は MINI_FIG にあるもの。書いていない回は、番号の札だけになる
+      figs: { 'columns/tsunagari/01-sankaku.html': 'sine', 'columns/tsunagari/02-shisu-taisu.html': 'exp', 'columns/tsunagari/03-data.html': 'box' }
+    }
+  };
+  // 小さな図(幅56・高さ44。動かない)。図を増やすときは、ここに1つ足す
+  const MINI_FIG = {
+    sine: () => { let d = ''; for (let i = 0; i <= 32; i++) { const x = 4 + 48 * i / 32, y = 22 - 14 * Math.sin(2 * Math.PI * i / 32); d += (i ? 'L' : 'M') + x.toFixed(1) + ' ' + y.toFixed(1); }
+      return '<path class="ax" d="M4 22H52"/><path class="ln" d="' + d + '"/>'; },
+    exp: () => { let d = ''; for (let i = 0; i <= 32; i++) { const t = -2 + 4.4 * i / 32, x = 8 + 44 * i / 32, y = 38 - 30 * Math.pow(2, t) / Math.pow(2, 2.4); d += (i ? 'L' : 'M') + x.toFixed(1) + ' ' + y.toFixed(1); }
+      return '<path class="ax" d="M8 6V38H52"/><path class="ln" d="' + d + '"/>'; },
+    box: () => '<path class="ax" d="M4 36H52M10 34v4M28 34v4M46 34v4"/><path class="ln" d="M6 20H17M39 20H50M6 14v12M50 14v12"/><rect class="bx" x="17" y="12" width="22" height="16" rx="1.5"/><path class="ln" d="M26 12v16"/>'
+  };
+  const miniFig = kind => MINI_FIG[kind] ? '<svg class="ep-fig" viewBox="0 0 56 44" aria-hidden="true" focusable="false">' + MINI_FIG[kind]() + '</svg>' : '';
+  const colGroups = cols => {
+    const rank = gr => { const i = COLUMN_ORDER.indexOf(gr); return i < 0 ? COLUMN_ORDER.length : i; };
+    return [...new Set(cols.map(a => a.group))].map((gr, i) => [gr, i]).sort((p, q) => rank(p[0]) - rank(q[0]) || p[1] - q[1]).map(x => x[0]);
+  };
+  function seriesCard(gr, eps){
+    const S = SERIES[gr], n = eps.length, show = eps.map((a, i) => [a, i + 1]).slice(-2).reverse();   // 最新の2本(新しい順)
+    return '<div class="series"><div class="series-head"><span class="series-name">' + esc(gr) + '</span><span class="badge">全' + n + '回・' + esc(S.badge) + '</span></div>' +
+      '<p class="series-lead">' + esc(S.lead) + '</p><div class="eps">' +
+      show.map(([a, k], j) => { const fig = miniFig((S.figs || {})[a.href]);
+        // 図がある回:左に図、番号は小さく上に。図がない回:左に番号の札
+        return '<a class="ep' + (j === 0 ? ' latest' : '') + '" href="' + esc(a.href) + '"' + tgt(a.href) + '>' + (fig || '<span class="no">第' + k + '回</span>') +
+          '<span class="ep-b"><span class="ep-top">' + (fig ? '<span class="no-s">第' + k + '回</span>' : '') + (j === 0 ? '<span class="pin">最新</span>' : '') + '</span>' +
+          '<span class="t">' + esc(a.name) + '</span>' + (a.desc ? '<span class="d">' + esc(a.desc) + '</span>' : '') + '</span></a>'; }).join('') +
+      '</div><a class="all" href="' + esc(S.list) + '">すべての回を見る（全' + n + '回）' + chev.replace('class="chev"', 'class="chev" style="stroke:currentColor"') + '</a></div>';
+  }
+
   function render(g){
     document.querySelectorAll('.seg button').forEach(b => b.setAttribute('aria-pressed', b.dataset.grade === String(g)));
     const seg = document.querySelector('.seg');
@@ -494,9 +562,12 @@ const GRADES = {
           '<div class="acc"><div>' + (A.length ? '<ul class="rows">' + A.map((a, i) => row(a, o && i === 0 ? '最新' : '')).join('') + '</ul>' : '<div class="empty" style="margin-top:10px">' + t + '学期の小テストは、まだありません。</div>') + '</div></div>'; }).join('')]);
     if (L.sono.length) blocks.push(['rikei', '理系大学を目指す人へ', '<p class="note">授業の先の内容と、入試の標準問題を自分で解き進めるスライド。授業とは別の自習用です。ヒントを見ながら入試の標準問題を解き進めます。科目を選ぶと、単元の一覧が開きます。開くにはパスワードが必要です（授業スライドとは別。Teamsで連絡します）。</p>' +
       '<div class="tiles">' + L.sono.map(tile).join('') + '</div>']);
-    if (L.extra.length || L.cols.length) blocks.push(['more', 'おまけ・コラム', '<p class="note">授業の範囲とは別の、トレーニングと読みもの。ゆっくり左に動きます。さわると止まり、横にスクロールもできます。</p>' +
-      (L.extra.length ? '<div class="shelf">' + L.extra.map(tile).join('') + '</div>' : '') +
-      [...new Set(L.cols.map(a => a.group))].map(gr => '<p class="shelf-label">' + esc(gr) + '</p><div class="shelf">' + L.cols.filter(a => a.group === gr).map(tile).join('') + '</div>').join('')]);
+    // 「おまけ」(ドリルなど)と「コラム」(読みもの)は別の見出し。コラムは COLUMN_ORDER の順、SERIES のシリーズは入口のカード
+    if (L.extra.length) blocks.push(['extra', 'おまけ', '<p class="note">授業の範囲とは別の、計算や思考のトレーニング。ゆっくり左に動きます。さわると止まり、横にスクロールもできます。</p>' +
+      '<div class="shelf">' + L.extra.map(tile).join('') + '</div>']);
+    if (L.cols.length) blocks.push(['cols', 'コラム', '<p class="note">授業の範囲とは別の読みもの。シリーズの棚はゆっくり左に動きます。さわると止まり、横にスクロールもできます。</p>' +
+      colGroups(L.cols).map(gr => { const eps = L.cols.filter(a => a.group === gr);
+        return SERIES[gr] ? seriesCard(gr, eps) : '<p class="shelf-label">' + esc(gr) + '</p><div class="shelf">' + eps.map(tile).join('') + '</div>'; }).join('')]);
     const slideCards = L.slides.map(a => '<section class="today plain slidecard"><p class="today-date">' + esc(a.tag || '授業スライド') + '</p><p class="today-status">' + esc(a.name.replace('授業スライド', '').replace(/[（）()]/g, '') || '授業のスライドを見返そう') + '</p><p class="today-sub">' + esc(a.desc || '') + '</p>' +
       '<a class="go outline" href="' + esc(a.href) + '"' + tgt(a.href) + ' aria-label="授業スライドをひらく">スライドをひらく</a></section>').join('');
     const hero = today(g, L.mine) + slideCards;

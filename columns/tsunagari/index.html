@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>すべての回｜なぜ学ぶ？数学のつながり</title>
+<link rel="stylesheet" href="motion.css">
+<style>
+/* 一覧ページだけで使う見た目(記事と同じ motion.css の色・文字を使う) */
+.ep-list{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:10px}
+.ep-card{display:grid;grid-template-columns:auto 1fr;column-gap:12px;row-gap:4px;align-items:start;padding:14px;background:var(--card);border:1px solid var(--line);border-radius:14px;color:var(--fg);text-decoration:none}
+.ep-card:hover,.ep-card:focus-visible{border-color:var(--a)}
+.ep-card:focus-visible{outline:3px solid var(--a);outline-offset:2px}
+.ep-no{grid-row:1/4;min-width:3.8em;padding:8px 6px;border-radius:10px;text-align:center;font-weight:700;font-size:13px;line-height:1.2;color:var(--a);border:1px solid var(--a)}
+.ep-meta{font-size:13px;line-height:1.5;color:var(--mut)}
+.ep-subj{display:inline-block;font-weight:700;color:var(--a);margin-right:6px}
+.ep-new{display:inline-block;font-size:12px;font-weight:700;line-height:1.6;color:var(--card);background:var(--a);border-radius:999px;padding:0 8px;margin-right:6px}
+.ep-title{font-weight:700;line-height:1.5}
+.ep-desc{font-size:14px;line-height:1.6;color:var(--mut)}
+</style>
+</head>
+<body>
+<div class="topbar"><div class="topbar-inner"><a href="../../">&larr; 数学演習室に戻る</a></div></div>
+<article class="article">
+<div class="article-meta"><span class="pill">なぜ学ぶ？数学のつながり</span><span class="article-date" id="ep-count">動く図つき</span></div>
+<h1 class="article-title">なぜ学ぶ？数学のつながり</h1>
+<p class="article-lead">小中で学んだことが、高校・大学の数学へどうつながるのか。動く図をさわりながらたどる読みものです。どの回から読んでもかまいません。</p>
+<div class="article-body">
+<h2>すべての回</h2>
+<!-- 回を足すときは、いちばん下に <li> を1つ足す(番号・科目・単元・タイトル・説明・リンク)。「全N回」と「最新」の印は自動で付く -->
+<ol class="ep-list">
+<li><a class="ep-card" href="01-sankaku.html"><span class="ep-no">第1回</span><span class="ep-meta"><span class="ep-subj">数学Ⅰ・Ⅱ</span>三角比・三角関数</span><span class="ep-title">波と回転の数学 中学生でもわかる三角関数の世界</span><span class="ep-desc">弦の表から単位円、ノイズキャンセリングまで。動く図で、三角関数を学ぶ理由をたどる。</span></a></li>
+<li><a class="ep-card" href="02-shisu-taisu.html"><span class="ep-no">第2回</span><span class="ep-meta"><span class="ep-subj">数学Ⅱ</span>指数関数・対数関数</span><span class="ep-title">桁違いの世界をコンパクトに読み解く 指数関数と対数関数</span><span class="ep-desc">累乗から対数へ。半減期の片対数グラフや素数の数え方まで、動く図で確かめる。</span></a></li>
+<li><a class="ep-card" href="03-data.html"><span class="ep-no">第3回</span><span class="ep-meta"><span class="ep-subj">数学Ⅰ</span>データの分析</span><span class="ep-title">数字の裏にある物語を読み解こう データの整理・分析</span><span class="ep-desc">箱ひげ図から分散・相関係数へ。外れ値や、相関とベクトルの角の関係を動く図で見る。</span></a></li>
+</ol>
+</div>
+<div class="article-footer"><a class="back-link" href="../../">&larr; 数学演習室に戻る</a></div>
+</article>
+<script>
+/* 「全N回」と、いちばん新しい回(いちばん下)の「最新」の印を、一覧から自動で付ける */
+(function () {
+  var items = document.querySelectorAll('.ep-list li');
+  document.getElementById('ep-count').textContent = '全' + items.length + '回・動く図つき';
+  if (items.length) {
+    var meta = items[items.length - 1].querySelector('.ep-meta'), pin = document.createElement('span');
+    pin.className = 'ep-new'; pin.textContent = '最新';
+    meta.insertBefore(pin, meta.firstChild);
+  }
+})();
+</script>
+</body>
+</html>
