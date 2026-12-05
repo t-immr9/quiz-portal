@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>瞬間の速さと、面積と ― なぜ微分と積分は逆の計算なのか｜なぜ学ぶ？数学のつながり</title>
+<link rel="stylesheet" href="../../vendor/katex/katex.min.css">
+<link rel="stylesheet" href="motion.css">
+</head>
+<body>
+<div class="topbar"><div class="topbar-inner"><a href="../../">&larr; 数学演習室に戻る</a></div></div>
+<article class="article">
+<div class="article-meta"><span class="pill">なぜ学ぶ？数学のつながり</span><span class="article-date">第4回・数学Ⅱ（微分法と積分法）</span></div>
+<h1 class="article-title">瞬間の速さと、面積と ―<br>なぜ微分と積分は逆の計算なのか</h1>
+<p class="article-lead">「今この瞬間の速さ」を求める微分と、「積み重なった量」を求める積分。まったく別の計算に見える2つが、実は表と裏の関係にあることを、動く図で確かめます。</p>
+<div class="article-body">
+
+<h2>1. はじめに：スピードメーターと、走った距離</h2>
+<p>車や自転車のスピードメーターは、<b>今この瞬間の速さ</b>を表示しています。一方、出発してから<b>走った距離</b>は、少しずつ進んだ分が積み重なったものです。「瞬間の変化」をとらえるのが<b>微分</b>、「積み重なった量」をとらえるのが<b>積分</b>です。</p>
+<div class="box"><b>この記事で分かること</b><ul><li>中学の「変化の割合」から、微分（接線の傾き）へのつながり</li><li>細かく切って集める、積分の考え方</li><li>微分と積分が逆の計算になる理由</li><li>大学の数学や、今の研究・社会へのつながり</li></ul></div>
+<p><b>歴史の入口</b>　「微分」「積分」という日本語は、1850年代から中国で西洋数学の本が訳されたときの言葉を、日本が取り入れたものとみられています。</p>
+<p>考え方の歴史は、ずっと古くまでさかのぼります。面積を求める工夫は、紀元前3世紀、シチリア島のシラクサの人<b>アルキメデス</b>の時代からありました。17世紀前半のヨーロッパには、弾を正しく飛ばしたいという願いがありました。同じころ、デカルトやフェルマーは、曲線に接線を引く方法などに取り組みました。</p>
+<p>これらを1つの体系にまとめたのが、<b>ニュートン</b>と<b>ライプニッツ</b>です。2人は、それぞれ独立に研究しました。ニュートンは1666年に論文を書き、1687年に『プリンキピア』を出しました。ライプニッツは1684年に微分、1686年に積分の論文を発表し、今も使う \(\dfrac{dy}{dx}\) と \(\displaystyle\int\) の記号を作りました。</p>
+<p>歴史では、面積を求める<b>積分のほうが先</b>に生まれました。でも高校の授業では、理解しやすさから<b>微分 → 積分</b>の順に学びます。この記事も、その順に進みます。</p>
+
+<h2>2. 中学からのつながり：「変化の割合」</h2>
+<p>中学では、\(x\) が増えたとき \(y\) がどれだけ増えるかを<b>変化の割合</b>で表しました。</p>
+<div class="fm">\[(\text{変化の割合})=\frac{(y\text{ の増加量})}{(x\text{ の増加量})}\]</div>
+<p>一次関数 \(y=ax+b\) では、変化の割合はどこでも同じ \(a\) です。グラフがまっすぐだからです。ところが、二次関数 \(y=ax^2\) では、調べる区間によって変化の割合が変わります。\(x\) が \(p\) から \(q\) まで増えるとき、</p>
+<div class="fm">\[\frac{aq^2-ap^2}{q-p}=\frac{a(q-p)(q+p)}{q-p}=a(p+q)\]</div>
+<p>となります。この値は、グラフの上の2点を結ぶ直線の傾きです。下の図で、\(y=x^2\)（\(a=1\)）の上の点 Q を動かしてみましょう。</p>
+<figure class="fig" id="fig-sec">
+<figcaption>図1　2点を結ぶ直線が、接線に近づく（y ＝ x²）</figcaption>
+<p class="look"><b>見るところ</b>Q を P に近づけたときの、直線の傾きの数字</p>
+<p class="guess"><b>予想</b>2点の距離を限りなくゼロにしたら、傾きはどんな数に近づく？</p>
+<svg viewBox="0 0 360 240" role="img" aria-label="y=x²の上の点Pと点Qを結ぶ直線が、QをPに近づけると接線に近づく図"></svg>
+<div class="ctl"><label>Q の x 座標 q <input type="range" id="s-q" min="-1" max="3" step="0.01" value="3"></label><button type="button" id="p-q">▶ Q を P に近づける</button></div>
+<div class="ro"></div>
+</figure>
+<p><b>もう1つのつながり：三角形の面積</b>　直線 \(y=ax\)（\(a\) は正の数）と \(x\) 軸の間を、\(x=0\) から \(x=b\) まで集めた部分は三角形です。底辺 \(b\)、高さ \(ab\) なので、面積は</p>
+<div class="fm">\[b\times ab\div2=\frac{ab^2}{2}\]</div>
+<p>です。高校の積分で計算しても、同じ \(\dfrac{ab^2}{2}\) になります。中学で学んだ図形の面積は、積分の入口でもあるのです（5章でもう一度使います）。</p>
+
+<h2>3. 微分の考え方：2点を近づける</h2>
+<p>図1で、Q を P に近づけると、2点を結ぶ直線は、P で曲線にふれる<b>接線</b>に近づきました。傾きは \(p+q\) から \(2p\) に近づきます。ただし、Q が P にぴったり重なると、2点がないので直線は決まりません。そこで「重ねる」のではなく、<b>限りなく近づけた先の行き先</b>を考えます。これを<b>極限</b>といい、\(\lim\) と書きます。</p>
+<div class="fm">\[f'(a)=\lim_{h\to0}\frac{f(a+h)-f(a)}{h}\]</div>
+<p>\(f(x)=x^2\) なら、\(\dfrac{(a+h)^2-a^2}{h}=2a+h\) で、\(h\) を 0 に近づけると \(2a\) です。この \(f'(a)\) を、\(x=a\) での<b>微分係数</b>（接線の傾き）といいます。</p>
+<p>\(a\) をいろいろ変えて、どの場所でも傾きが分かるようにした式が<b>導関数</b>です。たとえば \((x^2)'=2x\)、\((x^3-3x)'=3x^2-3\)。導関数は「<b>傾きを教えてくれる式</b>」です。下の図で、上のグラフの点 P を動かすと、下のグラフに、その場所の傾きが出てきます。</p>
+<figure class="fig" id="fig-der">
+<figcaption>図2　曲線の傾きを、もう1つのグラフにする</figcaption>
+<p class="look"><b>見るところ</b>上の接線の傾きと、下のグラフの点の高さ</p>
+<p class="guess"><b>予想</b>山のてっぺんで、傾きのグラフの値は、正・負・ゼロのどれ？</p>
+<svg viewBox="0 0 360 372" role="img" aria-label="上にf(x)=x³−3xのグラフと接線、下に導関数f′(x)=3x²−3のグラフを並べ、同じxでの傾きが一致する図"></svg>
+<div class="ctl"><label>P の x 座標 <input type="range" id="s-der" min="-2" max="2" step="0.01" value="-1.6"></label><button type="button" id="p-der">▶ 再生</button></div>
+<div class="ro"></div>
+</figure>
+<p>上のグラフが上り坂のところでは、下のグラフは 0 より上（傾きが正）。下り坂では 0 より下（傾きが負）。山と谷では、ちょうど 0 です。だから「傾き 0 になる場所を探す」と、山（極大）や谷（極小）が見つかります。これが、高校で微分を使ってグラフをかく理由です。</p>
+
+<h2>4. 積分の考え方：細かく切って集める</h2>
+<p>こんどは逆に、積み重なった量を考えます。速さがずっと同じなら、走った距離は「速さ × 時間」、つまり長方形の面積です。速さが変わるときは、時間を細かく切れば、その短い間は速さがほぼ同じとみなせます。細い長方形の面積を<b>足し算</b>すれば、全体が求まります。</p>
+<p>中学では、長方形の面積は「たて × 横」で、いくつかの図形に分けて面積を足しました。積分は、その分け方を<b>限りなく細かく</b>したものです（区分求積）。下の図で、\(y=x^2\) の下の、\(x=0\) から 1 までの面積を、長方形で求めてみましょう。</p>
+<figure class="fig" id="fig-sum">
+<figcaption>図3　長方形を細かくすると、面積に近づく（y ＝ x²、0 から 1 まで）</figcaption>
+<p class="look"><b>見るところ</b>青（下からの和）と、橙（すきま）の大きさ</p>
+<p class="guess"><b>予想</b>N を2倍にするたび、すきまはどうなる？</p>
+<div class="steps" role="group" aria-label="分ける数 N"></div>
+<svg viewBox="0 0 360 236" role="img" aria-label="y=x²の下の面積を、N本の長方形の和で下からと上からはさむ図"></svg>
+<div class="ro"></div>
+</figure>
+<p>曲線の下にもぐる長方形の和（下から）と、はみ出す長方形の和（上から）は、本当の面積をはさんでいます。すきまは N を2倍にするたびに半分になり、どちらも \(\dfrac{1}{3}\) に近づきます。これを次のように書きます。</p>
+<div class="fm">\[\int_0^1x^2\,dx=\frac{1}{3}\]</div>
+<p>\(\displaystyle\int\) は、長い s（ſ）という昔の文字の形をもとにした記号です。ライプニッツが、積分を細かい部分の「和」と考えて、使い始めました。</p>
+
+<h2>5. なぜ微分と積分は逆の計算なのか</h2>
+<p>いよいよ核心です。グラフ \(y=f(x)\) の下の、0 から \(x\) までの面積を \(S(x)\) とします。\(x\) を少し（\(dx\) だけ）増やすと、面積は細い帯の分だけ増えます。帯は、幅 \(dx\)、高さほぼ \(f(x)\) の長方形なので、</p>
+<div class="fm">\[S(x+dx)-S(x)\approx f(x)\times dx\]</div>
+<p>両辺を \(dx\) で割って、帯を限りなく細くすると、\(S'(x)=f(x)\) になります。つまり、<b>面積の増える割合は、その場所の高さ</b>です。下の図で確かめましょう。</p>
+<figure class="fig" id="fig-rate">
+<figcaption>図4　面積の増える割合は、その場所の高さ</figcaption>
+<p class="look"><b>見るところ</b>「増加分 ÷ dx」と、高さ f(x) の数字</p>
+<p class="guess"><b>予想</b>帯を細くすると、増加分 ÷ dx は何に近づく？</p>
+<div class="steps" role="group" aria-label="関数"></div>
+<svg viewBox="0 0 360 240" role="img" aria-label="y=f(x)の下の0からxまでの面積S(x)と、xをdxだけ増やしたときに増える細い帯の図"></svg>
+<div class="ctl"><label>x <input type="range" id="s-x" min="0.3" max="1.5" step="0.01" value="1"></label><label>帯の幅 dx <input type="range" id="s-dx" min="0.01" max="0.5" step="0.001" value="0.5"></label><button type="button" id="b-half">帯の幅を半分にする</button></div>
+<div class="ro"></div>
+</figure>
+<p>\(f(x)=x\) のとき、\(S(x)\) は底辺 \(x\)、高さ \(x\) の三角形の面積 \(\dfrac{x^2}{2}\) です（2章の三角形の面積で \(a=1\)、\(b=x\) としたもの）。これを微分すると \(x\)、つまり元の高さに戻ります。\(f(x)=x^2\) なら \(S(x)=\dfrac{x^3}{3}\) で、微分すると \(x^2\) です。</p>
+<p>面積の式 \(S(x)\) は、<b>微分すると \(f(x)\) になる関数</b>です。だから、積分（面積を求める）は、微分の逆をたどる計算になります。微分すると \(f(x)\) になる関数 \(F(x)\) を1つ見つければ、</p>
+<div class="fm">\[\int_a^bf(x)\,dx=F(b)-F(a)\]</div>
+<p>で面積が求まります（微分積分学の基本定理）。スピードメーターの話に戻ると、「走った距離の増える割合が、その瞬間の速さ」です。速さを積分すると距離、距離を微分すると速さ。微分と積分は、同じ関係を表と裏から見たものなのです。</p>
+
+<h2>6. なぜ高校で学ぶのか</h2>
+<p>世の中の多くのことは、「変化」と「積み重なり」で説明できます。速さと距離、気温の上がり方、お金の増え方、人口の変化。微分と積分は、それらを1つの言葉で扱える道具です。</p>
+<p>この考え方を学校で教えるべきだという主張は、100年前からありました。1924年、数学者の<b>小倉金之助</b>は、微分積分の考え方は人生に必要な数学が進むべき道を示しており、国民の常識として中等教育に取り入れるべきだ、という趣旨のことを主張しました。また、早稲田大学政治経済学部が入試で数学を必須にして、話題になりました。数学は、理系の人だけのものではありません。</p>
+
+<h2>7. 大学・実社会・今の研究へ</h2>
+<p><b>大学の数学</b>　大学では<b>微分積分学</b>（さらに進んで解析学）を学びます。高校では1つの変数 \(x\) でしたが、大学では変数が2つ以上の関数を扱い、<b>偏微分</b>や<b>重積分</b>を学びます。複雑な関数を、多項式で近づける<b>テイラー展開</b>も登場します。</p>
+<div class="fm">\[f(x)=f(a)+f'(a)(x-a)+\frac{f''(a)}{2!}(x-a)^2+\cdots\]</div>
+<p>高校の「限りなく近づける」も、大学では <b>ε-δ論法</b> という、数と不等式だけで書く方法で厳密にします。これは、コーシーらが微分積分を厳密にしようとした流れの中で生まれました。積分も、<b>リーマン積分</b>（1854年考案）や、それを広げた<b>ルベーグ積分</b>（1902年考案）として、作り直されます。</p>
+<p><b>他教科・実社会</b></p>
+<div class="cards"><div><b>物理</b><br>位置を微分すると速度、速度を微分すると加速度。積分はその逆。ロケットや人工衛星の軌道の計算に使う</div><div><b>経済</b><br>あと1個多く作ると、費用がいくら増えるか（限界費用）は、費用の式を微分して求める</div><div><b>AI・機械学習</b><br>まちがいを表す式の傾きを微分で求め、坂を下るように少しずつ直す（勾配降下法）</div><div><b>感染症の流行予測</b><br>感染者の増え方を微分を使った式で表し、これからの流行を予測する</div><div><b>建物や橋の設計</b><br>重さや力がどう積み重なり、部材がどれだけ曲がるかを計算する</div></div>
+<p><b>今の研究：水や空気の流れの方程式</b>　微分を使って変化のルールを書いた式を<b>微分方程式</b>といいます。水や空気の流れを表すのが<b>ナビエ・ストークス方程式</b>で、その解についての問題は、クレイ数学研究所のミレニアム懸賞問題の1つです。早稲田大学理工学術院の<b>小薗英雄</b>教授（2012年から教授。専門は非線形偏微分方程式）は、紹介記事の中で、この方程式は条件を狭く限れば解けるが、条件を広げると解けなくなる、と説明しています。どんな初期条件（はじめの流れの様子）を与えても解けることを、数学的に証明したい。それが研究の目標だと語っています。</p>
+<p>研究者の仕事の例を2つ紹介します。</p>
+<div class="cards"><div><b>川島秀一氏</b>（2018年から早稲田大学。2025年度は招聘研究員）<br>気体や流体の方程式に現れる、衝撃波などの非線形波が、安定して続くことを数学的に解析する</div><div><b>柏原崇人氏</b>（東京大学大学院数理科学研究科 准教授）<br>コンピュータの数値シミュレーションの答えが、厳密な解に本当に近いことを数学で証明し、計算の正しさを保証する</div></div>
+<p>この問題には、AI も挑んでいます。</p>
+<div class="box"><b>AI のニュース（2026年）</b><br>2026年9月8日、OpenAI が、外力つきの設定で、静止した流体が有限時間で特異点を生じうるという証明を作成したと発表した。約10,000体のエージェントが同時に動き、約88時間かかり、証明は Lean で形式化された、と OpenAI は述べている。同社のページには第三者の評価の記述はなく、クレイ数学研究所のページでは、2026年12月5日の時点で、この問題は解決済みとは書かれていない。</div>
+<p>特異点とは、流れの速さなどが限りなく大きくなって、式が意味を持たなくなる点のことです。数学の証明が正しいかどうかは、多くの数学者が時間をかけて確かめていきます。</p>
+
+<h2>8. つまずきやすいところ</h2>
+<p>上越教育大学の山口昌広氏の研究（2014年）では、微分の学習は、計算ができるようになっても、「微分するとは、どういうことか」と聞かれると答えにくい、と指摘されています。この研究が挙げる、つまずきやすい点を3つ紹介します。</p>
+<ul>
+<li><b>①「微分する」を「接線の傾きを求めること」だけだと思ってしまう</b>　本当は、「微分する」とは、関数 \(f(x)\) から、場所ごとの傾きを返す<b>新しい関数 \(f'(x)\)（導関数）</b>を求めることです。研究は、教科書の組み立て方によっては、「接線の傾きを求めること」と偏って捉えてしまうおそれがある、と述べています。図2のように、傾きそのものがグラフ（関数）になる、と考えましょう。</li>
+<li><b>②「限りなく近づける」を「近い値で代用すること」だと思ってしまう</b>　研究のアンケート（微分を学んだあとの、教育学部系の大学生・大学院生17名）では、瞬間の速さを、極限の考えに近い形で答えたのは2名だけでした。その2名も、近い値（近似値）を瞬間の速さと考えていました。また、高校3年生11名の授業では、平均の速さの時間の幅を限りなく 0 に近づけるところまでは進めても、「瞬間の速さの時間の幅は 0」と考えるところには届きにくかったそうです。微分の「近づける」で大切なのは、<b>2つの量が連動する</b>ことです。一方がある値に近づくと、それにつれて、もう一方がある決まった値に近づく。図1で、Q を P に近づけると、傾きの数字も一緒に 2 に近づいていったのが、その例です。</li>
+<li><b>③ 接線を、中学の円の接線（1点だけを共有する直線）と同じだと思ってしまう</b>　研究は、円の接線と、微分の接線（点 B を点 A に近づけるとき、直線 AB が近づいていく直線）は、大きく異なると述べています。アンケートで、\(y=|x|\) のグラフの原点に接線があるかを聞くと、17名のうち「ある」が9名、「ない」が6名、無回答が2名でした。どちらの答えの人も、「極限としての接線」という説明はしていませんでした。</li>
+</ul>
+<p>下の図5は、このコラムが用意した図です。中学の円の接線のイメージと、微分の接線の違いを、体感するための工夫です。微分の接線は、2点を結ぶ直線が近づいていく先として決まるので、<b>ほかの場所で曲線と交わることもあります</b>。</p>
+<figure class="fig" id="fig-tan">
+<figcaption>図5　接線が、別の場所で曲線と交わる（y ＝ x³ − 3x）</figcaption>
+<p class="look"><b>見るところ</b>接点とは別の「交わる点」の位置と、右の円の接線との違い</p>
+<p class="guess"><b>予想</b>曲線に接している直線は、ほかの場所でその曲線と交わることがあるか？</p>
+<svg viewBox="0 0 360 300" role="img" aria-label="y=x³−3xの接線が、接点x=aとは別のx=−2aで曲線と交わる図と、円の接線の図"></svg>
+<div class="ctl"><label>接点の x 座標 a <input type="range" id="s-tan" min="-1.2" max="1.2" step="0.01" value="0.6"></label><button type="button" id="p-tan">▶ 再生</button></div>
+<div class="ro"></div>
+</figure>
+<p>曲線と接線の高さの差を計算すると、\(x^3-3x-\{(3a^2-3)(x-a)+a^3-3a\}=(x-a)^2(x+2a)\) です。\((x-a)^2\) の部分が「接している」ことを、\((x+2a)\) の部分が「\(x=-2a\) でもう一度交わる」ことを表しています。</p>
+
+<h2>9. まとめ</h2>
+<div class="tw"><table><tr><th>用語</th><th>言いかえ</th></tr>
+<tr><td>平均変化率</td><td>2点の間の平均の傾き（中学の「変化の割合」）。ある区間の平均の速さ</td></tr>
+<tr><td>極限</td><td>限りなく近づけた先の行き先（0 をそのまま入れることではない）</td></tr>
+<tr><td>微分係数</td><td>1点での接線の傾き。その瞬間の速さ \(f'(a)\)</td></tr>
+<tr><td>導関数</td><td>どの場所の傾きも教えてくれる式 \(f'(x)\)</td></tr>
+<tr><td>不定積分</td><td>微分すると \(f(x)\) になる関数。微分を逆にたどった答え</td></tr>
+<tr><td>定積分</td><td>細かく切って集めた合計。面積や、走った距離</td></tr></table></div>
+<div class="box"><b>一言でまとめると</b><br>微分は「瞬間の変化」を、積分は「積み重なり」をとらえる。面積の増える割合はその場所の高さなので、2つは逆の計算になる。</div>
+<div class="box"><b>考えてみよう</b><br>① 図1で、Q を P の左側から近づけても、傾きは同じ数に近づく？<br>② 図2で、下のグラフが 0 より下にあるとき、上のグラフはどんな形？<br>③ 図4で、f(x) ＝ x² のとき、x を大きくすると帯の高さと「増加分 ÷ dx」はどう変わる？</div>
+<h2>参考資料</h2><ul class="source-list"><li><a href="https://www.metro.ed.jp/higashiyamatominami-h/news/2022/07/7_27.html" target="_blank" rel="noopener noreferrer">東京都立東大和南高等学校「「皆さんよろしゅうございますか？」7月31日号 そもそも高校で微分積分を学ぶことが必要なのはなぜでしょうか？」</a></li><li><a href="https://www.rs.tus.ac.jp/kato/menkyo-koushu/menkyo-kousin-2019-siryo.pdf" target="_blank" rel="noopener noreferrer">加藤圭一(東京理科大学理学部)「歴史から学ぶ微分積分 ～数学の概念の歴史的発展-解析学-」(2019年、PDF)</a></li><li><a href="https://nigimitama.hatenablog.jp/entry/2018/07/25/205201" target="_blank" rel="noopener noreferrer">盆暗の学習記録「微分積分学の歴史」</a></li><li><a href="https://wakara.co.jp/mathlog/20241117-3" target="_blank" rel="noopener noreferrer">和から株式会社「微分積分とは？本質を「分解と統合」でやさしく解説｜歴史から学ぶ意味」</a></li><li><a href="https://kou.benesse.co.jp/nigate/math/a15m0032.html" target="_blank" rel="noopener noreferrer">進研ゼミ高校講座「微分とは？瞬間の変化率と接線の傾きの定義を理解したい」</a></li><li><a href="https://www.newtonpress.co.jp/separate/back_mathematics/mook_250611_2.html" target="_blank" rel="noopener noreferrer">ニュートンプレス「ニュートン別冊『知識ゼロからの微分と積分』」(販売ページ)</a></li><li><a href="https://catalog.he.u-tokyo.ac.jp/detail?code=50163&amp;year=2021" target="_blank" rel="noopener noreferrer">東京大学「授業カタログ 微分積分学②(教養学部前期課程)」</a></li><li><a href="https://www.juen.ac.jp/math/journal/files/vol29/29-yamaguchi.pdf" target="_blank" rel="noopener noreferrer">山口昌広「高等学校数学Ⅱにおける微分学習の指導改善に関する研究―微分することの意味理解に着目して―」『上越数学教育研究』第29号(上越教育大学数学教室、2014年、PDF)</a></li><li><a href="https://www.waseda.jp/fsci/wise/other/2022/10/05/8115/" target="_blank" rel="noopener noreferrer">早稲田大学理工学術院総合研究所「数学という言語で自然科学の真理を探究する(小薗英雄教授)」</a></li><li><a href="https://nrid.nii.ac.jp/ja/nrid/1000070144631" target="_blank" rel="noopener noreferrer">KAKEN 研究者情報「川島秀一」</a></li><li><a href="https://www.ms.u-tokyo.ac.jp/teacher/kashiwabara.html" target="_blank" rel="noopener noreferrer">東京大学大学院数理科学研究科「柏原崇人」</a></li><li><a href="https://openai.com/index/navier-stokes-solution/" target="_blank" rel="noopener noreferrer">OpenAI「On the Navier–Stokes Millennium Prize Problem」</a></li><li><a href="https://www.claymath.org/millennium/navier-stokes-equation/" target="_blank" rel="noopener noreferrer">クレイ数学研究所「Navier–Stokes Equation」</a></li><li><a href="https://en.wikipedia.org/wiki/Integral_symbol" target="_blank" rel="noopener noreferrer">Wikipedia「Integral symbol」</a></li></ul>
+</div>
+<div class="series-nav"><a href="03-data.html">&larr; 前の回へ：データの整理・分析</a><span></span></div>
+<div class="article-footer"><a class="back-link" href="../../">&larr; 数学演習室に戻る</a></div>
+</article>
+<script src="../../vendor/katex/katex.min.js"></script>
+<script src="../../vendor/katex/contrib/auto-render.min.js"></script>
+<script src="motion.js"></script>
+<script>
+(function () {
+'use strict';
+const { S, plot, axes, fig, num } = MF;
+MF.math();
+
+/* 直線 y ＝ m x ＋ c のうち、x が [xa, xb] にあって、図の範囲に入る部分の両はし(値)。入らなければ null */
+const clip = (P, m, c, xa, xb) => {
+  let a = Math.max(xa, P.x[0]), b = Math.min(xb, P.x[1]);
+  if (Math.abs(m) > 1e-12) {
+    const u = (P.y[0] - c) / m, v = (P.y[1] - c) / m;
+    a = Math.max(a, Math.min(u, v)); b = Math.min(b, Math.max(u, v));
+  } else if (c < P.y[0] || c > P.y[1]) return null;
+  return b > a ? [a, b] : null;
+};
+const segLine = (P, m, c, xa, xb, col, w, ex) => {
+  const r = clip(P, m, c, xa, xb);
+  return r ? S.line(P.X(r[0]), P.Y(m * r[0] + c), P.X(r[1]), P.Y(m * r[1] + c), col, w, ex) : '';
+};
+/* 符号付きの数(＋ 1.23 / − 1.23) */
+const sgn = (v, n) => (v < 0 ? '− ' : '＋ ') + num(Math.abs(v), n);
+
+/* 図1 割線が接線に近づく(y ＝ x²、P は p ＝ 1 で固定)
+   再生は k(0→1)を進め、Q と P の距離を 2(1−k)² にする(近づくほどゆっくり)。side は Q が P のどちら側か */
+const PX = 1, f1 = x => x * x;
+let side = 1, lastK = 0;
+const qOf = k => PX + side * 2 * (1 - k) ** 2;
+const kOf = q => 1 - Math.sqrt(Math.min(2, Math.abs(q - PX)) / 2);
+fig('fig-sec', {
+  params: {
+    q: { input: 's-q', onInput(F) { side = F.p.q < PX ? -1 : 1; F.p.k = lastK = kOf(F.p.q); } },
+    k: { value: 0, min: 0, max: 1 }
+  },
+  play: { param: 'k', button: 'p-q', speed: 0.28, loop: false, label: '▶ Q を P に近づける', rmLabel: '▶ 1段ずつ近づける',
+          rmStops: [1, 0.5, 0.2, 0.1, 0.01, 0].map(d => 1 - Math.sqrt(d / 2)) },
+  draw(F) {
+    if (F.p.k !== lastK) { lastK = F.p.k; F.set('q', qOf(F.p.k)); }
+    const q = F.p.q, same = Math.abs(q - PX) < 0.005;
+    const m = same ? 2 * PX : (f1(q) - f1(PX)) / (q - PX), c = f1(PX) - m * PX;
+    const P = plot({ x: [-1.6, 3.4], y: [-1.5, 9.6], box: [36, 10, 312, 200] }), X = P.X, Y = P.Y;
+    let s = axes(P, { x: { step: 1 }, y: { ticks: [2, 4, 6, 8] }, origin: 'O' })
+      + S.path(S.fn(x => (f1(x) <= 9.6 ? f1(x) : NaN), -1.6, 3.4, 200, P), 'fg', 2.5)
+      // 曲線の名前は、Q と重ならない側の枝に書く(Q が左にあるときは右の枝の上のほう)
+      + (q < -0.2 ? S.label(X(Math.sqrt(8.5)) - 10, Y(8.5), 'y ＝ x²', 'fg', 'end') : S.label(X(-1.2) + 8, Y(1.44) - 4, 'y ＝ x²', 'fg', 'start'))
+      + segLine(P, m, c, -1.6, 3.4, same ? 'c' : 'b', 3);
+    s += S.label(44, 24, same ? `接線（傾き ${num(m)}）` : `2点を結ぶ直線（傾き ${num(m)}）`, same ? 'c' : 'b', 'start');
+    if (!same) s += S.dot(X(q), Y(f1(q)), 5.5, 'b') + S.label(X(q) - 9, Y(f1(q)) - 8, 'Q', 'b', 'end');
+    s += S.dot(X(PX), Y(f1(PX)), 5.5, 'fg') + S.label(X(PX) + 9, Y(f1(PX)) + 17, 'P(1, 1)', 'fg', 'start')
+      + S.text(X(3.4), 236, '横：x　縦：y', 'mut', 'end');
+    const out = same
+      ? 'Q が P に重なりました。2点が同じでは直線は決まりませんが、近づけた先の傾きは <b>2</b>（＝ 2p）です。これが P での<b>接線</b>の傾き。<br>中学の a(p＋q) で q を p に近づけても、1 ×（1 ＋ 1）＝ <b>2</b>。'
+      : `q ＝ <b>${num(q, 3)}</b>　傾き ＝ (q² − 1²) ÷ (q − 1) ＝ ${num(f1(q) - 1, 4)} ÷ ${num(q - PX, 3)} ＝ <b>${num(m, 3)}</b><br>`
+        + `p ＋ q ＝ 1 ＋ ${num(q, 3)} ＝ <b>${num(PX + q, 3)}</b>（中学の a(p＋q) で a ＝ 1）`;
+    return { svg: s, out };
+  }
+});
+
+/* 図2 f(x) ＝ x³ − 3x と、傾きのグラフ f′(x) ＝ 3x² − 3 */
+const f3 = x => x ** 3 - 3 * x, d3 = x => 3 * x * x - 3;
+const numSlope = (f, a) => (f(a + 1e-5) - f(a - 1e-5)) / 2e-5;      // 接線の傾きを、近くの2点から測る(式とは別の計算)
+fig('fig-der', {
+  params: { a: { input: 's-der' } },
+  play: { param: 'a', button: 'p-der', speed: 0.5, loop: true, rmStops: [-2, -1.5, -1, -0.5, 0, 0.5, 1, 1.5, 2] },
+  draw(F) {
+    const a = Math.max(-2, Math.min(2, F.p.a)), m = d3(a), ms = numSlope(f3, a);
+    const T = plot({ x: [-2.3, 2.3], y: [-5.6, 5.6], box: [40, 12, 300, 150] });
+    const B = plot({ x: [-2.3, 2.3], y: [-4.2, 13.4], box: [40, 206, 300, 140] });
+    // 縦軸は左のはしに置き、横軸の数値は各グラフの下に並べる(点 P の名前と目盛りの数値が重ならないように)
+    let s = axes(T, { x: { step: 1 }, y: { ticks: [-4, -2, 0, 2, 4] }, xAt: -2.3, origin: null, xLabels: 'bottom' })
+      + axes(B, { x: { step: 1 }, y: { ticks: [-3, 0, 3, 6, 9, 12] }, xAt: -2.3, origin: null, xLabels: 'bottom' })
+      + S.path(S.fn(f3, -2.3, 2.3, 200, T), 'fg', 2.5)
+      + S.path(S.fn(x => (d3(x) <= 13.4 ? d3(x) : NaN), -2.3, 2.3, 200, B), 'c', 2.5)
+      + S.label(T.X(-1.5), T.Y(4.6), '上：y ＝ x³ − 3x', 'fg', 'start')
+      + S.label(B.X(-0.9), B.Y(12.4), '下：傾きのグラフ y ＝ 3x² − 3', 'c', 'start')
+      + S.ring(B.X(-1), B.Y(0), 4, 'mut') + S.ring(B.X(1), B.Y(0), 4, 'mut');
+    if (Math.abs(a + 1) > 0.45) s += S.label(T.X(-1), T.Y(2) - 10, '山', 'mut', 'middle');
+    if (Math.abs(a - 1) > 0.45) s += S.label(T.X(1), T.Y(-2) + 22, '谷', 'mut', 'middle');
+    s += S.line(T.X(a), T.Y(f3(a)), B.X(a), B.Y(m), 'mut', 1.2, 'stroke-dasharray="3 4"')
+      + segLine(T, m, f3(a) - m * a, a - 1.1, a + 1.1, 'b', 3)
+      + S.dot(T.X(a), T.Y(f3(a)), 5.5, 'b') + S.dot(B.X(a), B.Y(m), 5.5, 'b');
+    const right = a < 1.2;
+    s += S.label(T.X(a) + (right ? 10 : -10), T.Y(f3(a)) + (f3(a) > 3 ? 18 : -10), 'P', 'b', right ? 'start' : 'end')
+      + S.label(B.X(a) + (right ? 10 : -10), B.Y(m) - 8, `傾き ${num(m)}`, 'b', right ? 'start' : 'end');
+    const kind = Math.abs(m) < 0.005 ? (a < 0 ? '　→ 山のてっぺん：傾き <b>0</b>' : '　→ 谷の底：傾き <b>0</b>') : m > 0 ? '　→ 上り坂（傾きは正）' : '　→ 下り坂（傾きは負）';
+    const out = `x ＝ <b>${num(a)}</b>　接線の傾き（近くの2点から測った値）＝ <b>${num(ms)}</b><br>`
+      + `導関数 f′(x) ＝ 3x² − 3 ＝ 3 × ${a < 0 ? `(${num(a)})` : num(a)}² − 3 ＝ <b>${num(m)}</b>${kind}`;
+    return { svg: s, out };
+  }
+});
+
+/* 図3 長方形の和(下から・上から)。y ＝ x²、0〜1 */
+const NS = [2, 4, 8, 16, 32, 64];
+fig('fig-sum', {
+  steps: { labels: NS.map(n => `N ＝ ${n}`), start: 1 },
+  draw(F) {
+    const N = NS[F.step - 1], w = 1 / N;
+    const P = plot({ x: [0, 1.1], y: [0, 1.12], box: [44, 14, 296, 180] }), X = P.X, Y = P.Y;
+    let s = '', lo = 0, up = 0;
+    for (let k = 0; k < N; k++) {
+      const h0 = f1(k * w), h1 = f1((k + 1) * w);
+      lo += h0 * w; up += h1 * w;
+      s += S.rect(X(k * w), Y(h0), X(w) - X(0), Y(0) - Y(h0), 'a', 'fill-opacity=".55" stroke="var(--card)" stroke-width="' + (N > 16 ? 0.4 : 1) + '"')
+        + S.rect(X(k * w), Y(h1), X(w) - X(0), Y(h0) - Y(h1), 'd', 'fill-opacity=".55"');
+    }
+    s += axes(P, { x: { ticks: [0.25, 0.5, 0.75, 1] }, y: { ticks: [0.25, 0.5, 0.75, 1] }, origin: 'O' })
+      + S.path(S.fn(f1, 0, 1.05, 120, P), 'fg', 2.5)
+      + S.label(X(0.05), Y(0.95), 'y ＝ x²', 'fg', 'start')
+      + S.text(X(1.1), 230, '青：下からの和　青＋橙：上からの和', 'mut', 'end');
+    const out = `N ＝ <b>${N}</b>（幅 1/${N}）　下から <b>${num(lo, 4)}</b>　上から <b>${num(up, 4)}</b><br>`
+      + `すきま ＝ 上から − 下から ＝ <b>${num(up - lo, 4)}</b>（＝ 1/${N}）　本当の面積 1/3 ≈ <b>${num(1 / 3, 4)}</b> は、この2つの間`;
+    return { svg: s, out };
+  }
+});
+
+/* 図4 面積の増える割合は、その場所の高さ */
+const FN = [
+  { f: x => x, S: x => x * x / 2, name: 'x', Sname: 'x² ÷ 2', ymax: 2.2, yt: [0.5, 1, 1.5, 2] },
+  { f: x => x * x, S: x => x ** 3 / 3, name: 'x²', Sname: 'x³ ÷ 3', ymax: 4.3, yt: [1, 2, 3, 4] }
+];
+const rateF = fig('fig-rate', {
+  params: { x: { input: 's-x' }, dx: { input: 's-dx' } },
+  steps: { labels: ['f(x) ＝ x', 'f(x) ＝ x²'], start: 1 },
+  draw(F) {
+    const G = FN[F.step - 1], x = F.p.x, dx = F.p.dx, f = G.f;
+    const P = plot({ x: [0, 2.1], y: [0, G.ymax], box: [40, 12, 296, 186] }), X = P.X, Y = P.Y;
+    const area = (a, b, n) => { const pts = [[X(a), Y(0)]]; for (let i = 0; i <= n; i++) { const t = a + (b - a) * i / n; pts.push([X(t), Y(f(t))]); } pts.push([X(b), Y(0)]); return S.pts(pts) + 'Z'; };
+    let s = `<path d="${area(0, x, 60)}" fill="var(--a)" fill-opacity=".3" stroke="none"/>`
+      + `<path d="${area(x, x + dx, 20)}" fill="var(--d)" fill-opacity=".6" stroke="none"/>`
+      + axes(P, { x: { ticks: [0.5, 1, 1.5, 2] }, y: { ticks: G.yt }, origin: 'O' })
+      + S.path(S.fn(f, 0, 2.05, 160, P), 'fg', 2.5)
+      + S.line(X(x), Y(0), X(x), Y(f(x)), 'b', 2)
+      + S.label(X(0.05), Y(G.ymax * 0.93), 'y ＝ f(x) ＝ ' + G.name, 'fg', 'start')
+      // 赤い線の左に「高さ f(x)」。縦軸までの余裕がないときは短く「f(x)」
+      + S.label(X(x) - 5, Y(f(x) / 2) + 4, X(x) - X(0) > 80 ? '高さ f(x)' : 'f(x)', 'b', 'end')
+      + S.label(X(x + dx / 2), Y(f(x + dx)) - 8, '増加分', 'd', 'middle')
+      + S.text(X(2.1), 236, '青：S(x)（0 から x までの面積）　橙：増加分', 'mut', 'end');
+    const inc = G.S(x + dx) - G.S(x);
+    const out = `S(x) ＝ ${G.Sname} ＝ <b>${num(G.S(x), 4)}</b>${F.step === 1 ? `（三角形：${num(x)} × ${num(x)} ÷ 2）` : ''}　dx ＝ <b>${num(dx, 4)}</b><br>`
+      + `増加分 ＝ S(x＋dx) − S(x) ＝ <b>${num(inc, 4)}</b>　増加分 ÷ dx ＝ <b>${num(inc / dx, 4)}</b>　高さ f(${num(x)}) ＝ <b>${num(f(x), 4)}</b>`;
+    return { svg: s, out };
+  }
+});
+document.getElementById('b-half').addEventListener('click', () => {
+  const v = rateF.p.dx / 2;
+  rateF.set('dx', v < 0.012 ? 0.5 : v);
+  rateF.draw();
+});
+
+/* 図5 接線が、別の場所 x ＝ −2a で曲線と交わる */
+fig('fig-tan', {
+  params: { a: { input: 's-tan' } },
+  play: { param: 'a', button: 'p-tan', speed: 0.35, loop: true, rmStops: [-1.2, -0.9, -0.6, -0.3, 0, 0.3, 0.6, 0.9, 1.2] },
+  draw(F) {
+    const a = Math.max(-1.2, Math.min(1.2, F.p.a)), m = d3(a), c = f3(a) - m * a, xr = -2 * a, zero = Math.abs(a) < 0.005;
+    const P = plot({ x: [-2.6, 2.6], y: [-7.4, 7.4], box: [34, 10, 222, 270] }), X = P.X, Y = P.Y;
+    // 縦軸は左のはし、横軸の数値は図の下(点の名前と目盛りの数値が重ならないように)
+    let s = axes(P, { x: { ticks: [-2, -1, 0, 1, 2] }, y: { ticks: [-6, -4, -2, 0, 2, 4, 6] }, xAt: -2.6, origin: null, xLabels: 'bottom' })
+      + S.path(S.fn(x => (Math.abs(f3(x)) <= 7.4 ? f3(x) : NaN), -2.6, 2.6, 240, P), 'fg', 2.5)
+      + segLine(P, m, c, -2.6, 2.6, 'a', 2.5)
+      + S.label(X(-2.6) + 6, 24, '青い直線：接線', 'a', 'start');
+    // 点の名前:ふつうは点の上。高さが −1.2 より下の点は、点の下に書く(図の下のはしに近い点は上)
+    const dy = v => (v < -1.2 && v > -5.5 ? 19 : -9);
+    s += S.dot(X(a), Y(f3(a)), 5.5, 'a');
+    if (zero) s += S.label(X(0) - 8, Y(0) - 10, '接点（ここで横切る）', 'a', 'end');
+    else {
+      const r = a >= 0, rr = xr > 1.3 ? false : xr < -1.3 ? true : !r;   // 交わる点の名前を右に書くか(図のはしでは内側へ)
+      s += S.label(X(a) + (r ? 9 : -9), Y(f3(a)) + dy(f3(a)), '接点', 'a', r ? 'start' : 'end')
+        + S.dot(X(xr), Y(f3(xr)), 5.5, 'd')
+        + S.label(X(xr) + (rr ? 9 : -9), Y(f3(xr)) + dy(f3(xr)), '交わる点', 'd', rr ? 'start' : 'end');
+    }
+    // 右:中学の円の接線(1点だけで接する)
+    const cx = 310, cy = 128, R = 30;
+    s += S.line(266, 14, 266, 286, 'line', 1)
+      + S.label(cx, 46, '中学の', 'mut', 'middle') + S.label(cx, 64, '円の接線', 'mut', 'middle')
+      + S.ring(cx, cy, R, 'fg', 2) + S.line(cx - 40, cy - R, cx + 40, cy - R, 'c', 2.5) + S.dot(cx, cy - R, 4.5, 'c')
+      + S.text(cx, cy + R + 26, '1点だけで', 'mut', 'middle') + S.text(cx, cy + R + 44, '接する', 'mut', 'middle');
+    const out = zero
+      ? 'a ＝ <b>0</b>：接線 y ＝ −3x は、原点で接したまま曲線を<b>横切ります</b>（−2a ＝ 0 なので、交わる点と接点が同じ）。'
+      : `接点 x ＝ a ＝ <b>${num(a)}</b>　接線 y ＝ ${num(m)}x ${sgn(c, 2)}<br>`
+        + `交わる点 x ＝ −2a ＝ <b>${num(xr)}</b>　曲線の高さ <b>${num(f3(xr), 3)}</b>　接線の高さ <b>${num(m * xr + c, 3)}</b>`;
+    return { svg: s, out };
+  }
+});
+})();
+</script>
+</body>
+</html>
