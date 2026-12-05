@@ -23,6 +23,11 @@
     return s.replace(/^-/, '−');
   }
   function tickText(v) { return num(v, 6).replace(/(\.\d*?)0+$/, '$1').replace(/\.$/, ''); }
+  /* 0〜max に目盛りを n 本くらい打つときの、きりのよい間隔(1・2・5 × 10 の何乗) */
+  function nice(max, n) {
+    var raw = max / (n || 4), p = Math.pow(10, Math.floor(Math.log10(raw))), m = raw / p;
+    return (m <= 1 ? 1 : m <= 2 ? 2 : m <= 5 ? 5 : 10) * p;
+  }
 
   /* ---------- SVG の部品 ---------- */
   var S = {
@@ -296,5 +301,5 @@
     });
   }
 
-  window.MF = { S: S, plot: plot, axes: axes, endLabels: endLabels, fig: fig, math: math, num: num, RM: RM };
+  window.MF = { S: S, plot: plot, axes: axes, endLabels: endLabels, fig: fig, math: math, num: num, nice: nice, RM: RM };
 })();

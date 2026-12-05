@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>数字の裏にある物語を読み解こう データの整理・分析 超入門｜なぜ学ぶ？数学のつながり</title>
+<link rel="stylesheet" href="../../vendor/katex/katex.min.css">
+<link rel="stylesheet" href="motion.css">
+</head>
+<body>
+<div class="topbar"><div class="topbar-inner"><a href="../../">&larr; 数学演習室に戻る</a></div></div>
+<article class="article">
+<div class="article-meta"><span class="pill">なぜ学ぶ？数学のつながり</span><span class="article-date">第3回・数学Ⅰ（データの分析）</span></div>
+<h1 class="article-title">数字の裏にある物語を読み解こう<br>データの整理・分析 超入門</h1>
+<p class="article-lead">数字の羅列を「最強の武器」に変える方法を、動く図で体験します。平均だけでは見えない世界と、データに騙されない力がテーマです。</p>
+<div class="article-body">
+
+<h2>1. 導入：データの整理・分析の世界へ</h2>
+<p>たとえば、ある県でカステラと紅茶の消費量がどちらも多かったとします。「カステラを食べると紅茶が飲みたくなるに違いない！」と言えるでしょうか。一見関係がありそうなデータでも、整理と分析の仕方を間違えると、大きな勘違いをします。</p>
+<div class="box"><b>この記事で分かること</b><ul><li>平均値・中央値など、データを代表する値の意味</li><li>分散・標準偏差の仕組みと、偏差を2乗する理由</li><li>相関係数と、外れ値・疑似相関の怖さ</li><li>PPDAC サイクルで身近な課題をデータで解決する考え方</li></ul></div>
+
+<h2>2. 歴史の入口：データで世界の謎を解く</h2>
+<p>天気予報、おすすめ動画、スポーツの戦略、感染症の流行予測。どれも統計の力で動いています。統計は、机の上ではなく、現実の「困りごと」から生まれました。</p>
+<p><b>天文学者の悩み（誤差との戦い）</b>　18〜19世紀、ガウスらの天文学者は「同じ星を測っても、毎回少しずつ値がズレる」問題に向き合いました。何度も測った結果から、いちばん確からしい値を導くために、誤差を分析する方法が磨かれました。下の図は、観測を1回ずつ増やしていく様子です。</p>
+<figure class="fig" id="fig-obs">
+<figcaption>図1　観測回数を増やすと、ズレは山型に積み上がる</figcaption>
+<p class="look"><b>見るところ</b>柱の形と、赤い▲（ズレの平均）の位置</p>
+<p class="guess"><b>予想</b>観測を300回にすると、ズレの平均はどこに近づく？</p>
+<svg viewBox="0 0 360 232" role="img" aria-label="観測のズレのヒストグラムが、観測回数を増やすと山型になる図"></svg>
+<div class="ctl"><label>観測回数 <input type="range" id="s-obs" min="1" max="300" step="1" value="20"></label><button type="button" id="p-obs">▶ 再生</button></div>
+<div class="ro"></div>
+</figure>
+<p><b>遺伝の不思議（平均への回帰）</b>　19世紀のゴルトンは、背の高い親から生まれた子の身長を調べ、親ほど極端には高くならず、全体の平均に近づく傾向を見つけました。これが回帰分析の始まりで、今は経済やスポーツの分析にも使われます。</p>
+
+<h2>3. 中学数学からのつながり</h2>
+<p>中学では、データを次のように整理しました。</p>
+<ul><li><b>度数分布表とヒストグラム</b>：データを階級に分けて、人数を柱で表す</li><li><b>代表値</b>：平均値（全部足して個数で割る）、中央値（真ん中の値）、最頻値（最も多い値）</li><li><b>四分位数と箱ひげ図</b>：データを4等分する値で、散らばりを「箱」と「ひげ」で表す</li></ul>
+<p>下の図で、11人の点数から箱ひげ図を作ってみましょう（練習用のつくりもののデータです）。</p>
+<figure class="fig" id="fig-box">
+<figcaption>図2　点数を並べかえて、箱ひげ図にする</figcaption>
+<p class="look"><b>見るところ</b>箱の幅（真ん中の約半分の人が入る範囲）。散らばりが大きいほど、箱は広くなる</p>
+<p class="guess"><b>予想</b>中央値は、11人のうち何番目の人の点数？</p>
+<div class="steps" role="group" aria-label="段階"></div>
+<svg viewBox="0 0 360 232" role="img" aria-label="11人の点数を小さい順に並べ、最小値・第1四分位数・中央値・第3四分位数・最大値を取り出して箱ひげ図にする図"></svg>
+<div class="ro"></div>
+</figure>
+<p>でも、「2つのクラスのテストで、どちらの点数の散らばりが大きいか」を1つの数でハッキリ比べたり、「数学が高い人は物理も高いか」を計算したりするには、もう一歩進んだ道具が要ります。それが高校で学ぶ<b>分散・標準偏差・相関係数</b>です。</p>
+
+<h2>4. 核心：なぜ偏差を2乗するのか</h2>
+<p>各データが平均からどれだけ離れているかを<b>偏差</b>（データ − 平均）といいます。ばらつきを知りたいなら、偏差を全部足せばよさそうですが、平均より大きいデータはプラス、小さいデータはマイナスになるので、足すと必ず 0 になってしまいます。下の図で、最後の1人の点数を動かして確かめてください。</p>
+<figure class="fig" id="fig-dev">
+<figcaption>図3　偏差の合計は、いつも 0</figcaption>
+<p class="look"><b>見るところ</b>青い線（＋）の長さの合計と、赤い線（−）の長さの合計</p>
+<p class="guess"><b>予想</b>最後の1人の点数を変えると、偏差の合計は変わる？</p>
+<svg viewBox="0 0 360 200" role="img" aria-label="6人の点数と平均の差（偏差）を線で表し、合計が0になることを確かめる図"></svg>
+<div class="ctl"><label>最後の1人の点数 <input type="range" id="s-dev" min="20" max="100" step="1" value="85"></label></div>
+<div class="ro"></div>
+</figure>
+<p>そこで、マイナスを消すために<b>偏差を2乗してから平均</b>します。これが<b>分散</b>です。2乗で単位も2乗になるので、平方根をとって元の単位に戻したものが<b>標準偏差</b>です。</p>
+<div class="fm">\[s^2=\frac{1}{n}\sum_{i=1}^{n}(x_i-\bar{x})^2\qquad s=\sqrt{s^2}\]</div>
+<p>2つのデータの関係の強さは、-1 から +1 の数で表します。これが<b>相関係数</b>です。</p>
+<div class="fm">\[r=\frac{s_{xy}}{s_xs_y}\qquad s_{xy}=\frac{1}{n}\sum_{i=1}^{n}(x_i-\bar{x})(y_i-\bar{y})\]</div>
+<p><b>外れ値</b>にも注意が必要です。1つだけ離れた点があると、相関係数は大きく変わります。下の図で、外れ値の位置を動かしてみましょう。（図のデータは練習用のつくりものです。）</p>
+<figure class="fig" id="fig-out">
+<figcaption>図4　1つの外れ値が、相関係数と直線を動かす</figcaption>
+<p class="look"><b>見るところ</b>緑の直線の傾きと、下の相関係数</p>
+<p class="guess"><b>予想</b>外れ値を右下に動かすと、相関係数は大きくなる？ 小さくなる？</p>
+<svg viewBox="0 0 360 254" role="img" aria-label="散布図に外れ値を1つ加えると、相関係数と回帰直線が変わる図"></svg>
+<div class="ctl"><label>外れ値の x <input type="range" id="s-ox" min="0" max="10" step="0.1" value="9"></label><label>外れ値の y <input type="range" id="s-oy" min="0" max="10" step="0.1" value="1.5"></label><label><input type="checkbox" id="c-out" checked> 外れ値を含める</label></div>
+<div class="ro"></div>
+</figure>
+<p>もう1つの落とし穴が<b>疑似相関</b>です。本当は関係がないのに、相関があるように見えることがあります。数字が出たら、散布図を描き、外れ値や別の原因がないかを疑うことが大切です。</p>
+
+<h2>5. なぜ高校でこれを学ぶのか</h2>
+<p>これからは AI とビッグデータの時代です。「〇〇をすると頭がよくなる！」といった主張が、本当に正しいデータに基づいているかを見極める力（データリテラシー）が必要になります。そのための型が、<b>PPDAC サイクル</b>です。札をタップすると、その段階の説明が出ます。</p>
+<div class="chips" id="ppdac" role="group" aria-label="PPDAC サイクル"><button type="button" aria-pressed="true">P 課題設定</button><button type="button" aria-pressed="false">P 計画</button><button type="button" aria-pressed="false">D データ収集</button><button type="button" aria-pressed="false">A 分析</button><button type="button" aria-pressed="false">C 結論</button></div>
+<div class="ro" id="ppdac-out"></div>
+<p>高校の「情報Ⅰ」でも、統計センターが公開している教育用標準データセット SSDSE や、政府統計ポータル e-Stat を使い、自分の地域の課題をデータから見つける探究学習が行われています。データは、多様な人と議論するための<b>共通言語</b>です。</p>
+
+<h2>6. 大学数学へのつながり</h2>
+<p><b>線形代数学</b>　大学では、大量のデータを「ベクトルの集まり」として扱います。実は、相関係数は、2つの偏差ベクトルがなす角の<b>コサイン</b>そのものです。</p>
+<div class="fm">\[r=\frac{\vec{a}\cdot\vec{b}}{|\vec{a}|\,|\vec{b}|}=\cos\theta\]</div>
+<figure class="fig" id="fig-vec">
+<figcaption>図5　2つのベクトルの角度 ＝ 相関係数</figcaption>
+<p class="look"><b>見るところ</b>左のベクトルの角と、右の散布図の点の並び方</p>
+<p class="guess"><b>予想</b>角が 90° のとき、散布図はどんな形になる？</p>
+<svg viewBox="0 0 360 252" role="img" aria-label="2つの偏差ベクトルの角θと、相関係数がcosθになる散布図を並べた図"></svg>
+<div class="ctl"><label>角 θ <input type="range" id="s-vec" min="0" max="180" step="1" value="40"></label><button type="button" id="p-vec">▶ 再生</button></div>
+<div class="ro"></div>
+</figure>
+<p><b>微分積分学</b>　データにいちばん合う直線（回帰直線）は、ズレの2乗の合計を最小にする<b>最小二乗法</b>で求めます。最小値を探すときに微分が使われます。</p>
+<div class="fm">\[\text{最小にする量：}\ \sum_{i=1}^{n}\bigl(y_i-(ax_i+b)\bigr)^2\]</div>
+<p><b>多変量解析</b>　家賃・駅からの距離・広さ・築年数のように、3つ以上のデータから適正価格を予測するなど、より複雑な分析を学びます。</p>
+
+<h2>7. 他教科・実社会へのつながり</h2>
+<div class="cards"><div><b>情報Ⅰ・Ⅱ</b><br>Python や Excel で SSDSE のデータを分析・可視化する</div><div><b>物理・化学</b><br>実験の測定データから誤差を見きわめ、法則を導く</div><div><b>医療（臨床試験）</b><br>新薬のグループと偽薬のグループを比べ、統計的検定で本当に効くかを判断する</div></div>
+<p><b>経済・金融（ポートフォリオ理論）</b>　1つの銘柄だけに投資するとリスクが高くなります。値動きの相関が低い複数の銘柄に分けて投資すると、全体の振れ幅を小さくできます。2つの資産の割合を \(w_A,\ w_B\)、ばらつきを \(\sigma_A,\ \sigma_B\)、相関を \(\rho\) とすると、全体の分散は次の式です。</p>
+<div class="fm">\[\sigma_p^2=w_A^2\sigma_A^2+w_B^2\sigma_B^2+2w_Aw_B\rho\,\sigma_A\sigma_B\]</div>
+<figure class="fig" id="fig-mix">
+<figcaption>図6　相関を下げると、混ぜた線（緑）が穏やかになる（半分ずつ）</figcaption>
+<p class="look"><b>見るところ</b>緑の線の上下の振れ幅</p>
+<p class="guess"><b>予想</b>相関 ρ を −1 にすると、緑の線はどうなる？</p>
+<svg viewBox="0 0 360 210" role="img" aria-label="2つの値動きAとBを半分ずつ混ぜた線が、相関を下げると穏やかになる図"></svg>
+<div class="ctl"><label>相関 ρ <input type="range" id="s-mix" min="-1" max="1" step="0.05" value="0.9"></label><button type="button" id="p-mix">▶ 再生</button></div>
+<div class="ro"></div>
+</figure>
+<p>これは練習用の乱数データです。本当の株価ではありません。</p>
+
+<h2>8. 最先端の研究と研究者の仕事</h2>
+<p>統計学は、すでに完成した学問ではありません。</p>
+<p><b>統計的因果推論</b>　「相関がある」ことと「原因と結果である」ことは別です。たとえば「アイスが売れると水難事故が増える」のは、アイスが原因ではなく、「気温が高い」という第3の要因（交絡因子）があるからです。複雑なデータから本当の原因と結果を見分ける理論が研究されています。</p>
+<p><b>プライバシーを守る統計（差分プライバシー）</b>　位置情報や医療データのような個人情報を含むデータを安全に使うため、数学的に決めた量のノイズ（ランダムなズレ）を加えます。一人ひとりの値は隠れるのに、全体の傾向は残ります。ノイズの大きさを動かして確かめてみましょう。</p>
+<figure class="fig" id="fig-noise">
+<figcaption>図7　ノイズを加えても、全体の形と平均は保たれる</figcaption>
+<p class="look"><b>見るところ</b>青い柱の山の位置（平均）と、山の広がり</p>
+<p class="guess"><b>予想</b>ノイズを大きくすると、平均は大きく変わる？</p>
+<svg viewBox="0 0 360 214" role="img" aria-label="300人の点数にノイズを加えたヒストグラムと、元のヒストグラムを重ねた図"></svg>
+<div class="ctl"><label>ノイズの大きさ <input type="range" id="s-noise" min="0" max="40" step="1" value="12"></label><button type="button" id="p-noise">▶ 再生</button></div>
+<div class="ro"></div>
+</figure>
+<p>統計数理研究所（ISM）などの研究機関では、研究者が計算機や AI の手法を使って最先端の統計理論を開発しています。あわせて、高校生や中学生が本物のデータサイエンスに触れられる企画も用意されています。</p>
+
+<h2>9. 難しい用語の言い換え</h2>
+<div class="tw"><table><tr><th>用語</th><th>身近なたとえ</th></tr>
+<tr><td>偏差</td><td>平均からのキョリ</td></tr>
+<tr><td>分散</td><td>ばらつきの平均（2乗バージョン）</td></tr>
+<tr><td>標準偏差</td><td>ばらつきの平均（いつもの単位バージョン）</td></tr>
+<tr><td>相関係数</td><td>2つの仲良し度メーター（-1〜+1）</td></tr>
+<tr><td>外れ値</td><td>ぽつんと離れた極端なデータ</td></tr>
+<tr><td>疑似相関</td><td>見かけ上の勘違い相関</td></tr>
+<tr><td>PPDAC サイクル</td><td>データ探偵の5ステップ調査法</td></tr></table></div>
+
+<h2>10. まとめ</h2>
+<ul><li><b>ばらつきの評価</b>：平均だけでなく、分散・標準偏差で広がりを見る。</li><li><b>相関と外れ値</b>：散布図を描き、外れ値や疑似相関に注意する。</li><li><b>PPDAC</b>：課題を立て、データを集め、分析して結論を出す探究のサイクル。</li><li><b>つながり</b>：大学の線形代数・多変量解析から、AI・経済・医療まで。</li></ul>
+<div class="box"><b>考えてみよう</b><br>① 図3で、最後の1人の点数をどこに動かしても、偏差の合計はどうなる？<br>② 図4で、外れ値を動かすと、相関係数はどう変わる？ 外れ値は、消してよいのだろうか？<br>③ 図6で、相関 ρ が -1 のとき、混ぜた線はどうなる？ それはなぜ？</div>
+<h2>参考資料</h2><ul class="source-list"><li><a href="https://www.nstac.go.jp/use/literacy/ssdse/utility/" target="_blank" rel="noopener noreferrer">統計センター「SSDSEの利活用事例」</a></li><li><a href="https://junshin-hs.ed.jp/inquiry-x-dx/archives/21506" target="_blank" rel="noopener noreferrer">純真高等学校「SSDSEを活用する純真高校の学び：探究的な学びの土壌づくり」</a></li><li><a href="https://www.nii.ac.jp/event/upload/20240903-6_ide.pdf" target="_blank" rel="noopener noreferrer">愛知県立旭丘高等学校「高等学校『情報』データサイエンス教育における実践事例」</a></li><li><a href="https://www.ism.ac.jp/ds_highschool/index.html" target="_blank" rel="noopener noreferrer">統数研データサイエンス・ハイスクール(統計数理研究所)</a></li></ul>
+</div>
+<div class="series-nav"><a href="02-shisu-taisu.html">&larr; 前の回へ：指数関数と対数関数</a><span></span></div>
+<div class="article-footer"><a class="back-link" href="../../">&larr; 数学演習室に戻る</a></div>
+</article>
+<script src="../../vendor/katex/katex.min.js"></script>
+<script src="../../vendor/katex/contrib/auto-render.min.js"></script>
+<script src="motion.js"></script>
+<script>
+(function () {
+'use strict';
+const { S, plot, axes, endLabels, fig, num, nice } = MF;
+MF.math();
+
+/* 練習用の乱数(いつも同じ並びになるように、種を決めて作る) */
+const mean = a => a.reduce((s, x) => s + x, 0) / a.length;
+const sdv = a => { const m = mean(a); return Math.sqrt(mean(a.map(x => (x - m) ** 2))); };
+let sd = 1;
+const rnd = () => (sd = (sd * 1664525 + 1013904223) % 4294967296) / 4294967296;
+const gs = () => { let u = 0; for (let i = 0; i < 12; i++) u += rnd(); return u - 6; };   // ほぼ正規分布(平均0・標準偏差1)
+const hist = (v, lo, hi, nb) => { const c = Array(nb).fill(0), w = (hi - lo) / nb; v.forEach(x => { const k = Math.floor((x - lo) / w); if (k >= 0 && k < nb) c[k]++; }); return c; };
+sd = 7; const obs = Array.from({ length: 300 }, gs);
+sd = 11; const px = [], py = [];
+for (let i = 0; i < 18; i++) { const x = 1 + rnd() * 8; px.push(x); py.push(Math.min(9.5, Math.max(0.5, 0.8 * x + 0.5 + gs() * 0.9))); }
+// 標準化して直交させた2つの変量 e1・e2(平均0・標準偏差1・相関0)。B ＝ ρ e1 ＋ √(1−ρ²) e2 の相関は ρ ちょうど
+sd = 5;
+const stdz = a => { const m = mean(a), s = sdv(a); return a.map(x => (x - m) / s); };
+const e1 = stdz(Array.from({ length: 60 }, gs)), t2 = stdz(Array.from({ length: 60 }, gs));
+const cc = mean(e1.map((x, i) => x * t2[i])), e2 = stdz(t2.map((x, i) => x - cc * e1[i]));
+const corr = (a, b) => { const ma = mean(a), mb = mean(b); let sab = 0, saa = 0, sbb = 0; a.forEach((x, i) => { sab += (x - ma) * (b[i] - mb); saa += (x - ma) ** 2; sbb += (b[i] - mb) ** 2; }); return sab / Math.sqrt(saa * sbb); };
+sd = 3; const sc = Array.from({ length: 300 }, () => 50 + 10 * gs()), lp = Array.from({ length: 300 }, () => { const u = rnd() - 0.5; return -Math.sign(u) * Math.log(1 - 2 * Math.abs(u) + 1e-9); });
+
+/* 図1 観測のズレ */
+fig('fig-obs', {
+  params: { n: { input: 's-obs' } },
+  play: { param: 'n', button: 'p-obs', speed: 40, loop: false, rmStep: 30 },
+  draw(F) {
+    const n = Math.max(1, Math.round(F.p.n)), v = obs.slice(0, n), lo = -3.5, hi = 3.5, w = 0.5, c = hist(v, lo, hi, 14), m = mean(v);
+    const rel = c.map(k => k / n), ym = Math.max(0.25, Math.max(...rel) * 1.15);
+    const P = plot({ x: [lo, hi], y: [0, ym], box: [46, 22, 296, 150] }), X = P.X, Y = P.Y;
+    let s = '';
+    rel.forEach((r, i) => { s += S.rect(X(lo + i * w) + 1, Y(r), X(w) - X(0) - 2, Y(0) - Y(r), 'a', 'fill-opacity=".7"'); });
+    s += axes(P, { x: { step: 1 }, y: { step: nice(ym, 4) }, xAt: lo, origin: null })
+      + S.path(S.fn(x => w * Math.exp(-x * x / 2) / Math.sqrt(2 * Math.PI), lo, hi, 120, P), 'mut', 2)
+      + S.line(X(0), Y(ym), X(0), Y(0), 'd', 1.5, 'stroke-dasharray="4 4"')
+      + S.label(X(0), 14, '真の値（ズレ 0）', 'd', 'middle')
+      + S.label(X(1.25) + 4, Y(w * Math.exp(-0.78) / Math.sqrt(2 * Math.PI)) - 4, '山型（正規分布）', 'mut', 'start')
+      + `<polygon points="${X(m)},${Y(0) + 22} ${X(m) - 6},${Y(0) + 32} ${X(m) + 6},${Y(0) + 32}" fill="var(--b)"/>`
+      + S.label(X(m) + 10, Y(0) + 33, '平均', 'b', 'start')
+      + S.text(X(hi), 228, '横：ズレ（観測値 − 真の値）　縦：相対度数', 'mut', 'end');
+    const out = `観測 <b>${n}</b> 回　ズレの平均 ＝ <b>${num(m, 3)}</b><br>回数が増えるほど、平均は真の値（0）に近づき、形は山型（正規分布）に落ち着きます。`;
+    return { svg: s, out };
+  }
+});
+
+/* 図2 箱ひげ図(段階:①バラバラ ②並べかえ ③5つの値 ④箱ひげ図) */
+const SCORES = [72, 45, 88, 60, 53, 95, 67, 58, 81, 40, 74], SORTED = SCORES.slice().sort((a, b) => a - b);
+const N = SORTED.length, half = Math.floor(N / 2), med = a => { const k = a.length; return k % 2 ? a[(k - 1) / 2] : (a[k / 2 - 1] + a[k / 2]) / 2; };
+const Q2 = med(SORTED), Q1 = med(SORTED.slice(0, half)), Q3 = med(SORTED.slice(N - half)), MIN = SORTED[0], MAX = SORTED[N - 1];
+fig('fig-box', {
+  steps: { labels: ['① バラバラの点数', '② 小さい順に並べる', '③ 5つの値', '④ 箱ひげ図'], start: 1 },
+  draw(F) {
+    const st = F.step, list = st === 1 ? SCORES : SORTED, cx = i => 29 + i * 30;
+    const P = plot({ x: [30, 100], y: [0, 1], box: [30, 180, 300, 0] }), X = P.X;
+    const keys = [[0, '最小値', MIN, 'c', 0], [(N - 1) / 4 | 0, '第1四分位数', Q1, 'a', 1], [(N - 1) / 2, '中央値', Q2, 'b', 0], [N - 1 - ((N - 1) / 4 | 0), '第3四分位数', Q3, 'a', 1], [N - 1, '最大値', MAX, 'c', 0]];
+    const hot = {};
+    if (st >= 3) keys.forEach(k => { hot[k[0]] = k[3]; });
+    let s = '';
+    list.forEach((v, i) => {
+      const c = hot[i];
+      s += `<rect x="${cx(i) - 14}" y="18" width="28" height="24" rx="5" fill="${c ? `var(--${c})` : 'var(--bg)'}" stroke="${c ? `var(--${c})` : 'var(--line)'}"/>`
+        + `<text x="${cx(i)}" y="35" text-anchor="middle" style="fill:${c ? 'var(--card)' : 'var(--fg)'};font-weight:700">${v}</text>`;
+    });
+    s += axes(P, { x: { step: 10 }, y: false });
+    if (st >= 2) SORTED.forEach(v => { s += S.dot(X(v), 172, 4, 'mut'); });
+    if (st >= 3) keys.forEach(([i, name, v, c, row]) => {
+      s += S.label(cx(i), row ? 76 : 58, name, c, 'middle')
+        + S.line(cx(i), row ? 82 : 64, X(v), 134, c, 1.2, 'stroke-dasharray="3 3"') + S.dot(X(v), 172, 5, c);
+    });
+    if (st >= 4) {
+      s += S.line(X(MIN), 150, X(Q1), 150, 'fg', 2) + S.line(X(Q3), 150, X(MAX), 150, 'fg', 2)
+        + S.line(X(MIN), 142, X(MIN), 158, 'fg', 2) + S.line(X(MAX), 142, X(MAX), 158, 'fg', 2)
+        + `<rect x="${X(Q1)}" y="138" width="${X(Q3) - X(Q1)}" height="24" fill="var(--a)" fill-opacity=".15" stroke="var(--a)" stroke-width="2"/>`
+        + S.line(X(Q2), 138, X(Q2), 162, 'b', 3)
+        + S.line(X(Q1), 206, X(Q3), 206, 'a', 2) + S.line(X(Q1), 201, X(Q1), 211, 'a', 2) + S.line(X(Q3), 201, X(Q3), 211, 'a', 2)
+        + S.label((X(Q1) + X(Q3)) / 2, 226, `箱の幅（四分位範囲） ${Q3 - Q1}`, 'a', 'middle');
+    }
+    const outs = [
+      '11人の点数（練習用のつくりもの）。このままでは、真ん中や散らばりが分かりにくい。',
+      `小さい順に並べて、数直線に点を打ちました。真ん中（6番目）の人が <b>${Q2}</b> 点です。`,
+      `最小値 <b>${MIN}</b>、第1四分位数 <b>${Q1}</b>（前半5人の中央値）、中央値 <b>${Q2}</b>、第3四分位数 <b>${Q3}</b>（後半5人の中央値）、最大値 <b>${MAX}</b>。`,
+      `箱の幅（四分位範囲）＝ ${Q3} − ${Q1} ＝ <b>${Q3 - Q1}</b> 点。真ん中の約半分の人が箱に入ります。散らばりが大きいほど、箱は広くなります（範囲 ＝ ${MAX} − ${MIN} ＝ ${MAX - MIN} 点）。`
+    ];
+    return { svg: s, out: outs[st - 1] };
+  }
+});
+
+/* 図3 偏差の合計は 0 */
+fig('fig-dev', {
+  params: { x6: { input: 's-dev' } },
+  draw(F) {
+    const D = [45, 52, 58, 63, 70, F.p.x6], m = mean(D), v = mean(D.map(x => (x - m) ** 2)), sum = D.reduce((s, x) => s + (x - m), 0);
+    const P = plot({ x: [0, 100], y: [0, 1], box: [20, 168, 320, 0] }), X = P.X;
+    let s = axes(P, { x: { step: 20 }, y: false }) + S.line(X(m), 18, X(m), 160, 'd', 2, 'stroke-dasharray="4 4"')
+      + S.label(X(m), 13, '平均', 'd', 'middle') + S.label(X(m) - 26, 13, '← 下（−）', 'b', 'end') + S.label(X(m) + 26, 13, '上（＋）→', 'a', 'start');
+    D.forEach((x, i) => { const y = 32 + i * 24; s += S.line(X(m), y, X(x), y, x >= m ? 'a' : 'b', 5) + S.dot(X(x), y, 5, 'fg'); });
+    s += S.text(X(100), 196, '点数', 'mut', 'end');
+    const out = `点数：45, 52, 58, 63, 70, <b>${Math.round(F.p.x6)}</b>　平均 <b>${num(m, 1)}</b>（青は平均より上、赤は下）<br>`
+      + `偏差の合計 ＝ <b>${num(Math.abs(sum) < 1e-9 ? 0 : sum, 2)}</b>　偏差²の平均 ＝ 分散 <b>${num(v, 1)}</b>　標準偏差 <b>${num(Math.sqrt(v), 1)}</b>`;
+    return { svg: s, out };
+  }
+});
+
+/* 図4 外れ値 */
+const fit = (xs, ys) => { const mx = mean(xs), my = mean(ys); let a = 0, b = 0, c = 0; xs.forEach((x, i) => { a += (x - mx) ** 2; b += (ys[i] - my) ** 2; c += (x - mx) * (ys[i] - my); }); return { r: c / Math.sqrt(a * b), k: c / a, b: my - c / a * mx }; };
+const outF = fig('fig-out', {
+  params: { ox: { input: 's-ox' }, oy: { input: 's-oy' } },
+  draw(F) {
+    const ox = F.p.ox, oy = F.p.oy, inc = document.getElementById('c-out').checked;
+    const A = fit([...px, ox], [...py, oy]), B = fit(px, py), L = inc ? A : B;
+    const P = plot({ x: [0, 10], y: [0, 10], box: [36, 12, 300, 200] }), X = P.X, Y = P.Y;
+    // 直線のうち、0〜10 の四角に入る部分だけ描く
+    let x0 = 0, x1 = 10;
+    if (Math.abs(L.k) > 1e-9) { const xa = (0 - L.b) / L.k, xb = (10 - L.b) / L.k; x0 = Math.max(0, Math.min(xa, xb)); x1 = Math.min(10, Math.max(xa, xb)); }
+    let s = axes(P, { x: { step: 2 }, y: { step: 2 }, origin: 'O' }) + S.text(X(10), 248, '横：x　縦：y', 'mut', 'end');
+    px.forEach((x, i) => { s += S.dot(X(x), Y(py[i]), 4.5, 'a'); });
+    if (x1 > x0) s += S.line(X(x0), Y(L.k * x0 + L.b), X(x1), Y(L.k * x1 + L.b), 'c', 3);
+    s += inc ? S.dot(X(ox), Y(oy), 7, 'b') : S.ring(X(ox), Y(oy), 7, 'b', 2, 'stroke-dasharray="3 2"');
+    // 外れ値の名前:ふつうは右上。右はしなら左、上のはしなら下
+    const oR = ox <= 8, oU = oy <= 8.8;
+    s += S.label(X(ox) + (oR ? 11 : -11), Y(oy) + (oU ? -9 : 22), '外れ値', 'b', oR ? 'start' : 'end');
+    // 回帰直線の名前:外れ値と反対側のはし
+    if (x1 > x0) {
+      // 線の下に書くのは、横軸の数値から離れていて(高さ 2.5 より上)、図の上のはしに近いか、点の少ない側のとき
+      const lx = ox > 5 ? x0 + 0.3 : x1 - 0.3, ly = L.k * lx + L.b, below = ly > 9 || (ly > 2.5 && (L.k >= 0) === (ox > 5));
+      s += S.label(X(lx), Y(ly) + (below ? 18 : -10), '回帰直線', 'c', ox > 5 ? 'start' : 'end');
+    }
+    const out = `相関係数 r ＝ <b>${num(A.r)}</b>（外れ値を含む）／ <b>${num(B.r)}</b>（含まない）<br>いま表示している直線の傾き ＝ <b>${num(L.k)}</b>`;
+    return { svg: s, out };
+  }
+});
+document.getElementById('c-out').addEventListener('change', () => outF.draw());
+
+/* PPDAC:札をタップしたときだけ切りかえる */
+const PD = ['どんな問題を解きたい？ 例：地域の若者が減っているのはなぜ？', 'どんなデータを、どう集める？ 計画を立てる', '公的データやアンケートでデータを集める', 'グラフや相関係数で、特徴やパターンを見つける', '分析から解決策を提案し、ふり返る（そして次の P へ）'];
+const chips = [...document.querySelectorAll('#ppdac button')];
+const showPD = k => { chips.forEach((b, i) => b.setAttribute('aria-pressed', String(i === k))); document.getElementById('ppdac-out').textContent = PD[k]; };
+chips.forEach((b, i) => b.addEventListener('click', () => showPD(i)));
+showPD(0);
+
+/* 図5 ベクトルの角と散布図(標本相関がちょうど cosθ) */
+fig('fig-vec', {
+  params: { t: { input: 's-vec' } },
+  play: { param: 't', button: 'p-vec', speed: 20, loop: true, rmStep: 30 },
+  draw(F) {
+    const deg = F.p.t, th = deg * Math.PI / 180, r = Math.cos(th), sn = Math.sin(th);
+    const cx = 95, cy = 118, l = 72, bx = cx + l * Math.cos(th), by = cy - l * sn;
+    let s = S.line(cx, cy, cx + l, cy, 'a', 4) + S.line(cx, cy, bx, by, 'b', 4) + S.arc(cx, cy, 22, 0, th, 'd', 2) + S.dot(cx, cy, 3, 'fg')
+      + S.label(cx + l, cy + 20, 'x の偏差', 'a', 'end')
+      + S.label(Math.min(Math.max(bx, 44), 146), by - 10, 'y の偏差', 'b', 'middle');
+    if (deg > 0) s += S.label(cx + 34 * Math.cos(th / 2), cy - 34 * Math.sin(th / 2) + 5, 'θ', 'd', 'middle');
+    // 右:散布図
+    const P = plot({ x: [-3.5, 3.5], y: [-3.5, 3.5], box: [206, 30, 148, 148] }), X = P.X, Y = P.Y;
+    const ys = e1.map((x, i) => r * x + sn * e2[i]);
+    s += axes(P, { x: { ticks: [-2, 2] }, y: { ticks: [-2, 2] }, origin: 'O' });
+    e1.forEach((x, i) => { if (Math.abs(ys[i]) <= 3.5) s += S.dot(X(x), Y(ys[i]), 2.6, 'b'); });
+    s += S.label(X(0), 18, `散布図（r ＝ ${num(corr(e1, ys))}）`, 'fg', 'middle');
+    // 下:相関係数のメーター
+    const G = plot({ x: [-1, 1], y: [0, 1], box: [44, 222, 272, 0] });
+    s += S.label(44, 208, '相関係数 r', 'c', 'start') + axes(G, { x: { ticks: [-1, -0.5, 0, 0.5, 1] }, y: false }) + S.dot(G.X(r), 222, 7, 'c');
+    const out = `θ ＝ <b>${Math.round(deg)}°</b>　cos θ ＝ <b>${num(r)}</b>　散布図の相関係数 r ＝ <b>${num(corr(e1, ys))}</b>`
+      + (Math.round(deg) <= 3 ? '　→ 同じ向き：1' : Math.abs(deg - 90) < 2 ? '　→ 直角：0（相関なし）' : Math.round(deg) >= 177 ? '　→ 真逆：−1' : '');
+    return { svg: s, out };
+  }
+});
+
+/* 図6 半分ずつ混ぜる */
+fig('fig-mix', {
+  params: { rho: { input: 's-mix' } },
+  play: { param: 'rho', button: 'p-mix', speed: 0.3, loop: true, rmStep: 0.25 },
+  draw(F) {
+    const rho = Math.max(-1, Math.min(1, F.p.rho)), k = Math.sqrt(Math.max(0, 1 - rho * rho));
+    const A = e1, B = e1.map((v, i) => rho * v + k * e2[i]), M = A.map((v, i) => (v + B[i]) / 2);
+    const P = plot({ x: [1, 60], y: [-3.6, 3.6], box: [36, 12, 250, 160] }), X = P.X, Y = P.Y;   // A・B の値は ±3.6 に入る(検算ずみ)
+    const line = a => a.map((v, i) => (i ? 'L' : 'M') + X(i + 1).toFixed(1) + ' ' + Y(v).toFixed(1)).join('');
+    const s = axes(P, { x: { ticks: [10, 20, 30, 40, 50, 60] }, y: { ticks: [-2, -1, 1, 2] }, origin: null, xLabels: 'bottom' })
+      + S.path(line(A), 'a', 1.5) + S.path(line(B), 'd', 1.5) + S.path(line(M), 'c', 3.5)
+      + endLabels([{ y: Y(A[59]), text: 'A', c: 'a' }, { y: Y(B[59]), text: 'B', c: 'd' }, { y: Y(M[59]), text: '半分ずつ', c: 'c' }], X(60) + 6, { gap: 16, top: 14, bottom: 176 })
+      + S.text(X(60), 206, '日', 'mut', 'end');
+    const out = `相関 ρ ＝ <b>${num(rho)}</b>　A のばらつき ＝ ${num(sdv(A))}、混ぜたもの ＝ <b>${num(sdv(M))}</b>（式から ${'√((1＋ρ)÷2)'} ＝ ${num(Math.sqrt((1 + rho) / 2))}）<br>相関が低いほど、混ぜたもののばらつきは小さくなります。`;
+    return { svg: s, out };
+  }
+});
+
+/* 図7 ノイズを加える */
+fig('fig-noise', {
+  params: { s: { input: 's-noise' } },
+  play: { param: 's', button: 'p-noise', speed: 8, loop: true, rmStep: 8 },
+  draw(F) {
+    const s0 = F.p.s, nz = sc.map((v, i) => v + s0 * lp[i]), lo = -40, hi = 140, nb = 36, c0 = hist(sc, lo, hi, nb), c1 = hist(nz, lo, hi, nb), bw = (hi - lo) / nb;
+    const P = plot({ x: [lo, hi], y: [0, 80], box: [40, 26, 300, 150] }), X = P.X, Y = P.Y;
+    let s = '';
+    c1.forEach((k, i) => { s += S.rect(X(lo + i * bw) + 1, Y(Math.min(k, 80)), X(bw) - X(0) - 2, Y(0) - Y(Math.min(k, 80)), 'a', 'fill-opacity=".55"'); });
+    c0.forEach((k, i) => { s += `<rect x="${(X(lo + i * bw) + 1).toFixed(1)}" y="${Y(Math.min(k, 80)).toFixed(1)}" width="${(X(bw) - X(0) - 2).toFixed(1)}" height="${(Y(0) - Y(Math.min(k, 80))).toFixed(1)}" fill="none" stroke="var(--d)" stroke-width="1.5"/>`; });
+    s += axes(P, { x: { step: 20 }, y: { step: 20 }, xAt: lo, origin: null })
+      + S.label(40, 16, '橙の枠：元のデータ', 'd', 'start') + S.label(340, 16, '青：ノイズを加えたデータ', 'a', 'end')
+      + S.text(X(hi), 210, '横：点数　縦：人数', 'mut', 'end');
+    const out = `平均：元 <b>${num(mean(sc), 1)}</b> → ノイズ後 <b>${num(mean(nz), 1)}</b>　ばらつき（標準偏差）：元 <b>${num(sdv(sc), 1)}</b> → ノイズ後 <b>${num(sdv(nz), 1)}</b><br>`
+      + '一人ひとりの値は大きくぶれますが、全体の平均はほとんど変わりません。';
+    return { svg: s, out };
+  }
+});
+})();
+</script>
+</body>
+</html>
