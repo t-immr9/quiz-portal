@@ -128,40 +128,52 @@ const sq = (x, y, s, c, op, ex) => S.rect(x, y, s, s, c, `fill-opacity="${op}" s
 
 /* 図1 1071 × 1029 */
 const W1 = 1071, H1 = 1029, T1 = tiling(W1, H1), E1 = euclid(W1, H1), N1 = T1.cuts.length;   // 27 個
-const M = { x: 40, y: 30, k: 250 / W1 };                                // 全体の図
-const Z = { x0: 1029, y0: 924, w: 42, h: 105, sx: 300, sy: 140 };       // 拡大する場所(のこりの細い長方形の下のはし)
-Z.k = 50 / Z.w;
+/* 全体の図:はじめは大きく(BIG)。1つめの正方形を切り取る終わりごろ(k が 0.6→1)に、左上の小さな図(SMALL)へ縮む */
+const BIG = { x: 40, y: 30, k: 250 / W1 }, SMALL = { x: 26, y: 40, k: 120 / W1 };
+/* 拡大の窓:全体の右はし(横 987〜1071、たて 126)。たての位置は、いま切り取っているところについていく */
+const Z = { x0: W1 - 84, w: 84, h: 126, sx: 186, sy: 34 };
+Z.k = 240 / Z.h;                                                         // 拡大の図は 160 × 240
+const lerp = (a, b, t) => a + (b - a) * t;
 const bCut = document.getElementById('b-cut');
 const F1 = MF.fig('fig-cut', {
   params: { k: { value: 0, min: 0, max: N1 } },
   play: { param: 'k', button: 'p-cut', speed: 2.5, loop: false, label: '▶ 続けて切り取る', rmLabel: '▶ 1つずつ切り取る', rmStep: 1 },
   draw(F) {
-    const k = F.p.k, n = Math.min(N1, Math.floor(k + 1e-9)), fr = k - n;
+    const k = F.p.k, n = Math.max(0, Math.min(N1, Math.floor(k + 1e-9))), fr = k - n;
+    const t = Math.max(0, Math.min(1, (k - 0.6) / 0.4));                // 0:大きい全体の図 → 1:小さい全体の図＋拡大
+    const M = { x: lerp(BIG.x, SMALL.x, t), y: lerp(BIG.y, SMALL.y, t), k: lerp(BIG.k, SMALL.k, t) };
     const mx = v => M.x + v * M.k, my = v => M.y + v * M.k;
-    const zx = v => Z.sx + (v - Z.x0) * Z.k, zy = v => Z.sy + (v - Z.y0) * Z.k;
     let s = S.rect(mx(0), my(0), W1 * M.k, H1 * M.k, 'card', 'stroke="var(--mut)" stroke-width="1.5"');
     const cutsDrawn = T1.cuts.map((c, i) => ({ c, op: i < n ? 0.3 : (i === n ? 0.3 * fr : 0) })).filter(o => o.op > 0);
     cutsDrawn.forEach(({ c, op }) => { s += sq(mx(c.x), my(c.y), c.s * M.k, PAL[c.g], op.toFixed(3)); });
     if (n >= 1) s += S.label(mx(H1 / 2), my(H1 / 2) + 5, '1029', 'a', 'middle');
     const R = T1.rest[n];
-    if (n < N1) s += S.rect(mx(R.x), my(R.y), R.w * M.k, R.h * M.k, 'b', 'fill-opacity="0" stroke="var(--b)" stroke-width="2.5"');
-    s += S.label(mx(W1 / 2), 22, '横 1071', 'fg', 'middle') + S.label(28, my(H1 / 2), 'たて 1029', 'fg', 'middle', -90);
-    // 拡大図(1つめの正方形を切り取ったあと)
-    if (k > 1) {
-      s += S.rect(mx(Z.x0), my(Z.y0), Z.w * M.k, Z.h * M.k, 'fg', 'fill-opacity="0" stroke="var(--mut)" stroke-width="1"')
-        + S.line(mx(Z.x0 + Z.w), my(Z.y0), Z.sx, Z.sy, 'mut', 1, 'stroke-dasharray="3 3"')
-        + S.line(mx(Z.x0 + Z.w), my(Z.y0 + Z.h), Z.sx, zy(Z.y0 + Z.h), 'mut', 1, 'stroke-dasharray="3 3"')
+    if (n < N1) s += S.rect(mx(R.x), my(R.y), R.w * M.k, R.h * M.k, 'b', 'fill-opacity="0" stroke="var(--b)" stroke-width="' + lerp(2.5, 1.5, t) + '"');
+    s += S.label(mx(W1 / 2), my(0) - 8, '横 1071', 'fg', 'middle') + S.label(mx(0) - 12, my(H1 / 2), 'たて 1029', 'fg', 'middle', -90);
+    // 拡大図(1つめの正方形を切り取ったあと)。窓のたての位置 = いま切り取っている正方形のあたり
+    if (t > 0) {
+      const R2 = T1.rest[Math.min(N1, n + 1)], fy = n < N1 ? lerp(R.y, R2.y, fr) : R.y;
+      const zy0 = Math.max(0, Math.min(H1 - Z.h, fy - 42));
+      const zx = v => Z.sx + (v - Z.x0) * Z.k, zy = v => Z.sy + (v - zy0) * Z.k;
+      let z = S.rect(mx(Z.x0), my(zy0), Z.w * M.k, Z.h * M.k, 'fg', 'fill-opacity="0" stroke="var(--fg)" stroke-width="1.2"')
+        + S.line(mx(W1), my(zy0), Z.sx, Z.sy, 'mut', 1, 'stroke-dasharray="3 3"')
+        + S.line(mx(W1), my(zy0 + Z.h), Z.sx, Z.sy + Z.h * Z.k, 'mut', 1, 'stroke-dasharray="3 3"')
         + S.rect(Z.sx, Z.sy, Z.w * Z.k, Z.h * Z.k, 'card', 'stroke="var(--mut)" stroke-width="1.5"')
-        + S.label(Z.sx + Z.w * Z.k / 2, Z.sy - 8, '拡大', 'mut', 'middle');
-      cutsDrawn.filter(({ c }) => c.x >= Z.x0 && c.y >= Z.y0).forEach(({ c, op }) => {
-        s += sq(zx(c.x), zy(c.y), c.s * Z.k, PAL[c.g], op.toFixed(3));
-        if (op > 0.15) s += S.label(zx(c.x + c.s / 2), zy(c.y + c.s / 2) + 5, String(c.s), PAL[c.g], 'middle');
+        + S.label(Z.sx + Z.w * Z.k / 2, Z.sy - 8, '拡大（いま切り取る所）', 'mut', 'middle');
+      let inner = '';
+      cutsDrawn.forEach(({ c, op }) => {
+        if (c.y + c.s < zy0 || c.y > zy0 + Z.h || c.x + c.s < Z.x0) return;   // 窓の外
+        inner += sq(zx(c.x), zy(c.y), c.s * Z.k, PAL[c.g], op.toFixed(3));
+        const cy = c.y + c.s / 2;                                          // 名前は、正方形の中心が窓の中にあるときだけ
+        if (c.s < 1000 && op > 0.15 && cy > zy0 + 8 && cy < zy0 + Z.h - 8) inner += S.label(zx(c.x + c.s / 2), zy(c.y + c.s / 2) + 5, String(c.s), PAL[c.g], 'middle');
       });
-      if (n < N1 && R.y + R.h > Z.y0) {
-        const y0 = Math.max(R.y, Z.y0);
-        s += S.rect(zx(R.x), zy(y0), R.w * Z.k, (R.y + R.h - y0) * Z.k, 'b', 'fill-opacity="0" stroke="var(--b)" stroke-width="2.5"');
-      }
-      if (n === N1) { const c = T1.cuts[N1 - 1]; s += S.rect(zx(c.x), zy(c.y), c.s * Z.k, c.s * Z.k, 'b', 'fill-opacity="0" stroke="var(--b)" stroke-width="3"'); }
+      if (n >= 1) inner += S.label(Z.sx + 21 * Z.k, Z.sy + Z.h * Z.k / 2, '1029 の正方形', 'a', 'middle', -90);
+      if (n < N1) inner += S.rect(zx(R.x), zy(R.y), R.w * Z.k, R.h * Z.k, 'b', 'fill-opacity="0" stroke="var(--b)" stroke-width="2.5"');
+      else { const c = T1.cuts[N1 - 1]; inner += S.rect(zx(c.x), zy(c.y), c.s * Z.k, c.s * Z.k, 'b', 'fill-opacity="0" stroke="var(--b)" stroke-width="3"'); }
+      // 窓の外にはみ出す部分は切る
+      z += `<defs><clipPath id="zoom-clip"><rect x="${Z.sx}" y="${Z.sy}" width="${Z.w * Z.k}" height="${Z.h * Z.k}"/></clipPath></defs><g clip-path="url(#zoom-clip)">${inner}</g>`
+        + S.rect(Z.sx, Z.sy, Z.w * Z.k, Z.h * Z.k, 'card', 'fill-opacity="0" stroke="var(--mut)" stroke-width="1.5"');
+      s += `<g opacity="${t.toFixed(3)}">${z}</g>`;
     }
     // 説明:今どの割り算の途中か
     let out = `切り取った正方形 <b>${n}</b> 個（全部で ${N1} 個）<br>`;

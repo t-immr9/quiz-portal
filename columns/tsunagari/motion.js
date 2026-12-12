@@ -152,7 +152,7 @@
   /* ---------- 再生のくり返し(再生中の図があるときだけ動く) ---------- */
   var live = [], raf = 0, last = 0;
   function frame(t) {
-    var dt = Math.min((t - last) / 1000, 0.1);
+    var dt = Math.max(0, Math.min((t - last) / 1000, 0.1));
     last = t;
     live.slice().forEach(function (F) { F._advance(dt); });
     raf = live.length ? requestAnimationFrame(frame) : 0;
