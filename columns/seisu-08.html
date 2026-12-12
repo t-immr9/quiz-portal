@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>どんな偶数も、2つの素数の和になる？ 280年以上解けない「ゴールドバッハ予想」｜整数のふしぎ</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+<script defer src="../vendor/katex/katex.min.js"></script>
+<script defer src="../vendor/katex/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],strict:false})"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@500;700;900&family=Noto+Sans+JP:wght@400;500;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#10233d;--panel:#17335a;--grid-line:rgba(140,178,224,.14);--paper:#eef2f7;--paper-dim:#dbe3ee;--orange:#ff7a3d;--orange-dim:#c85f2c;--yellow:#ffcc33;--ink-text:#16233a;--paper-sub:#55637c}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:linear-gradient(var(--grid-line) 1px,transparent 1px) 0 0/40px 40px,linear-gradient(90deg,var(--grid-line) 1px,transparent 1px) 0 0/40px 40px,var(--ink);color:var(--paper);font-family:'Noto Sans JP',sans-serif;line-height:1.9}a{color:var(--orange)}
+.topbar{position:sticky;top:0;z-index:10;background:rgba(16,35,61,.96);backdrop-filter:blur(4px);border-bottom:1px solid #2c4f7c;padding:12px 20px}.topbar-inner{max-width:760px;margin:0 auto;font-family:'JetBrains Mono',monospace;font-size:.8rem}.topbar a{color:#9fb6d6;text-decoration:none}.topbar a:hover{color:#fff}
+.article{max-width:760px;margin:0 auto;padding:0 20px 100px}.eyecatch-wrap{margin:28px 0 0;border-radius:6px;overflow:hidden;border:1px solid #2c4f7c;background:var(--panel);min-height:180px}.eyecatch-wrap img{width:100%;height:auto;object-fit:cover;display:block}.article-meta{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:22px 0 10px}.pill{font-family:'JetBrains Mono',monospace;font-size:.7rem;letter-spacing:.06em;text-transform:uppercase;color:var(--orange);border:1px solid var(--orange-dim);border-radius:20px;padding:4px 12px}.article-date{font-family:'JetBrains Mono',monospace;font-size:.78rem;color:#7f96b8}
+h1.article-title{font-family:'Zen Kaku Gothic New',sans-serif;font-weight:900;font-size:clamp(1.6rem,4vw,2.3rem);color:#fff;margin:0 0 8px;letter-spacing:.01em}p.article-lead{color:#c3d2e6;font-size:1rem;margin:0 0 8px;max-width:60ch}.article-body{margin-top:36px}.article-body h2{font-family:'Zen Kaku Gothic New',sans-serif;font-weight:700;font-size:1.3rem;color:#fff;margin:44px 0 16px;padding-left:14px;border-left:4px solid var(--orange)}.article-body p{color:#dbe6f4;font-size:.98rem;margin:0 0 18px}.article-body strong{color:#fff}
+figure.inline-figure{margin:28px 0;padding:0}figure.inline-figure img{width:100%;border-radius:6px;border:1px solid #2c4f7c;display:block;background:var(--paper)}figure.inline-figure figcaption{font-size:.8rem;color:#7f96b8;margin-top:8px;text-align:center}.try-box{background:var(--paper);color:var(--ink-text);border-radius:6px;padding:20px 22px;margin:28px 0;box-shadow:0 3px 0 rgba(0,0,0,.18);border:1px solid var(--paper-dim)}.try-box .try-label{font-family:'JetBrains Mono',monospace;font-size:.7rem;letter-spacing:.06em;color:var(--orange-dim);text-transform:uppercase;display:block;margin-bottom:8px}.try-box p,.try-box li{color:var(--ink-text);font-size:.92rem}.try-box strong{color:var(--ink-text)}.try-box p{margin:0 0 10px}.try-box p:last-child{margin-bottom:0}.try-box ul{margin:8px 0 0;padding-left:1.4em}.try-box li{margin:6px 0;font-weight:500}.try-box li::marker{color:var(--orange-dim)}
+.calc-table{width:100%;border-collapse:collapse;margin:20px 0;font-family:'JetBrains Mono',monospace;font-size:.92rem}.calc-table td{padding:8px 10px;border-bottom:1px solid #2c4f7c}.calc-table td:first-child{color:#c3d2e6}.calc-table td:last-child{text-align:right;font-weight:600;color:#fff}.calc-table tr.highlight td{color:var(--orange);font-weight:700}.formula{font-family:'JetBrains Mono',monospace}.source-list{font-size:.82rem;color:#9fb6d6;padding-left:1.4em}.source-list li{margin-bottom:8px}.series-nav{margin-top:44px;padding-top:20px;border-top:1px solid #2c4f7c;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}.series-nav a,.back-link{font-family:'Zen Kaku Gothic New',sans-serif;font-weight:700;font-size:.86rem;text-decoration:none;color:#9fb6d6;border:1px solid #2c4f7c;border-radius:20px;padding:8px 16px}.series-nav a:hover,.back-link:hover{color:#fff;border-color:var(--orange)}.article-footer{margin-top:32px;padding-top:24px;border-top:1px solid #2c4f7c;display:flex;justify-content:center}
+
+/* 式(KaTeX) */
+.eq{font-size:1.2rem;text-align:center;margin:22px 0;color:#fff;overflow-x:auto;overflow-y:hidden}
+.article-body .katex{font-size:1.08em}
+/* やってみよう：素数の表と答え */
+.prime-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;list-style:none;margin:10px 0 14px;padding:0}
+.try-box .prime-grid li{margin:0;text-align:center;background:#fff;border:1px solid var(--paper-dim);border-radius:4px;padding:3px 0;font-family:'JetBrains Mono',monospace;font-weight:600}
+.try-box details{margin-top:14px;border-top:1px dashed var(--paper-dim);padding-top:10px}.try-box summary{cursor:pointer;font-weight:700;color:var(--orange-dim)}.try-box details p{margin:4px 0}
+.calc-table.wide td{text-align:right}.calc-table.wide td:first-child{text-align:left}
+.calc-table tr.head td{color:#7f96b8;font-size:.78rem;font-weight:500}
+@media(max-width:640px){.article{padding:0 16px 72px}h1.article-title{font-size:1.5rem}.article-body h2{font-size:1.15rem;margin:36px 0 12px}.calc-table{font-size:.82rem}.calc-table td{padding:7px 5px}.eyecatch-wrap{min-height:120px}}
+</style></head><body>
+<div class="topbar"><div class="topbar-inner"><a href="../">&larr; 数学演習室に戻る</a></div></div>
+<article class="article">
+<div class="eyecatch-wrap"><img src="../images/columns/seisu-08-eyecatch.webp" alt="どんな偶数も、2つの素数の和になる？ 4＝2＋2、6＝3＋3、8＝3＋5のカードと、「まだ証明されていない」の印。ゴールドバッハ予想（1742年〜）" decoding="async"></div>
+<div class="article-meta"><span class="pill">整数のふしぎ</span><span class="article-date">第8回・2026年12月</span></div>
+<h1 class="article-title">どんな偶数も、2つの素数の和になる？ 280年以上解けない「ゴールドバッハ予想」</h1>
+<p class="article-lead">4 ＝ 2 ＋ 2、6 ＝ 3 ＋ 3、8 ＝ 3 ＋ 5。偶数を2つの素数のたし算で表してみると、どこまでもうまくいきそうです。でも、それが「どんな偶数でも」正しいかどうかは、280年以上たった今も、だれにも分かっていません。</p>
+<div class="article-body">
+<h2>4＝2＋2、6＝3＋3、8＝3＋5…</h2>
+<p><strong>素数</strong>とは、1 とその数自身でしか割り切れない、2 以上の整数のことだ（2、3、5、7、11、…）。1 は素数に入れない。</p>
+<p>4 から順に、偶数を2つの素数の和で表してみよう。同じ素数を2回使ってもよい。</p>
+<table class="calc-table"><tr><td>4</td><td>\(2+2\)</td></tr><tr><td>6</td><td>\(3+3\)</td></tr><tr><td>8</td><td>\(3+5\)</td></tr><tr><td>10</td><td>\(3+7 = 5+5\)</td></tr><tr><td>12</td><td>\(5+7\)</td></tr></table>
+<p>どれもうまくいく。10 のように、表し方が2通りある偶数もある（\(3+7\) と \(7+3\) は同じ分け方として数える）。</p>
+<div class="try-box"><span class="try-label">大切なポイント</span><p><strong>ゴールドバッハ予想：4 以上のどんな偶数も、2つの素数の和で表せる。</strong></p><p>「予想」とは、正しそうだけれど、まだ証明されていない主張のことだ。</p></div>
+<div class="try-box"><span class="try-label">やってみよう</span><p>4 から 50 までの偶数を、2つの素数の和で表してみよう。使う素数は、下の表の15個で足りる。2通り以上ある偶数は、全部見つけられるかな。</p>
+<ul class="prime-grid"><li>2</li><li>3</li><li>5</li><li>7</li><li>11</li><li>13</li><li>17</li><li>19</li><li>23</li><li>29</li><li>31</li><li>37</li><li>41</li><li>43</li><li>47</li></ul>
+<p>ヒント：偶数から表の素数を1つ引いて、残りが表にあるかを調べる（例：\(50-3=47\)。47 は表にあるので、\(50=3+47\)）。</p>
+<p>50 までで、分け方がいちばん多い偶数はどれだろう。</p>
+<details><summary>答え（すべての分け方）</summary><p>\(4 = 2+2\)</p><p>\(6 = 3+3\)</p><p>\(8 = 3+5\)</p><p>\(10 = 3+7 = 5+5\)</p><p>\(12 = 5+7\)</p><p>\(14 = 3+11 = 7+7\)</p><p>\(16 = 3+13 = 5+11\)</p><p>\(18 = 5+13 = 7+11\)</p><p>\(20 = 3+17 = 7+13\)</p><p>\(22 = 3+19 = 5+17 = 11+11\)</p><p>\(24 = 5+19 = 7+17 = 11+13\)</p><p>\(26 = 3+23 = 7+19 = 13+13\)</p><p>\(28 = 5+23 = 11+17\)</p><p>\(30 = 7+23 = 11+19 = 13+17\)</p><p>\(32 = 3+29 = 13+19\)</p><p>\(34 = 3+31 = 5+29 = 11+23 = 17+17\)</p><p>\(36 = 5+31 = 7+29 = 13+23 = 17+19\)</p><p>\(38 = 7+31 = 19+19\)</p><p>\(40 = 3+37 = 11+29 = 17+23\)</p><p>\(42 = 5+37 = 11+31 = 13+29 = 19+23\)</p><p>\(44 = 3+41 = 7+37 = 13+31\)</p><p>\(46 = 3+43 = 5+41 = 17+29 = 23+23\)</p><p>\(48 = 5+43 = 7+41 = 11+37 = 17+31 = 19+29\)</p><p>\(50 = 3+47 = 7+43 = 13+37 = 19+31\)</p><p>いちばん多いのは 48 の5通り。</p></details></div>
+<h2>大きくなるほど分け方が増える</h2>
+<p>30 は、7＋23、11＋19、13＋17 の3通り。100 は、3＋97、11＋89、17＋83、29＋71、41＋59、47＋53 の6通りで表せる。</p>
+<figure class="inline-figure"><img src="../images/columns/seisu-08-figure.webp" alt="30と100を2つの素数の和に分ける図。30の数直線では7と23、11と19、13と17が弧で結ばれ、真ん中は15。100の数直線では3と97、11と89、17と83、29と71、41と59、47と53が弧で結ばれ、真ん中は50" loading="lazy" decoding="async"><figcaption>組になる2つの素数は、真ん中（15、50）から左右に同じだけはなれている</figcaption></figure>
+<p>図のように、組になる2つの素数は、真ん中の数から同じだけはなれている。30 なら、\(15-8=7\) と \(15+8=23\) が組になる。偶数を2つの素数に分けることは、「真ん中から同じきょりにある2つの素数のペアを探すこと」と同じだ。</p>
+<p>数を大きくして、分け方の数を数えてみた（プログラムで数えた）。</p>
+<table class="calc-table wide"><tr class="head"><td>偶数</td><td>分け方の数</td></tr><tr><td>10</td><td>2通り</td></tr><tr><td>30</td><td>3通り</td></tr><tr><td>60</td><td>6通り</td></tr><tr><td>100</td><td>6通り</td></tr><tr><td>1000</td><td>28通り</td></tr><tr><td>10000</td><td>127通り</td></tr></table>
+<p>数が大きくなると、分け方はどんどん増える。ただし、きれいに増え続けるわけではない。90 は9通りあるのに、98 は3通りしかない。でこぼこしながら、全体として増えていく。</p>
+<p>こんなに分け方が増えるなら、2つの素数で表せない偶数なんて、なさそうに思える。でも、「なさそう」と「ない」は、ちがう。</p>
+<h2>1742年の手紙から始まった問題</h2>
+<p>この予想の名前は、数学者クリスティアン・ゴールドバッハから来ている。1742年6月7日、ゴールドバッハは、文通していた数学者レオンハルト・オイラーへの手紙の余白に、「2 より大きい整数は、3つの素数の和で表せるようだ」と書いた。ゴールドバッハは、今とちがって、1 も素数に数えていた。</p>
+<p>6月30日付けの返事で、オイラーは「どんな偶数も2つの素数の和である」という形を取り上げて、「証明はできないが、完全に確かな定理だと思う」と書いた。今、ゴールドバッハ予想と呼ばれているのは、この形だ。</p>
+<p>オイラーほどの数学者が「確かだ」と思いながら証明できなかった問題は、それから280年以上たった今も、解かれていない。</p>
+<h2>コンピュータで確かめても証明にはならない</h2>
+<p>今は、コンピュータで、とても大きな数まで確かめられる。研究者たちのチームが、たくさんのコンピュータを使って計算を続け、2012年4月に、\(4\times10^{18}\) までのすべての偶数で、予想が成り立つことを確かめた。4 のあとに 0 が18個つく数で、400京にあたる。</p>
+<p>それでも、これは証明ではない。偶数は、どこまでも限りなく続く。400京までがすべて正しくても、その先のどこかに、2つの素数で表せない偶数が1つでもあれば、予想はまちがいになる。第3回のコラッツ予想、第4回のフェルマーの最終定理でも見たように、どれだけ多くの例を確かめても、「すべての偶数」について言うには、証明が必要だ。</p>
+<p>よく似た「奇数版」の予想（5 より大きい奇数は、3つの素数の和で表せる）は、2013年に証明が発表された。しかし、奇数版が正しくても、偶数版が正しいことにはならない。4 ＝ 2 ＋ 2 から始まるこの問題は、今も、数学の大きななぞとして残っている。</p>
+<div class="try-box"><span class="try-label">考えてみよう</span><p>「100 までの偶数は全部確かめたから、ゴールドバッハ予想は正しい」と言う友だちに、どう説明すればよいだろう。</p></div>
+<h2>参考資料</h2>
+<ul class="source-list">
+<li><a href="https://en.wikipedia.org/wiki/Goldbach%27s_conjecture" target="_blank" rel="noopener noreferrer">Wikipedia（英語版）「Goldbach's conjecture」</a></li>
+<li><a href="https://sweet.ua.pt/tos/goldbach.html" target="_blank" rel="noopener noreferrer">Tomás Oliveira e Silva「Goldbach conjecture verification」</a></li>
+<li><a href="https://mathshistory.st-andrews.ac.uk/Biographies/Goldbach/" target="_blank" rel="noopener noreferrer">MacTutor History of Mathematics「Christian Goldbach (1690 - 1764) - Biography」</a></li>
+</ul>
+</div>
+<div class="series-nav"><a href="seisu-07.html">&larr; 前の回：電卓なしで一発判定！「9の倍数」のひみつ</a><span></span></div>
+<div class="article-footer"><a class="back-link" href="../">&larr; 数学演習室に戻る</a></div>
+</article></body></html>

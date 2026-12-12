@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>クラス40人、誕生日が同じ人がいる確率は？「誕生日のパラドックス」｜数学と社会</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+<script defer src="../vendor/katex/katex.min.js"></script>
+<script defer src="../vendor/katex/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],strict:false})"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@500;700;900&family=Noto+Sans+JP:wght@400;500;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#10233d;--panel:#17335a;--grid-line:rgba(140,178,224,.14);--paper:#eef2f7;--paper-dim:#dbe3ee;--orange:#ff7a3d;--orange-dim:#c85f2c;--yellow:#ffcc33;--ink-text:#16233a;--paper-sub:#55637c}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:linear-gradient(var(--grid-line) 1px,transparent 1px) 0 0/40px 40px,linear-gradient(90deg,var(--grid-line) 1px,transparent 1px) 0 0/40px 40px,var(--ink);color:var(--paper);font-family:'Noto Sans JP',sans-serif;line-height:1.9}a{color:var(--orange)}
+.topbar{position:sticky;top:0;z-index:10;background:rgba(16,35,61,.96);backdrop-filter:blur(4px);border-bottom:1px solid #2c4f7c;padding:12px 20px}.topbar-inner{max-width:760px;margin:0 auto;font-family:'JetBrains Mono',monospace;font-size:.8rem}.topbar a{color:#9fb6d6;text-decoration:none}.topbar a:hover{color:#fff}
+.article{max-width:760px;margin:0 auto;padding:0 20px 100px}.eyecatch-wrap{margin:28px 0 0;border-radius:6px;overflow:hidden;border:1px solid #2c4f7c;background:var(--panel);min-height:180px}.eyecatch-wrap img{width:100%;height:auto;object-fit:cover;display:block}.article-meta{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:22px 0 10px}.pill{font-family:'JetBrains Mono',monospace;font-size:.7rem;letter-spacing:.06em;text-transform:uppercase;color:var(--orange);border:1px solid var(--orange-dim);border-radius:20px;padding:4px 12px}.article-date{font-family:'JetBrains Mono',monospace;font-size:.78rem;color:#7f96b8}
+h1.article-title{font-family:'Zen Kaku Gothic New',sans-serif;font-weight:900;font-size:clamp(1.6rem,4vw,2.3rem);color:#fff;margin:0 0 8px;letter-spacing:.01em}p.article-lead{color:#c3d2e6;font-size:1rem;margin:0 0 8px;max-width:60ch}.article-body{margin-top:36px}.article-body h2{font-family:'Zen Kaku Gothic New',sans-serif;font-weight:700;font-size:1.3rem;color:#fff;margin:44px 0 16px;padding-left:14px;border-left:4px solid var(--orange)}.article-body p{color:#dbe6f4;font-size:.98rem;margin:0 0 18px}.article-body strong{color:#fff}
+figure.inline-figure{margin:28px 0;padding:0}figure.inline-figure img{width:100%;border-radius:6px;border:1px solid #2c4f7c;display:block;background:var(--paper)}figure.inline-figure figcaption{font-size:.8rem;color:#7f96b8;margin-top:8px;text-align:center}.try-box{background:var(--paper);color:var(--ink-text);border-radius:6px;padding:20px 22px;margin:28px 0;box-shadow:0 3px 0 rgba(0,0,0,.18);border:1px solid var(--paper-dim)}.try-box .try-label{font-family:'JetBrains Mono',monospace;font-size:.7rem;letter-spacing:.06em;color:var(--orange-dim);text-transform:uppercase;display:block;margin-bottom:8px}.try-box p,.try-box li{color:var(--ink-text);font-size:.92rem}.try-box strong{color:var(--ink-text)}.try-box p{margin:0 0 10px}.try-box p:last-child{margin-bottom:0}.try-box ul{margin:8px 0 0;padding-left:1.4em}.try-box li{margin:6px 0;font-weight:500}.try-box li::marker{color:var(--orange-dim)}
+.calc-table{width:100%;border-collapse:collapse;margin:20px 0;font-family:'JetBrains Mono',monospace;font-size:.92rem}.calc-table td{padding:8px 10px;border-bottom:1px solid #2c4f7c}.calc-table td:first-child{color:#c3d2e6}.calc-table td:last-child{text-align:right;font-weight:600;color:#fff}.calc-table tr.highlight td{color:var(--orange);font-weight:700}.formula{font-family:'JetBrains Mono',monospace}.source-list{font-size:.82rem;color:#9fb6d6;padding-left:1.4em}.source-list li{margin-bottom:8px}.series-nav{margin-top:44px;padding-top:20px;border-top:1px solid #2c4f7c;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}.series-nav a,.back-link{font-family:'Zen Kaku Gothic New',sans-serif;font-weight:700;font-size:.86rem;text-decoration:none;color:#9fb6d6;border:1px solid #2c4f7c;border-radius:20px;padding:8px 16px}.series-nav a:hover,.back-link:hover{color:#fff;border-color:var(--orange)}.article-footer{margin-top:32px;padding-top:24px;border-top:1px solid #2c4f7c;display:flex;justify-content:center}
+
+/* 式(KaTeX) */
+.eq{font-size:1.2rem;text-align:center;margin:22px 0;color:#fff;overflow-x:auto;overflow-y:hidden}
+.article-body .katex{font-size:1.08em}
+.calc-table.wide td{text-align:right}.calc-table.wide td:first-child{text-align:left}
+.calc-table tr.head td{color:#7f96b8;font-size:.78rem;font-weight:500}
+@media(max-width:640px){.article{padding:0 16px 72px}h1.article-title{font-size:1.5rem}.article-body h2{font-size:1.15rem;margin:36px 0 12px}.calc-table{font-size:.82rem}.calc-table td{padding:7px 5px}.eyecatch-wrap{min-height:120px}}
+</style></head><body>
+<div class="topbar"><div class="topbar-inner"><a href="../">&larr; 数学演習室に戻る</a></div></div>
+<article class="article">
+<div class="eyecatch-wrap"><img src="../images/columns/society-05-eyecatch.webp" alt="クラス40人、誕生日が同じ人がいる確率は？ 23人で約51%、30人で約71%、40人で約89%。誕生日のパラドックス（1年＝365日で計算）" decoding="async"></div>
+<div class="article-meta"><span class="pill">数学と社会</span><span class="article-date">第5回</span><span class="article-date">2026.12</span></div>
+<h1 class="article-title">クラス40人、誕生日が同じ人がいる確率は？「誕生日のパラドックス」</h1>
+<p class="article-lead">あなたのクラスに、誕生日が同じ人はいますか。40人のクラスで、同じ誕生日の2人がいる確率は、何%くらいだと思いますか。1年は365日もあるので、めったにないように思えます。計算してみると、意外な答えが出てきます。</p>
+<div class="article-body">
+<h2>直感では何%？</h2>
+<p>まず、計算する前に予想してみよう。1年は365日で、クラスは40人。365日のうち、40日ぶんしか埋まらない。そう考えると、「\(40 \div 365\) で、だいたい11%くらい」と思う人もいるかもしれない。</p>
+<div class="try-box"><span class="try-label">まず予想しよう</span><p>40人のクラスで、誕生日が同じ2人が<strong>少なくとも1組いる</strong>確率は、次のどれに近いだろう。</p><ul><li>約10%</li><li>約50%</li><li>約90%</li></ul></div>
+<p>この記事では、1年を365日とし、うるう年（2月29日）は考えない。また、どの日に生まれることも同じくらい起こりやすいとし、双子なども考えないことにする。</p>
+<p>答えは、<strong>約89%</strong>。40人のクラスなら、同じ誕生日の2人がいるほうが、ずっと「ふつう」なのだ。</p>
+<h2>「全員ちがう」確率から考える</h2>
+<p>「同じ誕生日の2人がいる」場合は、2人が同じ、3人が同じ、2組ある…と、場合が多すぎて数えにくい。そこで、反対の「全員の誕生日がちがう」確率を考える。このように、ある出来事が「起こらない」ほうの出来事を<strong>余事象</strong>という。</p>
+<div class="try-box"><span class="try-label">大切なポイント</span><p><strong>（同じ誕生日の2人がいる確率）＝ 1 －（全員の誕生日がちがう確率）</strong></p></div>
+<p>1人ずつ順に、誕生日を決めていこう。1人目は何日でもよい。2人目は、1人目とちがう364日のどれかなら「ちがう」になる。3人目は、前の2人とちがう363日のどれか。</p>
+<div class="eq">\[ \frac{365}{365}\times\frac{364}{365}\times\frac{363}{365} \approx 0.9918 \]</div>
+<p>3人なら、全員ちがう確率は約99.18%。同じ誕生日の2人がいる確率は、\(1-0.9918\) で約0.82%しかない。ここまでは、直感どおりだ。</p>
+<p>人数がふえると、かける分数がふえていく。23人なら、分子が 365 から 343 まで、23個の分数をかける。</p>
+<div class="eq">\[ \frac{365}{365}\times\frac{364}{365}\times\cdots\times\frac{343}{365} \]</div>
+<p>1つ1つの分数は1に近いが、かけるたびに少しずつ小さくなっていく。40人では、全員ちがう確率は約10.9%まで下がる。だから、同じ誕生日の2人がいる確率は、\(1-0.109\) で約89.1%になる。</p>
+<h2>23人で半分をこえる</h2>
+<p>人数ごとに計算すると、次のようになる（プログラムで計算した）。</p>
+<figure class="inline-figure"><img src="../images/columns/society-05-figure.webp" alt="人数と、同じ誕生日の2人がいる確率のグラフ。曲線は人数がふえると急に上がり、23人で50%の線をこえて50.7%、30人で70.6%、40人で89.1%になる" loading="lazy" decoding="async"><figcaption>23人で50%をこえ、40人では約89%になる（1年＝365日で計算）</figcaption></figure>
+<p>22人では47.6%、<strong>23人で50.7%</strong>となり、ここで初めて半分をこえる。23人いれば、「同じ誕生日の2人がいる」ほうが「いない」より起こりやすい。57人になると、99%をこえる。</p>
+<p>このように、計算の結果が多くの人の直感と大きくずれることから、この問題は「<strong>誕生日のパラドックス</strong>」と呼ばれている。ここでの「パラドックス」は、論理がおかしいという意味ではなく、「直感に反する」という意味だ。</p>
+<div class="try-box"><span class="try-label">やってみよう</span><p>自分のクラスの人数で、同じ誕生日の2人がいる確率を計算してみよう。電卓で、次のようにする。</p><ul><li>1 から始めて、「× 364 ÷ 365」「× 363 ÷ 365」…と、（人数 － 1）回かける</li><li>最後に、1 から引く</li></ul><p>計算できたら、下の表で答え合わせをしよう。そのあと、クラスで実際に誕生日を確かめてみよう（言いたくない人がいたら、無理に聞かないこと）。</p></div>
+<table class="calc-table wide"><tr class="head"><td>人数</td><td>2人の組の数</td><td>同じ誕生日の人がいる確率</td></tr><tr><td>5人</td><td>10組</td><td>2.7%</td></tr><tr><td>10人</td><td>45組</td><td>11.7%</td></tr><tr><td>15人</td><td>105組</td><td>25.3%</td></tr><tr><td>20人</td><td>190組</td><td>41.1%</td></tr><tr class="highlight"><td>23人</td><td>253組</td><td>50.7%</td></tr><tr><td>25人</td><td>300組</td><td>56.9%</td></tr><tr class="highlight"><td>30人</td><td>435組</td><td>70.6%</td></tr><tr><td>35人</td><td>595組</td><td>81.4%</td></tr><tr class="highlight"><td>40人</td><td>780組</td><td>89.1%</td></tr><tr><td>45人</td><td>990組</td><td>94.1%</td></tr><tr><td>50人</td><td>1225組</td><td>97.0%</td></tr></table>
+<p>23人で約51%、30人で約71%、40人で約89%。1クラスぶんの人数があれば、同じ誕生日の2人がいても、まったくふしぎではない。</p>
+<h2>なぜ直感とずれるのか</h2>
+<p>直感がずれる理由は、<strong>「2人の組」の数</strong>にある。誕生日が同じかどうかは、2人の組ごとに決まる。40人のクラスで、2人の組は何組あるだろう。</p>
+<div class="eq">\[ \frac{40\times39}{2}=780 \]</div>
+<p>40人なら780組、23人でも253組ある。1組ずつ見ると、2人の誕生日が同じになる確率は \(\frac{1}{365}\) と小さい。でも、組が数百もあれば、どこかの1組が同じになることは、めずらしくなくなる。</p>
+<p>おおまかに、253組がどれも「ちがう」確率を \(\left(\frac{364}{365}\right)^{253}\approx0.50\) と計算すると、23人で同じ誕生日の2人がいる確率は、約50%と見積もれる。本当の値50.7%に近い。</p>
+<p>多くの人は、知らないうちに「<strong>自分と</strong>同じ誕生日の人がいるか」を考えてしまう。これは、自分をふくむ組だけを見ることになり、40人のクラスでも39組しかない。自分と同じ誕生日の人がいる確率は、約10%にすぎない。自分以外に253人いて、やっと50%をこえる。最初の「11%くらい」という直感は、こちらの問題の答えに近かったのだ。</p>
+<p>実際の誕生日は、月や季節によって少しかたよりがある。ただ、誕生日がかたよると、同じ誕生日の2人がいる確率は、この記事の計算よりむしろ高くなる。どの日も同じくらい起こりやすいときが、いちばん低くなるからだ。</p>
+<div class="try-box"><span class="try-label">考えてみよう</span><p>「同じ誕生日の2人がいる」と「自分と同じ誕生日の人がいる」は、どこがちがうのだろう。「2人の組」の数を使って、友だちに説明してみよう。</p></div>
+<h2>参考資料</h2><ul class="source-list"><li><a href="https://ja.wikipedia.org/wiki/%E8%AA%95%E7%94%9F%E6%97%A5%E3%81%AE%E3%83%91%E3%83%A9%E3%83%89%E3%83%83%E3%82%AF%E3%82%B9" target="_blank" rel="noopener noreferrer">Wikipedia「誕生日のパラドックス」</a></li><li><a href="https://en.wikipedia.org/wiki/Birthday_problem" target="_blank" rel="noopener noreferrer">Wikipedia（英語版）「Birthday problem」</a></li></ul>
+</div>
+<div class="series-nav"><a href="society-04.html">&larr; 前の回：奨学金100万円を借りると、いくら返す？「利息」の計算入門</a><span></span></div>
+<div class="article-footer"><a class="back-link" href="../">&larr; 数学演習室に戻る</a></div>
+</article></body></html>
