@@ -336,6 +336,7 @@ const APPS = [
   {"g": 0, "k": "column", "group": "なぜ学ぶ？数学のつながり", "tag": "なぜ学ぶ？数学のつながり・第2回", "name": "桁違いの世界をコンパクトに読み解く 指数関数と対数関数", "desc": "累乗から対数へ。半減期の片対数グラフや素数の数え方まで、動く図で確かめる。", "href": "columns/tsunagari/02-shisu-taisu.html"},
   {"g": 0, "k": "column", "group": "なぜ学ぶ？数学のつながり", "tag": "なぜ学ぶ？数学のつながり・第3回", "name": "数字の裏にある物語を読み解こう データの整理・分析", "desc": "箱ひげ図から分散・相関係数へ。外れ値や、相関とベクトルの角の関係を動く図で見る。", "href": "columns/tsunagari/03-data.html"},
   {"g": 0, "k": "column", "group": "なぜ学ぶ？数学のつながり", "tag": "なぜ学ぶ？数学のつながり・第4回", "name": "瞬間の速さと、面積と なぜ微分と積分は逆の計算なのか", "desc": "変化の割合から接線の傾き、細かく切って集める面積へ。面積の増える割合が高さになることを、動く図で確かめる。", "href": "columns/tsunagari/04-bibun-sekibun.html"},
+  {"g": 0, "k": "column", "group": "なぜ学ぶ？数学のつながり", "tag": "なぜ学ぶ？数学のつながり・第5回", "name": "2300年前から続く計算の手順 ユークリッドの互除法", "desc": "長方形から正方形を切り取ると、最大公約数が見える。小学校の約数から互除法、ネットの暗号までを、動く図でたどる。", "href": "columns/tsunagari/05-gojohou.html"},
 ];
 /* =====================================================================
    切り替わる日付(ここだけ直せばよい。日付は「月/日」で書き、年は書かない)
@@ -513,7 +514,7 @@ const GRADES = {
     'なぜ学ぶ？数学のつながり': {
       lead: '小中で学んだことが、高校・大学の数学へどうつながるのか。動く図をさわりながらたどる読みもの。', list: 'columns/tsunagari/', badge: '動く図つき',
       // 各回の小さな図(記事の href → 図の種類)。種類は MINI_FIG にあるもの。書いていない回は、番号の札だけになる
-      figs: { 'columns/tsunagari/01-sankaku.html': 'sine', 'columns/tsunagari/02-shisu-taisu.html': 'exp', 'columns/tsunagari/03-data.html': 'box', 'columns/tsunagari/04-bibun-sekibun.html': 'tangent' }
+      figs: { 'columns/tsunagari/01-sankaku.html': 'sine', 'columns/tsunagari/02-shisu-taisu.html': 'exp', 'columns/tsunagari/03-data.html': 'box', 'columns/tsunagari/04-bibun-sekibun.html': 'tangent', 'columns/tsunagari/05-gojohou.html': 'squares' }
     }
   };
   // 小さな図(幅56・高さ44。動かない)。図を増やすときは、ここに1つ足す
@@ -528,7 +529,14 @@ const GRADES = {
       for (let i = 0; i <= 32; i++) { const x = -1.6 + 3.2 * i / 32; d += (i ? 'L' : 'M') + X(x).toFixed(1) + ' ' + Y(x * x).toFixed(1); }
       const t = x => 2 * a * x - a * a, x0 = 0.2, x1 = 1.7;
       return '<path class="ax" d="M4 38H52"/><path class="ln" d="' + d + '"/><path class="ln" style="stroke-width:1.6;opacity:.75" d="M' + X(x0).toFixed(1) + ' ' + Y(t(x0)).toFixed(1) + 'L' + X(x1).toFixed(1) + ' ' + Y(t(x1)).toFixed(1) + '"/>'
-        + '<circle cx="' + X(a).toFixed(1) + '" cy="' + Y(a * a).toFixed(1) + '" r="2.6" style="fill:var(--series)"/>'; }
+        + '<circle cx="' + X(a).toFixed(1) + '" cy="' + Y(a * a).toFixed(1) + '" r="2.6" style="fill:var(--series)"/>'; },
+    // 横10・たて6の長方形から、いちばん大きい正方形を切り取り続ける(6, 4, 2, 2)。最後の正方形(一辺2＝最大公約数)を塗る。1 を 4.4 にする
+    squares: () => { const u = 4.4, ox = 6, oy = 8.8; let x = 0, y = 0, w = 10, h = 6, s = '', last = '';
+      while (w > 0 && h > 0) { const e = Math.min(w, h);
+        last = '<rect class="bx" x="' + (ox + x * u).toFixed(1) + '" y="' + (oy + y * u).toFixed(1) + '" width="' + (e * u).toFixed(1) + '" height="' + (e * u).toFixed(1) + '"/>';
+        s += '<rect class="ln" style="stroke-width:1.6" x="' + (ox + x * u).toFixed(1) + '" y="' + (oy + y * u).toFixed(1) + '" width="' + (e * u).toFixed(1) + '" height="' + (e * u).toFixed(1) + '"/>';
+        if (w >= h) { x += e; w -= e; } else { y += e; h -= e; } }
+      return s + last; }
   };
   const miniFig = kind => MINI_FIG[kind] ? '<svg class="ep-fig" viewBox="0 0 56 44" aria-hidden="true" focusable="false">' + MINI_FIG[kind]() + '</svg>' : '';
   const colGroups = cols => {

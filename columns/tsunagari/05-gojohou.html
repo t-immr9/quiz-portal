@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>2300年前から続く計算の手順 ユークリッドの互除法｜なぜ学ぶ？数学のつながり</title>
+<link rel="stylesheet" href="../../vendor/katex/katex.min.css">
+<link rel="stylesheet" href="motion.css">
+</head>
+<body>
+<div class="topbar"><div class="topbar-inner"><a href="../../">&larr; 数学演習室に戻る</a></div></div>
+<article class="article">
+<div class="article-meta"><span class="pill">なぜ学ぶ？数学のつながり</span><span class="article-date">第5回・数学A（整数の性質）</span></div>
+<h1 class="article-title">2300年前から続く計算の手順<br>ユークリッドの互除法</h1>
+<p class="article-lead">小学校で習った「最大公約数」。数が大きくなると、見つけるのは急に大変になります。割り算をくり返すだけで答えが出る「互除法」を、長方形から正方形を切り取る動く図で確かめ、大学の整数論やネットの暗号へのつながりをたどります。</p>
+<div class="article-body">
+
+<h2>1. はじめに</h2>
+<p>ネットで買い物をしたり、メッセージを送ったりするとき、やりとりは暗号で守られています。その暗号のしくみをのぞくと、2300年以上前に書かれた、割り算の手順が顔を出します。それが、数学Aで学ぶ<b>ユークリッドの互除法</b>です。</p>
+<div class="box"><b>この記事で分かること</b><ul><li>小学校の約数・最大公約数から、互除法へのつながり</li><li>長方形から正方形を切り取ると、最大公約数が見える理由</li><li>互除法が、大学の整数論でどう広がるか</li><li>ネットの暗号（RSA暗号）のどこで互除法が使われるか</li></ul></div>
+
+<h2>2. 小学校・中学校からのつながり：最大公約数</h2>
+<p>小学5年では、約数と公約数を学びました。たとえば 12 と 18 です。</p>
+<div class="tw"><table><tr><th>数</th><th>約数</th></tr><tr><td>12</td><td>1, 2, 3, 4, 6, 12</td></tr><tr><td>18</td><td>1, 2, 3, 6, 9, 18</td></tr></table></div>
+<p>共通の約数（公約数）は 1, 2, 3, 6 で、いちばん大きい<b>最大公約数</b>は 6 です。中学1年では、自然数を素数の積に表す<b>素因数分解</b>を学びました。これを使うと、共通の素数を取り出して最大公約数を求められます。</p>
+<div class="fm">\[12=2^2\times3,\quad 18=2\times3^2\quad\Rightarrow\quad 2\times3=6\]</div>
+<p>では、1071 と 1029 ならどうでしょう。約数を全部書き出すのも、素因数分解するのも、手では大変です。答えを先に書くと、\(1071=3^2\times7\times17\)、\(1029=3\times7^3\) なので、最大公約数は \(3\times7=21\) です。でも、この素因数分解を自分で見つけるのは、かなり骨が折れます。</p>
+
+<h2>3. 長方形から、正方形を切り取る</h2>
+<p>最大公約数は、図形で考えることもできます。たて 1029、横 1071 の長方形の紙を、すき間なく同じ大きさの正方形でしきつめることを考えます。一辺 \(d\) の正方形でしきつめられるのは、\(d\) が 1071 と 1029 の両方の約数（公約数）のときです。いちばん大きい正方形の一辺が、最大公約数です。</p>
+<p>その正方形を見つけるために、長方形から<b>いちばん大きい正方形</b>を切り取ることをくり返します。下の図で、ボタンを押して1つずつ切り取ってみましょう。</p>
+<figure class="fig" id="fig-cut">
+<figcaption>図1　1071 × 1029 の長方形から、いちばん大きい正方形を切り取る</figcaption>
+<p class="look"><b>見るところ</b>赤い枠（のこりの長方形）の形と、最後に残る正方形の大きさ</p>
+<p class="guess"><b>予想</b>最後に残る正方形の一辺は、いくつになる？</p>
+<svg viewBox="0 0 360 290" role="img" aria-label="1071×1029の長方形から、いちばん大きい正方形を1つずつ切り取り、最後に一辺21の正方形が残る図"></svg>
+<div class="ctl"><button type="button" id="b-cut">✂ 1つ切り取る</button><button type="button" id="p-cut">▶ 続けて切り取る</button></div>
+<div class="ro"></div>
+</figure>
+<p>どの段階でも、のこりの長方形を一辺 21 の正方形でしきつめることができます。切り取った正方形も、のこりの長方形も、一辺 21 の正方形でぴったり埋まるからです。そして最後には、一辺 21 の正方形そのものが残ります。</p>
+
+<h2>4. 互除法：切り取りを割り算で書く</h2>
+<p>図1で「同じ大きさの正方形を何個切り取れるか」は、割り算の商です。のこりの長方形の短い辺は、割り算の余りです。切り取りを割り算で書くと、次のようになります。</p>
+<div class="fm">\[\begin{aligned}1071&=1029\times1+42\\1029&=42\times24+21\\42&=21\times2\end{aligned}\]</div>
+<p>余りが 0 になる直前の割る数 21 が、最大公約数です。これが<b>ユークリッドの互除法</b>です。もとになるのは、次の性質です。</p>
+<div class="box"><b>互除法のしくみ</b><br>\(a\) を \(b\) で割った商を \(q\)、余りを \(r\) とすると \(a=bq+r\)。このとき、「\(a\) と \(b\) の公約数」と「\(b\) と \(r\) の公約数」は同じになる。だから、最大公約数も同じ。</div>
+<p>\(a\) と \(b\) の公約数は、\(r=a-bq\) も割り切ります。逆に、\(b\) と \(r\) の公約数は、\(a=bq+r\) も割り切ります。数がどんどん小さくなるので、いつかは必ず余りが 0 になって終わります。</p>
+<p>下の図で、長方形の横 \(a\) とたて \(b\) を自由に変えてみましょう。</p>
+<figure class="fig" id="fig-ab">
+<figcaption>図2　好きな長方形で互除法を確かめる</figcaption>
+<p class="look"><b>見るところ</b>最後の正方形（赤い枠）の一辺と、下の割り算の最後の割る数</p>
+<p class="guess"><b>予想</b>横とたての差が 1 のとき（例：横 13、たて 12）、最後の正方形はいつも同じ大きさ？</p>
+<svg viewBox="0 0 360 236" role="img" aria-label="横a、たてbの長方形を、いちばん大きい正方形で切り取っていき、最後の正方形の一辺が最大公約数になる図"></svg>
+<div class="ctl"><label>横 a <input type="range" id="s-a" min="1" max="60" step="1" value="21"></label><label>たて b <input type="range" id="s-b" min="1" max="60" step="1" value="15"></label></div>
+<div class="ro"></div>
+</figure>
+<p><b>歴史の入口</b>　この方法は、紀元前300年ごろに書かれたユークリッド（エウクレイデス）の『原論』の第7巻に出てきます。手順をはっきり書き表した<b>最古のアルゴリズム</b>（計算の手順）の1つとして知られています。2300年以上たった今も、そのまま使われている手順です。</p>
+
+<h2>5. 高校から大学へ：割り算を逆にたどる</h2>
+<p>互除法の割り算を、下から逆にたどってみましょう。</p>
+<div class="fm">\[\begin{aligned}21&=1029-42\times24\\&=1029-(1071-1029)\times24\\&=1029\times25-1071\times24\end{aligned}\]</div>
+<p>つまり \(1071x+1029y=21\) は、\(x=-24,\ y=25\) という整数の解をもちます。数学Aでは、このような \(ax+by=c\) の形の方程式（<b>1次不定方程式</b>）の整数解を、互除法を使って求めます。</p>
+<p>一般に、整数 \(a,\ b\) の最大公約数を \(g\) とすると、\(ax+by=g\) をみたす整数 \(x,\ y\) が必ずあります（<b>ベズーの等式</b>）。互除法を逆にたどる方法は「拡張された互除法」と呼ばれます。</p>
+<p>大学の<b>整数論</b>では、ここから「割った余り」だけに注目する計算（合同式）や、素数の性質を深く調べていきます。さらに代数学では、整式（多項式）のように、整数でないものにも割り算と互除法が使える世界を考えます。数学Ⅱで学ぶ整式の割り算も、その入口です。</p>
+
+<h2>6. ネットの暗号へ：RSA暗号</h2>
+<p><b>RSA暗号</b>は、1977年に、リベスト、シャミア、エーデルマンの3人が発明した暗号です（3人の名前の頭文字が R・S・A）。暗号と<b>デジタル署名</b>（送り主が本人であることを確かめるしくみ）を実現できる方式として、最初に公開されたものです。</p>
+<p>RSA暗号の安全性のよりどころは、「とても大きな数の素因数分解は、現実的な時間ではできない」と考えられていることです。第2節で、1071 の素因数分解でさえ手では大変でした。実際の暗号では、比べものにならないほど大きな素数を使います。</p>
+<p>そして、かぎを作るところで、互除法が使われます。練習用の小さな数で、しくみを見てみましょう（実際の暗号ではありません）。</p>
+<div class="box"><b>練習用の小さなRSA暗号</b><ul>
+<li>2つの素数 \(p=5,\ q=11\) をかけて \(n=55\)。また \((p-1)(q-1)=40\)。</li>
+<li>40 と互いに素（最大公約数が1）な \(e=3\) を選ぶ。互除法で \(40=3\times13+1\) なので、最大公約数は 1。</li>
+<li>逆にたどると \(1=40-3\times13\)。ここから、\(3d\) を 40 で割った余りが 1 になる \(d=40-13=27\) が見つかる（\(3\times27=81=40\times2+1\)）。</li>
+<li>暗号にする：7 を送るとき、\(7^3=343\) を 55 で割った余り <b>13</b> を送る。</li>
+<li>もとにもどす：\(13^{27}\) を 55 で割った余りを計算すると（コンピュータで計算する）、<b>7</b> にもどる。</li></ul></div>
+<p>\(n=55\) と \(e=3\) は公開してかまいません。\(d=27\) を計算するのに使った 40 は、\(n\) を \(5\times11\) と素因数分解して、はじめて分かる数です。\(n\) がとても大きな数になると、素因数分解ができず、\(d\) も分からない。これが、RSA暗号の考え方です。</p>
+<p>一方で、十分に強力な量子コンピュータができると、今の暗号が破られるおそれがあると指摘されています。RSA暗号も、そのおそれが指摘されている暗号の1つです。これに備えて、アメリカの国立標準技術研究所（NIST）は、2024年8月13日に、量子コンピュータに強い新しい暗号の最初の3つの標準を発表しました。暗号の研究は、今も続いています。</p>
+
+<h2>7. 難しい用語の言い換え</h2>
+<div class="tw"><table><tr><th>用語</th><th>身近なたとえ</th></tr>
+<tr><td>最大公約数</td><td>2つの長さを、どちらもぴったり測れるいちばん長い物差し</td></tr>
+<tr><td>互除法</td><td>長方形から、いちばん大きい正方形を切り取り続ける手順</td></tr>
+<tr><td>互いに素</td><td>最大公約数が1。共通の物差しが「1」しかない</td></tr>
+<tr><td>アルゴリズム</td><td>だれがやっても同じ答えになる、計算の手順書</td></tr>
+<tr><td>1次不定方程式</td><td>\(ax+by=c\) をみたす整数の組をさがす問題</td></tr>
+<tr><td>暗号のかぎ</td><td>暗号にしたり、もとにもどしたりするための数</td></tr></table></div>
+
+<h2>8. まとめ</h2>
+<ul><li>最大公約数は、小学校の約数、中学校の素因数分解で求めてきた。</li><li>長方形から正方形を切り取り続けると、最後の正方形の一辺が最大公約数になる。これを割り算で書いたものが<b>互除法</b>。</li><li>互除法は、紀元前300年ごろの『原論』にある、最古のアルゴリズムの1つ。</li><li>逆にたどると \(ax+by=g\) の整数解が見つかり、大学の整数論へとつながる。</li><li>RSA暗号では、かぎを作るところで互除法が使われる。</li></ul>
+<div class="box"><b>考えてみよう</b><br>① 図1で、切り取った正方形を全部、一辺 21 の正方形に分けると、それぞれ何個になる？<br>② 図2で、横とたての差を 1 にすると、最後の正方形はどうなる？ それはなぜ？<br>③ 互除法を逆にたどって、\(21x+15y=3\) をみたす整数 \(x,\ y\) を1組見つけよう。</div>
+<h2>参考資料</h2><ul class="source-list"><li><a href="https://www.mext.go.jp/content/20211102-mxt_kyoiku02-100002607_04.pdf" target="_blank" rel="noopener noreferrer">文部科学省「小学校学習指導要領（平成29年告示）解説 算数編」（PDF）</a></li><li><a href="https://ja.wikipedia.org/wiki/%E3%83%A6%E3%83%BC%E3%82%AF%E3%83%AA%E3%83%83%E3%83%89%E3%81%AE%E4%BA%92%E9%99%A4%E6%B3%95" target="_blank" rel="noopener noreferrer">Wikipedia「ユークリッドの互除法」</a></li><li><a href="https://ja.wikipedia.org/wiki/RSA%E6%9A%97%E5%8F%B7" target="_blank" rel="noopener noreferrer">Wikipedia「RSA暗号」</a></li><li><a href="https://www.nist.gov/news-events/news/2024/08/nist-releases-first-3-finalized-post-quantum-encryption-standards" target="_blank" rel="noopener noreferrer">NIST「NIST Releases First 3 Finalized Post-Quantum Encryption Standards」（2024年8月13日）</a></li></ul>
+</div>
+<div class="series-nav"><a href="04-bibun-sekibun.html">&larr; 前の回へ：微分と積分</a><span></span></div>
+<div class="article-footer"><a class="back-link" href="../../">&larr; 数学演習室に戻る</a></div>
+</article>
+<script src="../../vendor/katex/katex.min.js"></script>
+<script src="../../vendor/katex/contrib/auto-render.min.js"></script>
+<script src="motion.js"></script>
+<script>
+(function () {
+'use strict';
+const { S } = MF;
+MF.math();
+
+/* 長方形 W×H から、いちばん大きい正方形を切り取り続ける。
+   cuts[i] = { x, y, s:一辺, g:何番目の割り算か } 、rest[i] = i 個切り取ったあとの、のこりの長方形 */
+function tiling(W, H) {
+  let x = 0, y = 0, w = W, h = H, g = -1, prev = 0;
+  const cuts = [], rest = [{ x, y, w, h }];
+  while (w > 0 && h > 0) {
+    const s = Math.min(w, h);
+    if (s !== prev) { g++; prev = s; }
+    cuts.push({ x, y, s, g });
+    if (w >= h) { x += s; w -= s; } else { y += s; h -= s; }
+    rest.push({ x, y, w, h });
+  }
+  return { cuts, rest };
+}
+/* 互除法の割り算の行 [a, b, 商, 余り] */
+function euclid(a, b) {
+  const rows = [];
+  while (b > 0) { rows.push([a, b, Math.floor(a / b), a % b]); [a, b] = [b, a % b]; }
+  return { rows, g: a };
+}
+const rowText = r => `${r[0]} ＝ ${r[1]} × ${r[2]}${r[3] ? ' ＋ ' + r[3] : ''}`;
+const PAL = ['a', 'd', 'c', 'b'];
+const sq = (x, y, s, c, op, ex) => S.rect(x, y, s, s, c, `fill-opacity="${op}" stroke="var(--${c})" stroke-width="1.2" ${ex || ''}`);
+
+/* 図1 1071 × 1029 */
+const W1 = 1071, H1 = 1029, T1 = tiling(W1, H1), E1 = euclid(W1, H1), N1 = T1.cuts.length;   // 27 個
+const M = { x: 40, y: 30, k: 250 / W1 };                                // 全体の図
+const Z = { x0: 1029, y0: 924, w: 42, h: 105, sx: 300, sy: 140 };       // 拡大する場所(のこりの細い長方形の下のはし)
+Z.k = 50 / Z.w;
+const bCut = document.getElementById('b-cut');
+const F1 = MF.fig('fig-cut', {
+  params: { k: { value: 0, min: 0, max: N1 } },
+  play: { param: 'k', button: 'p-cut', speed: 2.5, loop: false, label: '▶ 続けて切り取る', rmLabel: '▶ 1つずつ切り取る', rmStep: 1 },
+  draw(F) {
+    const k = F.p.k, n = Math.min(N1, Math.floor(k + 1e-9)), fr = k - n;
+    const mx = v => M.x + v * M.k, my = v => M.y + v * M.k;
+    const zx = v => Z.sx + (v - Z.x0) * Z.k, zy = v => Z.sy + (v - Z.y0) * Z.k;
+    let s = S.rect(mx(0), my(0), W1 * M.k, H1 * M.k, 'card', 'stroke="var(--mut)" stroke-width="1.5"');
+    const cutsDrawn = T1.cuts.map((c, i) => ({ c, op: i < n ? 0.3 : (i === n ? 0.3 * fr : 0) })).filter(o => o.op > 0);
+    cutsDrawn.forEach(({ c, op }) => { s += sq(mx(c.x), my(c.y), c.s * M.k, PAL[c.g], op.toFixed(3)); });
+    if (n >= 1) s += S.label(mx(H1 / 2), my(H1 / 2) + 5, '1029', 'a', 'middle');
+    const R = T1.rest[n];
+    if (n < N1) s += S.rect(mx(R.x), my(R.y), R.w * M.k, R.h * M.k, 'b', 'fill-opacity="0" stroke="var(--b)" stroke-width="2.5"');
+    s += S.label(mx(W1 / 2), 22, '横 1071', 'fg', 'middle') + S.label(28, my(H1 / 2), 'たて 1029', 'fg', 'middle', -90);
+    // 拡大図(1つめの正方形を切り取ったあと)
+    if (k > 1) {
+      s += S.rect(mx(Z.x0), my(Z.y0), Z.w * M.k, Z.h * M.k, 'fg', 'fill-opacity="0" stroke="var(--mut)" stroke-width="1"')
+        + S.line(mx(Z.x0 + Z.w), my(Z.y0), Z.sx, Z.sy, 'mut', 1, 'stroke-dasharray="3 3"')
+        + S.line(mx(Z.x0 + Z.w), my(Z.y0 + Z.h), Z.sx, zy(Z.y0 + Z.h), 'mut', 1, 'stroke-dasharray="3 3"')
+        + S.rect(Z.sx, Z.sy, Z.w * Z.k, Z.h * Z.k, 'card', 'stroke="var(--mut)" stroke-width="1.5"')
+        + S.label(Z.sx + Z.w * Z.k / 2, Z.sy - 8, '拡大', 'mut', 'middle');
+      cutsDrawn.filter(({ c }) => c.x >= Z.x0 && c.y >= Z.y0).forEach(({ c, op }) => {
+        s += sq(zx(c.x), zy(c.y), c.s * Z.k, PAL[c.g], op.toFixed(3));
+        if (op > 0.15) s += S.label(zx(c.x + c.s / 2), zy(c.y + c.s / 2) + 5, String(c.s), PAL[c.g], 'middle');
+      });
+      if (n < N1 && R.y + R.h > Z.y0) {
+        const y0 = Math.max(R.y, Z.y0);
+        s += S.rect(zx(R.x), zy(y0), R.w * Z.k, (R.y + R.h - y0) * Z.k, 'b', 'fill-opacity="0" stroke="var(--b)" stroke-width="2.5"');
+      }
+      if (n === N1) { const c = T1.cuts[N1 - 1]; s += S.rect(zx(c.x), zy(c.y), c.s * Z.k, c.s * Z.k, 'b', 'fill-opacity="0" stroke="var(--b)" stroke-width="3"'); }
+    }
+    // 説明:今どの割り算の途中か
+    let out = `切り取った正方形 <b>${n}</b> 個（全部で ${N1} 個）<br>`;
+    if (n === 0) out += `${W1} × ${H1} の長方形です。赤い枠が、のこりの長方形です。`;
+    else if (n === N1) out += `${rowText(E1.rows[E1.rows.length - 1])}　のこりがなくなりました。最後の正方形の一辺 <b>${E1.g}</b> が、${W1} と ${H1} の最大公約数です。`;
+    else {
+      const c = T1.cuts[n - 1], done = T1.cuts.filter((d, i) => i < n && d.g === c.g).length, all = T1.cuts.filter(d => d.g === c.g).length;
+      out += `一辺 <b>${c.s}</b> の正方形を ${done} 個切り取りました（この大きさは ${all} 個まで）。のこりは ${R.w} × ${R.h}。`;
+      if (done === all) out += `<br>ここまでを割り算で書くと　<b>${rowText(E1.rows[c.g])}</b>`;
+    }
+    if (bCut) bCut.textContent = n >= N1 ? '↺ 最初から' : '✂ 1つ切り取る';
+    return { svg: s, out };
+  }
+});
+/* 「1つ切り取る」ボタン:押したときだけ、1つ進める(動きはない)。「動きを減らす」設定では、再生ボタンが同じ役目になるので隠す */
+const playBtn = document.getElementById('p-cut');
+bCut.addEventListener('click', () => {
+  if (F1.playing) playBtn.click();                  // 再生中なら止める
+  let v = Math.floor(F1.p.k + 1e-9) + 1;
+  if (v > N1) v = 0;
+  F1.set('k', v);
+  F1.draw();
+});
+const syncRM = () => { bCut.hidden = MF.RM.matches; };
+syncRM();
+if (MF.RM.addEventListener) MF.RM.addEventListener('change', syncRM); else if (MF.RM.addListener) MF.RM.addListener(syncRM);
+
+/* 図2 好きな長方形 */
+MF.fig('fig-ab', {
+  params: { a: { input: 's-a' }, b: { input: 's-b' } },
+  draw(F) {
+    const a = F.p.a, b = F.p.b, T = tiling(a, b), E = euclid(Math.max(a, b), Math.min(a, b));
+    const k = Math.min(320 / a, 196 / b), w = a * k, h = b * k, x0 = 20 + (320 - w) / 2, y0 = 22;
+    let s = S.rect(x0, y0, w, h, 'card', 'stroke="var(--mut)" stroke-width="1.5"');
+    T.cuts.forEach(c => {
+      const L = c.s * k;
+      s += sq(x0 + c.x * k, y0 + c.y * k, L, PAL[c.g % 4], 0.3);
+      if (L >= 24) s += S.label(x0 + (c.x + c.s / 2) * k, y0 + (c.y + c.s / 2) * k + 5, String(c.s), PAL[c.g % 4], 'middle');
+    });
+    const last = T.cuts[T.cuts.length - 1];
+    s += S.rect(x0 + last.x * k, y0 + last.y * k, last.s * k, last.s * k, 'b', 'fill-opacity="0" stroke="var(--b)" stroke-width="3"')
+      + S.label(x0 + w / 2, 15, '横 ' + a, 'fg', 'middle')
+      // たての名前:長方形の左に縦書き。たてが短い(48 より低い)ときは、長方形の下に横書き
+      + (h >= 48 ? S.label(x0 - 8, y0 + h / 2, 'たて ' + b, 'fg', 'middle', -90) : S.label(x0, y0 + h + 18, 'たて ' + b, 'fg', 'start'));
+    let out = E.rows.map(r => rowText(r)).join('<br>');
+    out += `<br>最大公約数 <b>${E.g}</b>（最後の正方形の一辺）　切り取った正方形 ${T.cuts.length} 個`;
+    if (E.g === 1) out += '<br>最大公約数が 1 なので、' + a + ' と ' + b + ' は「互いに素」です。';
+    return { svg: s, out };
+  }
+});
+})();
+</script>
+</body>
+</html>
