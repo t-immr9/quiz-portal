@@ -196,11 +196,15 @@ section.blk{scroll-margin-top:calc(110px + env(safe-area-inset-top));margin:18px
           「確認小テスト」は学期ごとの開閉式で、初めはどれも閉じている。今の学期のいちばん新しいものに「最新」が付く
    old  : (今は使っていない。学期の開閉式になったため)
    hide : true にすると表示しない(一時的に閉じるとき。消さずに残しておき、false にすれば元に戻る)
+   from : このカードを出し始める日(年も書く。例 "2027/1/8")。書かなければ、前からずっと出す
+   to   : このカードを出す最後の日(年も書く。例 "2027/1/7")。次の日から出さない(さがすでも出ない)。書かなければ、ずっと出す
+          (毎日3分数学のように、同じ場所のカードを日付で入れかえるときに使う。?date= で確かめられる)
    group: コラムのシリーズ名
    tag / name / desc / href : 小見出し・名前・説明・リンク先
    ===================================================================== */
 const APPS = [
-  {"g": 1, "k": "daily", "tag": "毎日3分・習慣化", "name": "毎日3分数学", "desc": "2次方程式・2次不等式・データの分析を、毎日5問ずつ入力式で復習する。", "href": "https://t-immr9.github.io/daily-math-drill-1/"},
+  {"g": 1, "k": "daily", "tag": "毎日3分・習慣化", "name": "毎日3分数学", "desc": "2次方程式・2次不等式・データの分析を、毎日5問ずつ入力式で復習する。", "href": "https://t-immr9.github.io/daily-math-drill-1/", "to": "2027/1/7"},
+  {"g": 1, "k": "daily", "tag": "毎日3分・習慣化", "name": "毎日3分数学", "desc": "三角比・正弦定理・余弦定理・三角形の面積(図形と計量)を、毎日5問ずつ入力式で復習する。", "href": "https://t-immr9.github.io/daily-math/suu1/", "from": "2027/1/8"},
   {"g": 1, "k": "slide", "tag": "授業スライド", "name": "授業スライド（図形と計量・データの分析）", "desc": "2次関数のふりかえり、三角比、データの散らばりと相関など。開くにはパスワードが必要です（Teamsで連絡します）。", "href": "https://t-immr9.github.io/suu1-slides/"},
   {"g": 1, "k": "kousa", "e": "1学期中間", "tag": "考査対策", "name": "1学期中間対策", "href": "https://t-immr9.github.io/kousa-taisaku/suu1/00_1gakki_chuukan.html"},
   {"g": 1, "k": "kousa", "e": "1学期期末", "tag": "考査対策", "name": "1学期期末対策", "href": "https://t-immr9.github.io/kousa-taisaku/suu1/01_1gakki_kimatsu.html"},
@@ -237,7 +241,8 @@ const APPS = [
   {"g": 1, "k": "test", "t": 3, "n": "07", "tag": "小テスト", "name": "余弦定理", "href": "https://t-immr9.github.io/suu1-2gakki-syoutest/3gakki/07_yogenteiri.html"},
   {"g": 1, "k": "test", "t": 3, "n": "08", "tag": "小テスト", "name": "三角形の面積", "href": "https://t-immr9.github.io/suu1-2gakki-syoutest/3gakki/08_sankakkeinomenseki.html"},
   {"g": 1, "k": "test", "t": 3, "n": "09", "tag": "小テスト", "name": "図形の計量", "href": "https://t-immr9.github.io/suu1-2gakki-syoutest/3gakki/09_zukeinokeiryou.html"},
-  {"g": 2, "k": "daily", "tag": "毎日3分・習慣化", "name": "毎日3分数学", "desc": "三角関数(有名角・加法定理・2倍角・合成)と指数を、毎日5問ずつ入力式で復習する。", "href": "https://t-immr9.github.io/daily-math-drill/"},
+  {"g": 2, "k": "daily", "tag": "毎日3分・習慣化", "name": "毎日3分数学", "desc": "三角関数(有名角・加法定理・2倍角・合成)と指数を、毎日5問ずつ入力式で復習する。", "href": "https://t-immr9.github.io/daily-math-drill/", "to": "2027/1/7"},
+  {"g": 2, "k": "daily", "tag": "毎日3分・習慣化", "name": "毎日3分数学", "desc": "導関数・接線・極値・定積分・面積(微分法と積分法)を、毎日5問ずつ入力式で復習する。", "href": "https://t-immr9.github.io/daily-math/suu2/", "from": "2027/1/8"},
   {"g": 2, "k": "slide", "tag": "授業スライド", "name": "授業スライド（指数関数と対数関数・微分法と積分法）", "desc": "指数・対数、導関数、接線、極値、定積分と面積など。開くにはパスワードが必要です（Teamsで連絡します）。", "href": "https://t-immr9.github.io/suu2-slides/"},
   {"g": 2, "k": "kyuka", "b": "2026-fuyu", "tag": "冬休み課題", "name": "冬休み課題 数学Ⅱ 微分法・積分法の準備", "desc": "12/21〜1/7。1日1回・5問。全10回。提出用の画面をスクリーンショットして、Teamsで1/8までに提出", "href": "https://t-immr9.github.io/kyuka-kadai/2026-fuyu/suu2.html"},
   {"g": 2, "k": "kousa", "e": "1学期中間", "tag": "考査対策", "name": "1学期中間対策", "href": "https://t-immr9.github.io/kousa-taisaku/suu2/00_1gakki_chuukan.html"},
@@ -284,7 +289,8 @@ const APPS = [
   {"g": 2, "k": "test", "t": 3, "n": "07", "tag": "小テスト", "name": "方程式・不等式への応用", "href": "https://t-immr9.github.io/suu2-2gakki-syoutest/3gakki/07_houteishikihutoushiki.html"},
   {"g": 2, "k": "test", "t": 3, "n": "08", "tag": "小テスト", "name": "不定積分，不定積分の計算", "href": "https://t-immr9.github.io/suu2-2gakki-syoutest/3gakki/08_futeisekibun.html"},
   {"g": 2, "k": "test", "t": 3, "n": "09", "tag": "小テスト", "name": "定積分", "href": "https://t-immr9.github.io/suu2-2gakki-syoutest/3gakki/09_teisekibun.html"},
-  {"g": 3, "k": "daily", "tag": "毎日3分・習慣化", "name": "毎日3分数学", "desc": "円の性質(接線と弦・方べき・2つの円)と空間図形を、図を見ながら毎日5問ずつ入力式で復習する。", "href": "https://t-immr9.github.io/daily-math-drill-3/"},
+  {"g": 3, "k": "daily", "tag": "毎日3分・習慣化", "name": "毎日3分数学", "desc": "円の性質(接線と弦・方べき・2つの円)と空間図形を、図を見ながら毎日5問ずつ入力式で復習する。", "href": "https://t-immr9.github.io/daily-math-drill-3/", "to": "2027/1/7"},
+  {"g": 3, "k": "daily", "tag": "毎日3分・習慣化", "name": "毎日3分数学", "desc": "約数・倍数・互除法・1次不定方程式(整数の性質)を、毎日5問ずつ入力式で復習する。", "href": "https://t-immr9.github.io/daily-math/suuA/", "from": "2027/1/8"},
   {"g": 3, "k": "slide", "tag": "授業スライド", "name": "授業スライド（図形の性質・数学と人間の活動）", "desc": "2つの円、作図、空間図形と多面体、互除法と不定方程式など。開くにはパスワードが必要です（Teamsで連絡します）。", "href": "https://t-immr9.github.io/suuA-slides/"},
   {"g": 3, "k": "kousa", "e": "1学期中間", "tag": "考査対策", "name": "1学期中間対策", "href": "https://t-immr9.github.io/kousa-taisaku/suuA/00_1gakki_chuukan.html"},
   {"g": 3, "k": "kousa", "e": "1学期期末", "tag": "考査対策", "name": "1学期期末対策", "href": "https://t-immr9.github.io/kousa-taisaku/suuA/01_1gakki_kimatsu_main.html"},
@@ -377,11 +383,13 @@ const REWARD_LINKS = [
   { name: 'すうがくRPG',    href: 'https://t-immr9.github.io/math-rpg/' },
   { name: 'すうがくペット', href: 'https://t-immr9.github.io/math-rpg/pet.html' }
 ];
-/* 学年ごとの設定。term は今学期の小テストの範囲、store は毎日3分数学の記録の保存名(連続日数の表示に使う) */
+/* 学年ごとの設定。term は今学期の小テストの範囲(学年を選ぶ画面に出る)。
+   term3 は3学期の範囲で、SCHEDULE.term3 の期間(3学期)は term の代わりにこちらを出す。
+   store は毎日3分数学の記録の保存名(連続日数の表示に使う。変えない) */
 const GRADES = {
-  1: { label: '1年', subject: '数学I',  term: '2学期「2次関数・データの分析」',             store: 'daily-math1-progress' },
-  2: { label: '2年', subject: '数学II', term: '2学期「図形と方程式・三角関数・指数関数」', store: 'daily-math-v2-progress' },
-  3: { label: '3年', subject: '数学A',  term: '2学期「図形の性質」',                       store: 'daily-mathA-progress' }
+  1: { label: '1年', subject: '数学I',  term: '2学期「2次関数・データの分析」',             term3: '3学期「図形と計量」',     store: 'daily-math1-progress' },
+  2: { label: '2年', subject: '数学II', term: '2学期「図形と方程式・三角関数・指数関数」', term3: '3学期「微分法と積分法」', store: 'daily-math-v2-progress' },
+  3: { label: '3年', subject: '数学A',  term: '2学期「図形の性質」',                       term3: '3学期「整数の性質」',     store: 'daily-mathA-progress' }
 };
 
 (function(){
@@ -394,7 +402,8 @@ const GRADES = {
   // 日付は4月始まりの順で比べる(4/1 がいちばん小さく、3/31 がいちばん大きい)
   const dkey = (m, d) => ((+m + 8) % 12) * 100 + +d;
   const skey = s => { const p = String(s).split('/'); return dkey(p[0], p[1]); };
-  // 確かめ用: URL に ?date=2027-01-15 を付けると、その日の表示になる(学期・考査・休業中課題の切り替えだけ)
+  // 確かめ用: URL に ?date=2027-01-15 を付けると、その日の表示になる
+  // (学期・考査・休業中課題・カードの from/to の切り替えと、「今日の3分」の日付。連続日数は本当の今日で数える)
   const NOW = (() => { const m = /[?&]date=(\d{4})-(\d{1,2})-(\d{1,2})/.exec(location.search); return m ? new Date(+m[1], m[2] - 1, +m[3]) : new Date(); })();
   const TODAY = dkey(NOW.getMonth() + 1, NOW.getDate());
   const CUR = (TODAY >= skey(SCHEDULE.term3.from) && TODAY <= skey(SCHEDULE.term3.to)) ? 3 : 2;   // 今の学期
@@ -410,6 +419,7 @@ const GRADES = {
   const BRK = BREAKS.find(b => NOWY >= ykey(b.from) && NOWY <= ykey(b.to)) || null;   // 今、課題を出している休み
   const ON_BREAK = !!BRK && !(BRK.school && NOWY >= ykey(BRK.school));                // テスト対策と入れかえる間
   const started = a => { const b = brk(a.b); return !b || NOWY >= ykey(b.from); };    // 休みが始まる前の課題は出さない
+  const inDate = a => (!a.from || NOWY >= ykey(a.from)) && (!a.to || NOWY <= ykey(a.to));   // カードの from〜to の間だけ出す
   const chev = '<svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   const pad = n => String(n).padStart(2, '0');
   const ymd = o => { const d = new Date(Date.now() + o * 864e5); return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); };
@@ -435,7 +445,7 @@ const GRADES = {
 
   function today(g, mine){
     const G = GRADES[g], daily = mine.find(a => a.k === 'daily');
-    const d = new Date(), wd = '日月火水木金土'[d.getDay()], date = (d.getMonth() + 1) + '月' + d.getDate() + '日(' + wd + ')';
+    const d = NOW, wd = '日月火水木金土'[d.getDay()], date = (d.getMonth() + 1) + '月' + d.getDate() + '日(' + wd + ')';
     if (!daily) {
       const latest = mine.filter(a => a.k === 'test' && termOf(a) === CUR).sort((p, q) => num(q) - num(p))[0];
       if (!latest) return '';
@@ -465,7 +475,7 @@ const GRADES = {
   }
 
   function lists(g){
-    const shown = APPS.filter(a => !a.hide && !(a.k === 'kyuka' && !started(a)));
+    const shown = APPS.filter(a => !a.hide && inDate(a) && !(a.k === 'kyuka' && !started(a)));
     const mine = shown.filter(a => a.g === +g), common = shown.filter(a => a.g === 0);
     const byTerm = {}; TERMS.forEach(t => { byTerm[t] = mine.filter(a => a.k === 'test' && termOf(a) === t).sort((p, q) => num(q) - num(p)); });
     // 考査対策: 今の考査のもの → e のないもの(いつも出す)。ほかの考査のものは、今に近い順に「過去」へ
@@ -596,7 +606,7 @@ const GRADES = {
     if (GRADES[g]) { seg.dataset.g = g; seg.querySelector('.seg-ind').style.transform = 'translateX(' + (g - 1) * 100 + '%)'; } else delete seg.dataset.g;
     if (!GRADES[g]) {
       app.innerHTML = '<div class="choose"><h1>数学演習室</h1><p>自分の学年を選んでください。次からは選んだ学年がすぐ開きます。</p><div class="choose-list">' +
-        Object.keys(GRADES).map(k => '<button type="button" data-grade="' + k + '"><b>' + GRADES[k].label + '</b><span>' + GRADES[k].subject + '<small>' + esc(GRADES[k].term) + '</small></span></button>').join('') + '</div></div>';
+        Object.keys(GRADES).map(k => '<button type="button" data-grade="' + k + '"><b>' + GRADES[k].label + '</b><span>' + GRADES[k].subject + '<small>' + esc(CUR === 3 && GRADES[k].term3 ? GRADES[k].term3 : GRADES[k].term) + '</small></span></button>').join('') + '</div></div>';
       app.querySelectorAll('.choose-list button').forEach(b => b.addEventListener('click', () => choose(b.dataset.grade)));
       return;
     }
