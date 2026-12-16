@@ -122,6 +122,11 @@ section.blk{scroll-margin-top:calc(110px + env(safe-area-inset-top));margin:18px
 .tile .m{font-size:.75rem;color:var(--accent);font-weight:700}
 .tile .t{font:700 .98rem/1.45 var(--head)}
 .tile .d{font-size:.8rem;color:var(--sub);line-height:1.6}
+/* おまけの棚の上に固定するカード(APPS の top:true)。動く棚には入れない。少し大きめ */
+.tile.feat{width:auto;max-width:560px;margin:2px 0 14px;padding:16px;gap:7px;border:1.5px solid color-mix(in srgb,var(--accent) 55%,var(--line));box-shadow:var(--shadow)}
+.tile.feat .m{align-self:flex-start;background:var(--accent-soft);padding:4px 10px;border-radius:999px;font-size:.78rem}
+.tile.feat .t{font-size:1.1rem}
+.tile.feat .d{font-size:.84rem}
 /* 動かないカードの並び（理系大学を目指す人へ） */
 .tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:760px}
 .tiles .tile{width:auto}
@@ -199,6 +204,7 @@ section.blk{scroll-margin-top:calc(110px + env(safe-area-inset-top));margin:18px
    from : このカードを出し始める日(年も書く。例 "2027/1/8")。書かなければ、前からずっと出す
    to   : このカードを出す最後の日(年も書く。例 "2027/1/7")。次の日から出さない(さがすでも出ない)。書かなければ、ずっと出す
           (毎日3分数学のように、同じ場所のカードを日付で入れかえるときに使う。?date= で確かめられる)
+   top  : true にすると、「おまけ」の棚の上に1枚だけ固定して出す(動く棚には入れない。少し大きいカード)
    group: コラムのシリーズ名
    tag / name / desc / href : 小見出し・名前・説明・リンク先
    ===================================================================== */
@@ -327,7 +333,7 @@ const APPS = [
   {"g": 0, "k": "extra", "tag": "計算練習", "name": "平方完成トレーニング", "desc": "手書きメモ付き・基本＆係数ありの2次関数変形ドリル", "href": "https://t-immr9.github.io/drill-app/heihoukansei_drill.html"},
   {"g": 0, "k": "extra", "tag": "思考力・集中力", "name": "無言パズル", "href": "https://t-immr9.github.io/mugonpazuru/"},
   {"g": 0, "k": "extra", "tag": "中学の復習", "name": "中学校の内容の確認ドリル", "desc": "正負の数・文字式・方程式など、中学校の内容を40問の4択で確かめる。", "href": "https://t-immr9.github.io/suu1chuugakkounonaiyounokakunin/"},
-  {"g": 0, "k": "extra", "tag": "就職試験", "name": "SPI非言語ドリル", "desc": "就職試験の非言語13単元。数値が毎回変わる5択", "href": "https://t-immr9.github.io/spi-drill/"},
+  {"g": 0, "k": "extra", "top": true, "tag": "就職試験", "name": "SPI非言語ドリル", "desc": "就職試験の非言語13単元。数値が毎回変わる5択", "href": "https://t-immr9.github.io/spi-drill/"},
   {"g": 0, "k": "sonosaki", "tag": "その先・数学Ⅰ", "name": "数学Ⅰのその先", "slot": "1/1", "desc": "2次方程式・2次不等式：判別式と2次不等式の基本から、常に成り立つ条件、解の配置、条件つきの最大・最小、絶対値まで。データの分析：中央値・四分位数の性質、分散の公式、変量の変換、グループの合体、相関係数まで。図形と計量：15°の三角比、正弦定理・余弦定理の使い分け、円に内接する四角形、測量、空間図形まで。", "href": "https://t-immr9.github.io/sonosaki-slides/#suu1"},
   {"g": 0, "k": "sonosaki", "tag": "その先・数学A", "name": "数学Aのその先", "slot": "1/2", "desc": "図形の性質：三角形の五心、チェバ・メネラウス、円と四角形、接弦定理、方べきの定理から、作図、最短経路、空間図形、多面体まで。", "href": "https://t-immr9.github.io/sonosaki-slides/#suuA"},
   {"g": 0, "k": "sonosaki", "tag": "その先・数学Ⅱ", "name": "数学Ⅱのその先", "slot": "2/1", "desc": "三角関数：加法定理の応用、合成、最大・最小、和と積の公式。指数関数・対数関数：方程式と不等式、おきかえ、常用対数。微分法：接線、極値、最大・最小、実数解の個数。積分法：面積、1/6 公式。", "href": "https://t-immr9.github.io/sonosaki-slides/#suu2"},
@@ -498,7 +504,7 @@ const GRADES = {
     const yNow = BRK ? kyuka.filter(a => a.b === BRK.id) : [];
     const bfrom = a => { const b = brk(a.b); return b ? ykey(b.from) : 0; };
     const yPast = kyuka.filter(a => !yNow.includes(a)).sort((p, q) => bfrom(q) - bfrom(p));
-    return { mine, common, byTerm, kousa, kNow, kPast, slides, yNow, yPast, extra: common.filter(a => a.k === 'extra'), cols: common.filter(a => a.k === 'column'), sono: shown.filter(a => a.k === 'sonosaki') };
+    return { mine, common, byTerm, kousa, kNow, kPast, slides, yNow, yPast, extra: common.filter(a => a.k === 'extra' && !a.top), extraTop: common.filter(a => a.k === 'extra' && a.top), cols: common.filter(a => a.k === 'column'), sono: shown.filter(a => a.k === 'sonosaki') };
   }
 
   // 横の棚(その先・コラム)を、ゆっくり左へ自動で動かす。
@@ -646,8 +652,10 @@ const GRADES = {
     if (L.sono.length) blocks.push(['rikei', '理系大学を目指す人へ', '<p class="note">授業の先の内容と、入試の標準問題を自分で解き進めるスライド。授業とは別の自習用です。ヒントを見ながら入試の標準問題を解き進めます。科目を選ぶと、単元の一覧が開きます。開くにはパスワードが必要です（授業スライドとは別。Teamsで連絡します）。</p>' +
       '<div class="tiles">' + L.sono.map(tile).join('') + '</div>']);
     // 「おまけ」(ドリルなど)と「コラム」(読みもの)は別の見出し。コラムは COLUMN_ORDER の順、SERIES のシリーズは入口のカード
-    if (L.extra.length) blocks.push(['extra', 'おまけ', '<p class="note">授業の範囲とは別の、計算や思考のトレーニング。ゆっくり左に動きます。さわると止まり、横にスクロールもできます。</p>' +
-      '<div class="shelf">' + L.extra.map(tile).join('') + '</div>']);
+    // top:true のカードは、棚の上に1枚ずつ固定して出す(動く棚には入れない)
+    if (L.extra.length || L.extraTop.length) blocks.push(['extra', 'おまけ', L.extraTop.map(a => tile(a).replace('class="tile"', 'class="tile feat"')).join('') +
+      (L.extra.length ? '<p class="note">下の棚は、授業の範囲とは別の、計算や思考のトレーニング。ゆっくり左に動きます。さわると止まり、横にスクロールもできます。</p>' +
+      '<div class="shelf">' + L.extra.map(tile).join('') + '</div>' : '')]);
     if (L.cols.length) blocks.push(['cols', 'コラム', '<p class="note">授業の範囲とは別の読みもの。シリーズの棚はゆっくり左に動きます。さわると止まり、横にスクロールもできます。</p>' +
       colGroups(L.cols).map(gr => { const eps = L.cols.filter(a => a.group === gr);
         return SERIES[gr] ? seriesCard(gr, eps) : '<p class="shelf-label">' + esc(gr) + '</p><div class="shelf">' + eps.map(tile).join('') + '</div>'; }).join('')]);
