@@ -197,6 +197,9 @@ section.blk{scroll-margin-top:calc(110px + env(safe-area-inset-top));margin:18px
           e を書かないカードは、いつも出る(SPI など、考査と関係ないもの)
    b    : 休業中課題がどの休みのものか(下の SCHEDULE の breaks にある id。例 "2026-fuyu")
           休みの from の日より前は出さない(さがすでも出ない)。休みの to の日を過ぎると「過去の課題」に折りたたまれる
+          考査対策(kousa)の行に b を書くと、その休みの間(from〜school の前の日。テスト対策の欄が隠れている間)は
+          「休業中課題」の欄の「<e>の考査対策」にも出す(休み明けの考査の対策を、休み中から使えるようにする)。
+          学校が始まると、ふつうの考査対策と同じく「テスト対策」の欄に出る
    n    : 小テストの番号(学期の中で番号の大きいものが上に来る)
    t    : 小テストの学期 2 / 3(書かなければリンク先の名前で決まる：…3gakki… は3学期、ほかは2学期)
           「確認小テスト」は学期ごとの開閉式で、初めはどれも閉じている。今の学期のいちばん新しいものに「最新」が付く
@@ -312,6 +315,8 @@ const APPS = [
   {"g": 3, "k": "kousa", "e": "2学期期末", "tag": "考査対策・スライド", "name": "2学期期末対策 解き方スライド", "desc": "対策プリント全問の解き方と解説（大問1〜12）", "href": "https://t-immr9.github.io/kousa-taisaku/suuA/06_2gakki_kimatsu_slide.html"},
   {"g": 3, "k": "kousa", "e": "2学期期末", "tag": "考査対策・RPG", "name": "2学期期末対策 すうがくRPG", "href": "https://t-immr9.github.io/math-rpg/?course=suuA-2gakki-kimatsu"},
   {"g": 3, "k": "kousa", "e": "2学期期末", "tag": "考査対策・ペット", "name": "2学期期末対策 すうがくペット", "desc": "キャラクターを育てながら、毎日3分の復習", "href": "https://t-immr9.github.io/math-rpg/pet.html?course=suuA-2gakki-kimatsu", "to": "2026/12/20"},
+  {"g": 3, "k": "kousa", "e": "学年末", "b": "2026-fuyu", "tag": "考査対策・スライド", "name": "学年末対策 解き方スライド", "desc": "対策プリント全問の解き方と解説（大問1〜9）", "href": "https://t-immr9.github.io/kousa-taisaku/suuA/07_gakunenmatsu_slide.html"},
+  {"g": 3, "k": "kousa", "e": "学年末", "b": "2026-fuyu", "tag": "考査対策・自己診断", "name": "学年末対策 自己診断", "desc": "対策プリントの○×を写すと、苦手な型の解き方と類題が出る", "href": "https://t-immr9.github.io/kousa-taisaku/shindan/3A-gakunenmatsu.html"},
   {"g": 3, "k": "kousa", "e": "学年末", "from": "2027/1/8", "tag": "考査対策・RPG", "name": "学年末対策 すうがくRPG", "href": "https://t-immr9.github.io/math-rpg/?course=suuA-3gakki-gakunenmatsu"},
   {"g": 3, "k": "kousa", "e": "学年末", "from": "2027/1/8", "tag": "考査対策・ペット", "name": "学年末対策 すうがくペット", "desc": "2学期期末で育てたキャラクターを引き継いで、毎日3分の復習(同じスマホなら)", "href": "https://t-immr9.github.io/math-rpg/pet.html?course=suuA-3gakki-gakunenmatsu"},
   {"g": 3, "k": "test", "n": "01", "old": true, "tag": "小テスト", "name": "角の二等分線と比", "href": "https://t-immr9.github.io/suuA-2gakki-syoutest/01_kakunitoubun.html"},
@@ -526,7 +531,9 @@ const GRADES = {
     const yNow = BRK ? kyuka.filter(a => a.b === BRK.id) : [];
     const bfrom = a => { const b = brk(a.b); return b ? ykey(b.from) : 0; };
     const yPast = kyuka.filter(a => !yNow.includes(a)).sort((p, q) => bfrom(q) - bfrom(p));
-    return { mine, common, byTerm, kousa, kNow, kPast, slides, yNow, yPast, extra: common.filter(a => a.k === 'extra' && !a.top), extraTop: common.filter(a => a.k === 'extra' && a.top), cols: common.filter(a => a.k === 'column'), sono: shown.filter(a => a.k === 'sonosaki') };
+    // 休み明けの考査の対策(b を書いた kousa の行): テスト対策の欄が隠れている間だけ、休業中課題の欄にも出す(APPS の順)
+    const yExam = ON_BREAK ? mine.filter(a => a.k === 'kousa' && a.b === BRK.id) : [];
+    return { mine, common, byTerm, kousa, kNow, kPast, slides, yNow, yPast, yExam, extra: common.filter(a => a.k === 'extra' && !a.top), extraTop: common.filter(a => a.k === 'extra' && a.top), cols: common.filter(a => a.k === 'column'), sono: shown.filter(a => a.k === 'sonosaki') };
   }
 
   // 横の棚(その先・コラム)を、ゆっくり左へ自動で動かす。
@@ -654,6 +661,8 @@ const GRADES = {
     const kyBlock = (ON_BREAK || L.yNow.length || L.yPast.length) ? ['kyuka', '休業中課題',
       (BRK && (ON_BREAK || L.yNow.length) ? '<p class="note">' + esc(BRK.name) + 'の課題です。</p>' +
         (L.yNow.length ? '<ul class="rows">' + L.yNow.map(a => row(a)).join('') + '</ul>' : '<div class="empty">休業中課題はまだありません。</div>') +
+        (L.yExam.length ? '<h3 class="sub-h">' + esc(L.yExam[0].e || '') + 'の考査対策</h3><p class="note">休み明けの考査の対策です。休み中から使えます。</p>' +
+          '<ul class="rows">' + L.yExam.map(a => row(a)).join('') + '</ul>' : '') +
         (rewardOn(BRK) && L.yNow.length ? '<h3 class="sub-h">' + esc(REWARD.title) + '</h3><p class="note">' + esc(REWARD.note) + '</p>' +
           '<ul class="rows">' + REWARD_LINKS.map(r => row({ k: 'reward', name: r.name, tag: r.tag || 'ごほうびを受け取る', href: typeof r.href === 'string' ? r.href : r.href[g] })).join('') + '</ul>' : '')
       : '<p class="note">終わった休みの課題です。開くと見られます。</p>') +
