@@ -16,6 +16,8 @@
 @media (prefers-color-scheme:dark){:root{--bg:#0D1A30;--ink:#EAF0F9;--sub:#A7B6CD;--card:#182C4B;--line:#2B4670;--c-daily:#27487A;--c-search:#27487A}}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
+/* 行き先のページの上の帯(幅 100vw)は、PC ではスクロールバーの分だけ広い。横に動かないように切る(hidden だと上のバーの固定が効かなくなることがあるので clip) */
+html,body{overflow-x:clip}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.7 var(--body);padding-bottom:env(safe-area-inset-bottom)}
 a{color:inherit;text-decoration:none}
 button{font:inherit;color:inherit}
@@ -32,8 +34,7 @@ h1,h2,h3,p{margin:0}
 .brand{display:flex;align-items:center;gap:8px;font:900 1.1rem/1 var(--head);letter-spacing:.03em;white-space:nowrap}
 .mark{width:26px;height:26px}
 .mark circle{fill:none;stroke:var(--ink);stroke-width:2.4}
-.mark .hand{stroke:var(--accent);stroke-width:3;stroke-linecap:round;transform-origin:16px 16px;animation:turn 60s linear infinite}
-@keyframes turn{to{transform:rotate(360deg)}}
+.mark .hand{stroke:var(--accent);stroke-width:3;stroke-linecap:round}
 .seg{position:relative;display:grid;grid-template-columns:repeat(3,1fr);background:var(--card);border:1px solid var(--line);border-radius:999px;padding:3px;min-width:192px}
 .seg button{position:relative;z-index:1;border:0;background:none;padding:9px 0;font:700 .92rem/1 var(--head);border-radius:999px;cursor:pointer;color:var(--sub);transition:color .25s}
 .seg button[aria-pressed="true"]{color:#fff}
@@ -568,7 +569,7 @@ const GRADES = {
 
   /* ===== 行き先(ホームの標識と、開いた先のページの名前・色・絵)。名前を変えるときはここ ===== */
   const PLACES = {
-    exam:   { name: 'テスト対策',     lead: () => '今は「' + EXAM + '」です。' },
+    exam:   { name: 'テスト対策',     lead: () => ON_BREAK ? '' : '今は「' + EXAM + '」です。' },
     test:   { name: '小テスト',       sub: '単元の確認', lead: () => '新しい単元が上です。' },
     slide:  { name: '授業スライド',   sub: '要パスワード', lead: () => '開くにはパスワードが必要です。Teamsで連絡します。' },
     game:   { name: 'ゲーム',         sub: 'RPG・ペット', lead: L => L.reward.length ? REWARD.note : 'テストの範囲を、ゲームで練習できます。' },
@@ -706,7 +707,10 @@ const GRADES = {
   /* ===== 行き先のページ ===== */
   const past = A => [...new Set(A.map(a => a.e || 'そのほか'))].map(e => '<h2>' + esc(e) + '</h2>' + rows(A.filter(a => (a.e || 'そのほか') === e))).join('');
   const BODY = {
-    exam: (g, L) => ON_BREAK && !L.yExam.length ? past(L.kPast) : '<h2>' + esc(EXAM) + '(今のテスト)</h2>' + (L.kNow.length ? rows(L.kNow) : '<p class="empty">「' + esc(EXAM) + '」の対策は準備中です。</p>') + past(L.kPast),
+    // 休み中:休み明けのテスト → 今の考査 → 前の考査。休み明けのテストに出したカードは、下でくり返さない
+    exam: (g, L) => { const rest = A => A.filter(a => !L.yExam.includes(a)), sec = (t, A) => A.length ? '<h2>' + esc(t) + '</h2>' + rows(A) : '';
+      if (ON_BREAK) return sec(((L.yExam[0] || {}).e || '') + '(休み明けのテスト)', L.yExam) + sec(EXAM, rest(L.kNow)) + past(rest(L.kPast));
+      return '<h2>' + esc(EXAM) + '(今のテスト)</h2>' + (L.kNow.length ? rows(L.kNow) : '<p class="empty">「' + esc(EXAM) + '」の対策は準備中です。</p>') + past(L.kPast); },
     test: (g, L) => '<div class="tabs" role="tablist">' + TERMS.map(t => '<button type="button" role="tab" id="tab' + t + '" aria-controls="term' + t + '" data-term="' + t + '" aria-selected="' + (t === CUR) + '">' + t + '学期<small>' + L.byTerm[t].length + '個</small></button>').join('') + '</div>' +
       TERMS.map(t => '<div role="tabpanel" id="term' + t + '" aria-labelledby="tab' + t + '"' + (t === CUR ? '' : ' hidden') + '>' + (L.byTerm[t].length ? '<ul class="rows">' + L.byTerm[t].map((a, i) => row(a, t === CUR && i === 0 ? '最新' : '')).join('') + '</ul>' : '<p class="empty">' + t + '学期の小テストは、まだありません。</p>') + '</div>').join(''),
     slide: (g, L) => rows(L.slides),
@@ -766,6 +770,7 @@ const GRADES = {
   // 標識 ⇄ ページの上の帯 をつなぐ動き(対応していないブラウザでは、そのまま切り替わる)
   function swap(fn, el){
     if (reduce || !document.startViewTransition || document.hidden) { fn(); return; }
+    app.querySelectorAll('[style*="view-transition-name"]').forEach(x => { x.style.viewTransitionName = ''; });   // 前の動きの名前が残っていると、同じ名前が2つになってエラーになる
     if (el) el.style.viewTransitionName = 'place';
     document.startViewTransition(() => { if (el) el.style.viewTransitionName = ''; fn(); });
   }
