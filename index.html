@@ -239,8 +239,9 @@ a.sign:active{transform:scale(.985)}
           (毎日3分数学のように、同じ場所のカードを日付で入れかえるときに使う。?date= で確かめられる)
    top  : true にすると、ホームの「授業のほかに」に、その1枚だけの入口を出す(short に短い名前を書く。例 "SPI")
    group: コラムのシリーズ名
-   store / rounds / due / how : 休業中課題(kyuka)だけ。課題の記録の保存名(kyuka-kadai の storage と同じ文字。読むだけ)・回数・
-          提出の日(年も書く)・やり方の短い文。ホームの大きい標識に、スタンプと締め切りを出すために使う。書かなければ desc だけ出る
+   store / rounds / end / due / how : 休業中課題(kyuka)だけ。課題の記録の保存名(kyuka-kadai の storage と同じ文字。読むだけ)・回数・
+          課題を進められる最後の日(年も書く)・提出の日(年も書く)・やり方の短い文。ホームの大きい標識に、スタンプと締め切りを出すために使う。書かなければ desc だけ出る
+          end は、1日1回しか進めない課題で「この日までに始めないと終わらない」日を出すために使う(end と rounds から計算する。書かなければ出ない)
    tag / name / desc / href : 小見出し・名前・説明・リンク先
           考査対策は tag の言葉(自己診断・スライド・RPG・ペット)で、ボタンの順番と短い説明が決まる
    ===================================================================== */
@@ -248,7 +249,7 @@ const APPS = [
   {"g": 1, "k": "daily", "tag": "毎日3分・習慣化", "name": "毎日3分数学", "desc": "2次方程式・2次不等式・データの分析を、毎日5問ずつ入力式で復習する。", "href": "https://t-immr9.github.io/daily-math-drill-1/", "to": "2026/12/20"},
   {"g": 1, "k": "daily", "tag": "毎日3分・習慣化", "name": "毎日3分数学", "desc": "3学期の予習:三角比から", "href": "https://t-immr9.github.io/daily-math/suu1/", "from": "2026/12/21"},
   {"g": 1, "k": "slide", "tag": "授業スライド", "name": "授業スライド（図形と計量・データの分析）", "desc": "2次関数のふりかえり、三角比、データの散らばりと相関など。開くにはパスワードが必要です（Teamsで連絡します）。", "href": "https://t-immr9.github.io/suu1-slides/"},
-  {"g": 1, "k": "kyuka", "b": "2026-fuyu", "tag": "冬休み課題", "name": "冬休み課題 数学Ⅰ 図形と計量の準備", "desc": "12/21〜1/7。1日1回・5問。全10回。提出用の画面をスクリーンショットして、Teamsで1/8までに提出", "href": "https://t-immr9.github.io/kyuka-kadai/2026-fuyu/suu1.html", "store": "kyukaKadai_2026fuyu_suu1", "rounds": 10, "due": "2027/1/8", "how": "1日1回・5問を、1/7までに10回。終わったら、提出用の画面をスクリーンショットしてTeamsへ。"},
+  {"g": 1, "k": "kyuka", "b": "2026-fuyu", "tag": "冬休み課題", "name": "冬休み課題 数学Ⅰ 図形と計量の準備", "desc": "12/21〜1/7。1日1回・5問。全10回。提出用の画面をスクリーンショットして、Teamsで1/8までに提出", "href": "https://t-immr9.github.io/kyuka-kadai/2026-fuyu/suu1.html", "store": "kyukaKadai_2026fuyu_suu1", "rounds": 10, "end": "2027/1/7", "due": "2027/1/8", "how": "1日に1回(5問)しか進めません。まとめてはできないので、早めに始めよう。1/7までに10回終わったら、提出用の画面をスクリーンショットしてTeamsへ。"},
   {"g": 1, "k": "kousa", "e": "1学期中間", "tag": "考査対策", "name": "1学期中間対策", "href": "https://t-immr9.github.io/kousa-taisaku/suu1/00_1gakki_chuukan.html"},
   {"g": 1, "k": "kousa", "e": "1学期期末", "tag": "考査対策", "name": "1学期期末対策", "href": "https://t-immr9.github.io/kousa-taisaku/suu1/01_1gakki_kimatsu.html"},
   {"g": 1, "k": "kousa", "e": "1学期期末", "tag": "考査対策・ランダム", "name": "1学期期末対策 ランダム", "href": "https://t-immr9.github.io/kousa-taisaku/suu1/02_1gakki_kimatsu_random.html"},
@@ -289,7 +290,7 @@ const APPS = [
   {"g": 2, "k": "daily", "tag": "毎日3分・習慣化", "name": "毎日3分数学", "desc": "三角関数(有名角・加法定理・2倍角・合成)と指数を、毎日5問ずつ入力式で復習する。", "href": "https://t-immr9.github.io/daily-math-drill/", "to": "2026/12/20"},
   {"g": 2, "k": "daily", "tag": "毎日3分・習慣化", "name": "毎日3分数学", "desc": "3学期の予習:微分法から", "href": "https://t-immr9.github.io/daily-math/suu2/", "from": "2026/12/21"},
   {"g": 2, "k": "slide", "tag": "授業スライド", "name": "授業スライド（指数関数と対数関数・微分法と積分法）", "desc": "指数・対数、導関数、接線、極値、定積分と面積など。開くにはパスワードが必要です（Teamsで連絡します）。", "href": "https://t-immr9.github.io/suu2-slides/"},
-  {"g": 2, "k": "kyuka", "b": "2026-fuyu", "tag": "冬休み課題", "name": "冬休み課題 数学Ⅱ 微分法・積分法の準備", "desc": "12/21〜1/7。1日1回・5問。全10回。提出用の画面をスクリーンショットして、Teamsで1/8までに提出", "href": "https://t-immr9.github.io/kyuka-kadai/2026-fuyu/suu2.html", "store": "kyukaKadai_2026fuyu_suu2", "rounds": 10, "due": "2027/1/8", "how": "1日1回・5問を、1/7までに10回。終わったら、提出用の画面をスクリーンショットしてTeamsへ。"},
+  {"g": 2, "k": "kyuka", "b": "2026-fuyu", "tag": "冬休み課題", "name": "冬休み課題 数学Ⅱ 微分法・積分法の準備", "desc": "12/21〜1/7。1日1回・5問。全10回。提出用の画面をスクリーンショットして、Teamsで1/8までに提出", "href": "https://t-immr9.github.io/kyuka-kadai/2026-fuyu/suu2.html", "store": "kyukaKadai_2026fuyu_suu2", "rounds": 10, "end": "2027/1/7", "due": "2027/1/8", "how": "1日に1回(5問)しか進めません。まとめてはできないので、早めに始めよう。1/7までに10回終わったら、提出用の画面をスクリーンショットしてTeamsへ。"},
   {"g": 2, "k": "kousa", "e": "1学期中間", "tag": "考査対策", "name": "1学期中間対策", "href": "https://t-immr9.github.io/kousa-taisaku/suu2/00_1gakki_chuukan.html"},
   {"g": 2, "k": "kousa", "e": "1学期中間", "tag": "考査対策", "name": "1学期中間対策 II", "href": "https://t-immr9.github.io/kousa-taisaku/suu2/01_1gakki_chuukan2.html"},
   {"g": 2, "k": "kousa", "e": "1学期期末", "tag": "考査対策", "name": "1学期期末対策", "href": "https://t-immr9.github.io/kousa-taisaku/suu2/03_1gakki_kimatsu_main.html"},
@@ -339,7 +340,7 @@ const APPS = [
   {"g": 3, "k": "daily", "tag": "毎日3分・習慣化", "name": "毎日3分数学", "desc": "円の性質(接線と弦・方べき・2つの円)と空間図形を、図を見ながら毎日5問ずつ入力式で復習する。", "href": "https://t-immr9.github.io/daily-math-drill-3/", "to": "2026/12/20"},
   {"g": 3, "k": "daily", "tag": "毎日3分・習慣化", "name": "毎日3分数学", "desc": "3学期の予習:整数の性質から", "href": "https://t-immr9.github.io/daily-math/suuA/", "from": "2026/12/21"},
   {"g": 3, "k": "slide", "tag": "授業スライド", "name": "授業スライド（図形の性質・数学と人間の活動）", "desc": "2つの円、作図、空間図形と多面体、互除法と不定方程式など。開くにはパスワードが必要です（Teamsで連絡します）。", "href": "https://t-immr9.github.io/suuA-slides/"},
-  {"g": 3, "k": "kyuka", "b": "2026-fuyu", "tag": "冬休み課題", "name": "冬休み課題 数学A 整数の性質の準備", "desc": "12/21〜1/7。1日1回・5問。全10回。提出用の画面をスクリーンショットして、Teamsで1/8までに提出", "href": "https://t-immr9.github.io/kyuka-kadai/2026-fuyu/suuA.html", "store": "kyukaKadai_2026fuyu_suuA", "rounds": 10, "due": "2027/1/8", "how": "1日1回・5問を、1/7までに10回。終わったら、提出用の画面をスクリーンショットしてTeamsへ。"},
+  {"g": 3, "k": "kyuka", "b": "2026-fuyu", "tag": "冬休み課題", "name": "冬休み課題 数学A 整数の性質の準備", "desc": "12/21〜1/7。1日1回・5問。全10回。提出用の画面をスクリーンショットして、Teamsで1/8までに提出", "href": "https://t-immr9.github.io/kyuka-kadai/2026-fuyu/suuA.html", "store": "kyukaKadai_2026fuyu_suuA", "rounds": 10, "end": "2027/1/7", "due": "2027/1/8", "how": "1日に1回(5問)しか進めません。まとめてはできないので、早めに始めよう。1/7までに10回終わったら、提出用の画面をスクリーンショットしてTeamsへ。"},
   {"g": 3, "k": "kousa", "e": "1学期中間", "tag": "考査対策", "name": "1学期中間対策", "href": "https://t-immr9.github.io/kousa-taisaku/suuA/00_1gakki_chuukan.html"},
   {"g": 3, "k": "kousa", "e": "1学期期末", "tag": "考査対策", "name": "1学期期末対策", "href": "https://t-immr9.github.io/kousa-taisaku/suuA/01_1gakki_kimatsu_main.html"},
   {"g": 3, "k": "kousa", "e": "1学期期末", "tag": "考査対策", "name": "1学期期末対策 II", "href": "https://t-immr9.github.io/kousa-taisaku/suuA/02_1gakki_kimatsu_random.html"},
@@ -599,10 +600,16 @@ const GRADES = {
 
   /* ===== ホーム ===== */
   // 休みの課題の大きい標識。APPS の行に store・rounds・due・how があれば、スタンプと締め切りを出す(なければ desc を出す)
+  // 1日1回しか進めないので、この日までに始めれば全部終わる日(end の日もふくめて数える。end か rounds がなければ空)
+  function lastStart(a){
+    if (!a.end || !a.rounds) return '';
+    const p = String(a.end).split('/'), d = new Date(+p[0], p[1] - 1, +p[2] - (a.rounds - 1));
+    return d.getFullYear() + '/' + (d.getMonth() + 1) + '/' + d.getDate();
+  }
   function kyukaSign(a){
     const name = a.name.replace(/^\S*課題\s*/, '') || a.name, s = a.store ? kadai(a) : null, N = a.rounds || 0;
-    const all = s && N && s.count >= N;
-    const st = !s || !N ? '' : all ? N + '回ぜんぶ終わりました。提出用の画面をTeamsに出そう。' : a.due && NOWY >= ykey(a.due) ? '今日が提出の日です。提出用の画面をTeamsに出そう。' : s.today ? '今日の分は終わり。つづきは、また明日。' : s.count ? 'あと' + (N - s.count) + '回。今日の分をやろう。' : 'まだ始めていません。まず1回目から。';
+    const all = s && N && s.count >= N, ls = lastStart(a);
+    const st = !s || !N ? '' : all ? N + '回ぜんぶ終わりました。提出用の画面をTeamsに出そう。' : a.due && NOWY >= ykey(a.due) ? '今日が提出の日です。提出用の画面をTeamsに出そう。' : s.today ? '今日の分は終わり。つづきは、また明日。' : s.count ? 'あと' + (N - s.count) + '回。今日の分をやろう。' : ls && NOWY <= ykey(ls) ? 'まだ始めていません。' + mdw(ls) + 'までに始めないと、' + N + '回終わりません。' : 'まだ始めていません。まず1回目から。';
     return '<a class="sign big" href="' + esc(a.href) + '"' + tgt(a.href) + '><div class="big-h">' + ic('kyuka') + '<div><h2>' + esc(BRK.name) + 'の課題</h2><p>' + esc(name) + '</p></div></div>' +
       (s && N ? '<ol class="stamps" aria-label="' + N + '回のうち' + s.count + '回完了">' + Array.from({ length: N }, (_, i) => '<li' + (s.on[i + 1] ? ' class="on">' + ic('check') : '>' + (i + 1)) + '</li>').join('') + '</ol>' : '') +
       (st ? '<p class="big-s">' + st + '</p>' : '') + '<p class="big-n">' + esc(a.how || a.desc || '') + '</p>' + (a.due ? '<p class="big-d">提出は ' + mdw(a.due) + ' まで</p>' : '') +
