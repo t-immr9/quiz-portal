@@ -35,12 +35,12 @@ h1,h2,h3,p{margin:0}
 .mark{width:26px;height:26px}
 .mark circle{fill:none;stroke:var(--ink);stroke-width:2.4}
 .mark .hand{stroke:var(--accent);stroke-width:3;stroke-linecap:round}
-.seg{position:relative;display:grid;grid-template-columns:repeat(3,1fr);background:var(--card);border:1px solid var(--line);border-radius:999px;padding:3px;min-width:192px}
-.seg button{position:relative;z-index:1;border:0;background:none;padding:9px 0;font:700 .92rem/1 var(--head);border-radius:999px;cursor:pointer;color:var(--sub);transition:color .25s}
+.seg{position:relative;display:grid;grid-template-columns:repeat(3,1fr);background:var(--card);border:1px solid var(--line);border-radius:999px;padding:3px;flex:0 1 192px;min-width:clamp(5.5rem,480px - 18rem,192px)}   /* ふだんは幅192pxのまま。文字を大きくした端末でだけ min-width が小さくなり、画面に収まる幅まで縮む(1rem=16px のとき 480−18×16=192) */
+.seg button{position:relative;z-index:1;border:0;background:none;padding:9px 0;white-space:nowrap;font:700 .92rem/1 var(--head);border-radius:999px;cursor:pointer;color:var(--sub);transition:color .25s}
 .seg button[aria-pressed="true"]{color:#fff}
 .seg-ind{position:absolute;top:3px;bottom:3px;left:3px;width:calc((100% - 6px)/3);border-radius:999px;background:var(--c-daily);transition:transform .35s cubic-bezier(.2,.8,.2,1),opacity .2s;opacity:0}
 .seg[data-g] .seg-ind{opacity:1}
-@media (max-width:350px){.brand{font-size:.95rem;gap:5px}.seg{min-width:150px}}
+@media (max-width:350px){.brand{font-size:.95rem;gap:5px}.seg{flex-basis:150px;min-width:clamp(5.5rem,438px - 18rem,150px)}}
 
 /* はじめての画面 */
 .choose{padding:44px 0 24px;text-align:center}
@@ -94,7 +94,7 @@ a.sign:active{transform:scale(.985)}
 
 /* 毎日3分数学 */
 .daily{background:var(--c-daily);color:#fff;display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;padding:10px 14px 10px 10px}
-.dial{position:relative;width:62px;height:62px}
+.dial{position:relative;width:max(62px,3.4rem);height:max(62px,3.4rem)}   /* ふだんは62px。文字を大きくした端末では、中の文字が輪に重ならないように輪も広がる */
 .dial svg{width:100%;height:100%;transform:rotate(-90deg)}
 .dial .bg{fill:none;stroke:rgba(255,255,255,.22);stroke-width:11}
 .dial .fg{fill:none;stroke:var(--accent);stroke-width:11;stroke-linecap:round;transition:stroke-dashoffset 1.1s cubic-bezier(.2,.8,.2,1)}
@@ -112,7 +112,7 @@ a.sign:active{transform:scale(.985)}
 .doors{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
 .door{background:var(--c);color:#fff;padding:14px 4px 12px;text-align:center;min-width:0}
 .door .ic{width:44px;height:44px;margin:0 auto 8px}
-.door b{display:block;font:900 clamp(.92rem,4.1vw,1.1rem)/1.25 var(--head);white-space:nowrap}
+.door b{display:block;font:900 clamp(.92rem,4.1vw,1.1rem)/1.25 var(--head);word-break:keep-all;overflow-wrap:anywhere}   /* 入りきらないときだけ、<wbr> の所(「授業/スライド」)で折り返す */
 .door small{display:block;font-size:.74rem;line-height:1.45}
 
 /* 授業のほかの行き先(白地に、絵だけ色を付ける) */
@@ -597,7 +597,9 @@ const GRADES = {
       '<span class="t">' + esc(a.name) + (sub ? '<span class="m">' + esc(sub) + '</span>' : '') + '</span>' + (badge ? '<span class="new">' + badge + '</span>' : ic('next')) + '</a></li>';
   }
   const rows = (A, o) => '<ul class="rows">' + A.map(a => row(a, '', o)).join('') + '</ul>';
-  const door = (g, p, href, sub) => '<a class="sign door" style="--c:var(--c-' + p + ')" ' + (href ? 'href="' + esc(href) + '"' + tgt(href) : 'href="' + url(g, p) + '" data-go="' + p + '"') + '>' + ic(p) + '<b>' + esc(PLACES[p].name) + '</b><small>' + esc(sub || PLACES[p].sub) + '</small></a>';
+  // 標識の名前は、漢字とカタカナの境目で折り返せるようにする(文字を大きくした端末のため。「授業スライド」→「授業/スライド」)
+  const wbr = s => esc(s).replace(/([\u4e00-\u9fff])(?=[\u30a1-\u30fa])/g, '$1<wbr>');
+  const door = (g, p, href, sub) => '<a class="sign door" style="--c:var(--c-' + p + ')" ' + (href ? 'href="' + esc(href) + '"' + tgt(href) : 'href="' + url(g, p) + '" data-go="' + p + '"') + '>' + ic(p) + '<b>' + wbr(PLACES[p].name) + '</b><small>' + esc(sub || PLACES[p].sub) + '</small></a>';
   const mini = (p, name, sub, attr) => '<a class="sign mini" style="--c:var(--c-' + p + ')" ' + attr + '><i>' + ic(p) + '</i><span><b>' + esc(name) + '</b><small>' + esc(sub) + '</small></span></a>';
 
   /* ===== ホーム ===== */
