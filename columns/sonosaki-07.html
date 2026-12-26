@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>高い所ほど、初日の出が早い？ 水平線までの距離と三平方の定理｜授業のその先</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+<script defer src="../vendor/katex/katex.min.js"></script>
+<script defer src="../vendor/katex/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],strict:false})"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@500;700;900&family=Noto+Sans+JP:wght@400;500;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#10233d;--panel:#17335a;--grid-line:rgba(140,178,224,.14);--paper:#eef2f7;--paper-dim:#dbe3ee;--orange:#ff7a3d;--orange-dim:#c85f2c;--yellow:#ffcc33;--ink-text:#16233a;--paper-sub:#55637c}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:linear-gradient(var(--grid-line) 1px,transparent 1px) 0 0/40px 40px,linear-gradient(90deg,var(--grid-line) 1px,transparent 1px) 0 0/40px 40px,var(--ink);color:var(--paper);font-family:'Noto Sans JP',sans-serif;line-height:1.9}a{color:var(--orange)}
+.topbar{position:sticky;top:0;z-index:10;background:rgba(16,35,61,.96);backdrop-filter:blur(4px);border-bottom:1px solid #2c4f7c;padding:12px 20px}.topbar-inner{max-width:760px;margin:0 auto;font-family:'JetBrains Mono',monospace;font-size:.8rem}.topbar a{color:#9fb6d6;text-decoration:none}.topbar a:hover{color:#fff}
+.article{max-width:760px;margin:0 auto;padding:0 20px 100px}.eyecatch-wrap{margin:28px 0 0;border-radius:6px;overflow:hidden;border:1px solid #2c4f7c;background:var(--panel);min-height:180px}.eyecatch-wrap img{width:100%;height:auto;object-fit:cover;display:block}.article-meta{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:22px 0 10px}.pill{font-family:'JetBrains Mono',monospace;font-size:.7rem;letter-spacing:.06em;text-transform:uppercase;color:var(--orange);border:1px solid var(--orange-dim);border-radius:20px;padding:4px 12px}.article-date{font-family:'JetBrains Mono',monospace;font-size:.78rem;color:#7f96b8}
+h1.article-title{font-family:'Zen Kaku Gothic New',sans-serif;font-weight:900;font-size:clamp(1.6rem,4vw,2.3rem);color:#fff;margin:0 0 8px;letter-spacing:.01em}p.article-lead{color:#c3d2e6;font-size:1rem;margin:0 0 8px;max-width:60ch}.article-body{margin-top:36px}.article-body h2{font-family:'Zen Kaku Gothic New',sans-serif;font-weight:700;font-size:1.3rem;color:#fff;margin:44px 0 16px;padding-left:14px;border-left:4px solid var(--orange)}.article-body p{color:#dbe6f4;font-size:.98rem;margin:0 0 18px}.article-body strong{color:#fff}
+figure.inline-figure{margin:28px 0;padding:0}figure.inline-figure img{width:100%;border-radius:6px;border:1px solid #2c4f7c;display:block;background:var(--paper)}figure.inline-figure figcaption{font-size:.8rem;color:#7f96b8;margin-top:8px;text-align:center}.try-box{background:var(--paper);color:var(--ink-text);border-radius:6px;padding:20px 22px;margin:28px 0;box-shadow:0 3px 0 rgba(0,0,0,.18);border:1px solid var(--paper-dim)}.try-box .try-label{font-family:'JetBrains Mono',monospace;font-size:.7rem;letter-spacing:.06em;color:var(--orange-dim);text-transform:uppercase;display:block;margin-bottom:8px}.try-box p,.try-box li{color:var(--ink-text);font-size:.92rem}.try-box strong{color:var(--ink-text)}.try-box p{margin:0 0 10px}.try-box p:last-child{margin-bottom:0}.try-box ul{margin:8px 0 0;padding-left:1.4em}.try-box li{margin:6px 0;font-weight:500}.try-box li::marker{color:var(--orange-dim)}
+.calc-table{width:100%;border-collapse:collapse;margin:20px 0;font-family:'JetBrains Mono',monospace;font-size:.92rem}.calc-table td{padding:8px 10px;border-bottom:1px solid #2c4f7c}.calc-table td:first-child{color:#c3d2e6}.calc-table td:last-child{text-align:right;font-weight:600;color:#fff}.calc-table tr.highlight td{color:var(--orange);font-weight:700}.formula{font-family:'JetBrains Mono',monospace}.source-list{font-size:.82rem;color:#9fb6d6;padding-left:1.4em}.source-list li{margin-bottom:8px}.series-nav{margin-top:44px;padding-top:20px;border-top:1px solid #2c4f7c;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}.series-nav a,.back-link{font-family:'Zen Kaku Gothic New',sans-serif;font-weight:700;font-size:.86rem;text-decoration:none;color:#9fb6d6;border:1px solid #2c4f7c;border-radius:20px;padding:8px 16px}.series-nav a:hover,.back-link:hover{color:#fff;border-color:var(--orange)}.article-footer{margin-top:32px;padding-top:24px;border-top:1px solid #2c4f7c;display:flex;justify-content:center}
+
+/* 式(KaTeX) */
+.eq{font-size:1.2rem;text-align:center;margin:22px 0;color:#fff;overflow-x:auto;overflow-y:hidden}
+.article-body .katex{font-size:1.08em}
+/* やってみよう：答えの開閉 */
+.try-box details{margin-top:14px;border-top:1px dashed var(--paper-dim);padding-top:10px}.try-box summary{cursor:pointer;font-weight:700;color:var(--orange-dim)}.try-box details p{margin:4px 0}
+.calc-table.wide td{text-align:right}.calc-table.wide td:first-child{text-align:left}
+.calc-table tr.head td{color:#7f96b8;font-size:.78rem;font-weight:500}
+
+/* 授業のその先：図はSVGで記事内に描く */
+.eyecatch-wrap svg{ width:100%; height:auto; display:block; }
+figure.inline-figure svg{ width:100%; height:auto; display:block; border-radius:6px; border:1px solid #2c4f7c; }
+@media(max-width:640px){.article{padding:0 16px 72px}h1.article-title{font-size:1.5rem}.article-body h2{font-size:1.15rem;margin:36px 0 12px}.calc-table{font-size:.82rem}.calc-table td{padding:7px 5px}.eyecatch-wrap{min-height:120px}}
+</style></head><body>
+<div class="topbar"><div class="topbar-inner"><a href="../">&larr; 数学演習室に戻る</a></div></div>
+<article class="article">
+<div class="eyecatch-wrap"><svg viewBox="0 0 1200 675" role="img" aria-label="丸い地球の上に立つ塔と人の絵。高さ450mの塔の初日の出は6時46分、高さ0mの人は6時50分。塔の先から水平線へ直線がのび、その先に太陽が顔を出している" font-family="'Noto Sans JP','Zen Kaku Gothic New',sans-serif" xmlns="http://www.w3.org/2000/svg"><defs><pattern id="grid7e" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="rgba(140,178,224,0.14)" stroke-width="1"/></pattern></defs><rect width="1200" height="675" fill="#10233d"/><rect width="1200" height="675" fill="url(#grid7e)"/><circle cx="1115" cy="608.0" r="62" fill="#ff7a3d"/><circle cx="400" cy="2480" r="2000" fill="#17335a" stroke="#8cb2e0" stroke-width="4"/><g transform="translate(230.0 487.2) rotate(-4.9)"><path d="M-20 0L-7 -100H7L20 0Z" fill="#dbe3ee"/><rect x="-14" y="-112" width="28" height="14" rx="4" fill="#ff7a3d"/><path d="M-4 -112L0 -160L4 -112Z" fill="#dbe3ee"/></g><g transform="translate(530.0 484.2)" fill="#ffffff"><circle cx="0" cy="-38" r="8"/><path d="M-8 -28H8L6 0H-6Z"/></g><line x1="216.4" y1="327.8" x2="995.3" y2="570.6" stroke="#ffcc33" stroke-width="5"/><circle cx="995.3" cy="570.6" r="11" fill="#ffcc33"/><text x="60.0" y="120.0" font-size="84" font-weight="900" fill="#ffffff" text-anchor="start">初日の出</text><text x="256.4" y="251.8" font-size="56" font-weight="900" fill="#ffffff" text-anchor="start">450m</text><text x="256.4" y="315.8" font-size="56" font-weight="900" fill="#ffcc33" text-anchor="start">6:46</text><text x="530.0" y="550.2" font-size="56" font-weight="900" fill="#ffffff" text-anchor="middle">0m</text><text x="530.0" y="614.2" font-size="56" font-weight="900" fill="#ffcc33" text-anchor="middle">6:50</text></svg></div>
+<div class="article-meta"><span class="pill">授業のその先</span><span class="article-date">第7回・数学Ⅰ（図形と計量）</span></div>
+<h1 class="article-title">高い所ほど、初日の出が早い？ 水平線までの距離と三平方の定理</h1>
+<p class="article-lead">初日の出を早く見たいなら、海辺と高い展望台のどちらへ行きますか。実は、同じ東京でも、高さが違うと時刻が数分変わります。その理由は、中学で習った三平方の定理と、数学Ⅰで習う三角比で説明できます。</p>
+<div class="article-body">
+<h2>同じ東京で、4分の差</h2>
+<p>国立天文台は、2027年1月1日の初日の出の時刻を発表している。</p>
+<table class="calc-table wide"><tr class="head"><td>場所</td><td>高さ</td><td>初日の出</td></tr><tr><td>お台場</td><td>0m</td><td>6:50</td></tr><tr><td>東京タワー</td><td>150m</td><td>6:48</td></tr><tr class="highlight"><td>東京スカイツリー</td><td>450m</td><td>6:46</td></tr><tr><td>犬吠埼（千葉県）</td><td>0m</td><td>6:46</td></tr></table>
+<p>スカイツリーの450mの高さでは、お台場より<strong>4分早い</strong>。ずっと東にある犬吠埼と、同じ時刻だ。</p>
+<h2>なぜ、高いと早いのか</h2>
+<p>地球が丸いからだ。</p>
+<p>低い所では、地球のふくらみがじゃまをして、遠くまで見えない。高い所へ上がると、もっと先まで見える。水平線は遠くなり、見える方向は少し下がる。だから、下ではまだ隠れている太陽が、上では先に見える。</p>
+<p>ただし、まわり全体が同じように高い土地では、こうならない。まわりより高いことが大切だ。</p>
+<h2>水平線まで何km？</h2>
+<p>では、どこまで見えるのか。直角三角形で計算しよう。</p>
+<p>地球を、半径6370kmの球と考える。目の高さを \(h\) km、水平線までの距離を \(d\) kmとする。</p>
+<p>「地球の中心」「自分の目」「水平線」の3点を結ぶ。目から水平線への線は、地球にちょうど触れる接線だ。接線と半径は垂直だから、水平線の所に直角ができる。</p>
+<figure class="inline-figure"><svg viewBox="0 0 760 560" role="img" aria-label="地球の中心、目、水平線を結ぶ直角三角形。地球の中心から目までが6370＋h、中心から水平線までが6370、目から水平線までがd。直角は水平線の所にあり、地球の中心の角がθ" font-family="'Noto Sans JP','Zen Kaku Gothic New',sans-serif" xmlns="http://www.w3.org/2000/svg"><rect width="760" height="560" fill="#eef2f7"/><circle cx="270" cy="480" r="310" fill="#d3e0f0" stroke="#10233d" stroke-width="3"/><path d="M270 480L270.0 80.0L465.9 239.8Z" fill="rgba(255,204,51,.22)" stroke="#10233d" stroke-width="4" stroke-linejoin="round"/><line x1="270.0" y1="80.0" x2="465.9" y2="239.8" stroke="#ff7a3d" stroke-width="6"/><polyline points="450.7,258.4 432.1,243.2 447.3,224.6" fill="none" stroke="#10233d" stroke-width="3"/><path d="M270 418A62 62 0 0 1 309.2 431.9" fill="none" stroke="#c85f2c" stroke-width="4"/><circle cx="270" cy="480" r="7" fill="#10233d"/><circle cx="270.0" cy="80.0" r="9" fill="#10233d"/><circle cx="465.9" cy="239.8" r="10" fill="#ffcc33" stroke="#10233d" stroke-width="3"/><text x="270.0" y="56.0" font-size="30" font-weight="700" fill="#10233d" text-anchor="middle">目</text><text x="489.9" y="243.8" font-size="30" font-weight="700" fill="#10233d" text-anchor="start">水平線</text><text x="270.0" y="522.0" font-size="30" font-weight="700" fill="#10233d" text-anchor="middle">地球の中心</text><text x="254.0" y="290.0" font-size="30" font-weight="700" fill="#10233d" text-anchor="end">6370＋<tspan font-style="italic">h</tspan></text><text x="392.0" y="387.9" font-size="30" font-weight="700" fill="#10233d" text-anchor="start">6370</text><text x="386.0" y="147.9" font-size="34" font-weight="700" fill="#c85f2c" text-anchor="start"><tspan font-style="italic">d</tspan></text><text x="300.0" y="402.0" font-size="32" font-weight="700" fill="#c85f2c" text-anchor="middle"><tspan font-style="italic">θ</tspan></text><text x="740.0" y="40.0" font-size="22" font-weight="500" fill="#55637c" text-anchor="end">実際の比率ではない</text></svg><figcaption>目から水平線への線は、地球にちょうど触れる。だから直角三角形ができる</figcaption></figure>
+<p>いちばん長い辺は \(6370+h\)。残りの2辺は、\(6370\) と \(d\)。三平方の定理を使うと、</p>
+<div class="eq">\[ d^2+6370^2=(6370+h)^2 \]</div>
+<p>右辺を展開し、両辺から \(6370^2\) をひく。</p>
+<div class="eq">\[ d^2=2\times6370\times h+h^2 \]</div>
+<p>\(h\) は、6370に比べてとても小さい。そこで \(h^2\) を省くと、</p>
+<div class="eq">\[ d^2\fallingdotseq12740\times h \]</div>
+<p>残ったのは、かけ算とルートだけだ。</p>
+<div class="try-box"><span class="try-label">大切なポイント</span><p><strong>水平線までの距離の2乗 ≒ 12740 × 目の高さ</strong></p><p>距離も高さも、単位はkm。</p></div>
+<h2>電卓で確かめよう</h2>
+<p>スカイツリーの450mは、0.45km。</p>
+<div class="eq">\[ \begin{aligned} d^2&amp;\fallingdotseq12740\times0.45=5733 \\ d&amp;\fallingdotseq\sqrt{5733}\fallingdotseq75.7 \end{aligned} \]</div>
+<p><strong>約76km先</strong>まで見える計算になる。</p>
+<p>次は、海辺に立つ人。目の高さを1.5m、つまり0.0015kmとする。</p>
+<div class="eq">\[ \begin{aligned} d^2&amp;\fallingdotseq12740\times0.0015=19.11 \\ d&amp;\fallingdotseq\sqrt{19.11}\fallingdotseq4.4 \end{aligned} \]</div>
+<p>水平線は、わずか<strong>4.4kmほど先</strong>だ。</p>
+<p>高さは300倍なのに、距離は約17倍。ルートがあるので、高さと同じ割合では増えない。</p>
+<p>これは、現実を単純にした計算だ。実際は、空気が光を曲げるので、もう少し遠くまで見える。山や建物があれば、その手前までしか見えない。</p>
+<div class="try-box"><span class="try-label">やってみよう</span><p>学校の屋上に立ち、目の高さが15mになったとする。水平線は何km先だろうか。15mをkmに直してから、電卓で計算してみよう。</p><details><summary>答え</summary><p>15m＝0.015km</p><p>\(12740\times0.015=191.1\)</p><p>\(\sqrt{191.1}\fallingdotseq13.8\) なので、約13.8km。</p></details></div>
+<h2>見える方向は、何度下がる？</h2>
+<p>同じ直角三角形で、「見える方向が下がる角」も分かる。この角を \(\theta\) とすると、\(\theta\) は図の、地球の中心にできる角と等しい。数学Ⅰの三角比で、次のように表せる。</p>
+<div class="eq">\[ \cos\theta=\frac{6370}{6370+h} \]</div>
+<p>450mの高さなら、関数電卓で、\(\theta\) は約0.7°になる。</p>
+<p>たった0.7°。それでも、太陽が少し低いうちから見えるので、初日の出は数分早くなる。</p>
+<div class="try-box"><span class="try-label">考えてみよう</span><p>水平線までの距離を2倍にするには、目の高さを何倍にすればよいだろう。</p><details><summary>答え</summary><p>4倍。距離の2乗が高さに比例するので、\(2^2=4\) 倍の高さがいる。</p></details></div>
+<p>「高い所ほど早い」は、気のせいではない。丸い地球と直角三角形が、その理由を教えてくれる。</p>
+<p>なお、太陽を直接見ると、短い時間でも目を痛めるおそれがある。初日の出でも、太陽そのものは見つめないようにしよう。</p>
+<h2>参考資料</h2><ul class="source-list"><li><a href="https://www.nao.ac.jp/astro/sky/2027/01-topics01.html" target="_blank" rel="noopener noreferrer">国立天文台「初日の出情報（2027年1月）」</a></li><li><a href="https://eco.mtk.nao.ac.jp/koyomi/faq/glossary.html" target="_blank" rel="noopener noreferrer">国立天文台 暦計算室「こよみ用語解説」</a></li><li><a href="https://www.nao.ac.jp/contents/about/reports/report-naoj/p91.pdf" target="_blank" rel="noopener noreferrer">相馬充「日出入時刻計算における標高の効果について」（国立天文台報）</a></li><li><a href="https://www.nao.ac.jp/astro/basic/solar-eclipse-obs.html" target="_blank" rel="noopener noreferrer">国立天文台「観察のしかた」</a></li></ul>
+</div>
+<div class="series-nav"><a href="sonosaki-06.html">&larr; 前の回へ：歯車の印は、何回転でまた出会う？ 最小公倍数と互除法</a><span></span></div>
+<div class="article-footer"><a class="back-link" href="../">&larr; 数学演習室に戻る</a></div>
+</article></body></html>
