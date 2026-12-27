@@ -789,7 +789,8 @@ const GRADES = {
     if (reduce || !document.startViewTransition || document.hidden) { fn(); return; }
     app.querySelectorAll('[style*="view-transition-name"]').forEach(x => { x.style.viewTransitionName = ''; });   // 前の動きの名前が残っていると、同じ名前が2つになってエラーになる
     if (el) el.style.viewTransitionName = 'place';
-    document.startViewTransition(() => { if (el) el.style.viewTransitionName = ''; fn(); });
+    const t = document.startViewTransition(() => { if (el) el.style.viewTransitionName = ''; fn(); });
+    t.ready.catch(() => {});   // すばやく続けて押すと、前の動きは打ち切られる。画面は切り替わるので、エラーとして出さない
   }
   const mark = el => { if (el && !reduce) { el.style.viewTransitionName = 'place'; setTimeout(() => { el.style.viewTransitionName = ''; }, 400); } };
   function go(p, el){
@@ -809,7 +810,7 @@ const GRADES = {
 
   document.querySelectorAll('.seg button').forEach(b => b.addEventListener('click', () => choose(b.dataset.grade)));
   document.querySelector('.brand').addEventListener('click', e => { if (!GRADES[G]) return; e.preventDefault(); if (PLACE) backHome(); else window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' }); });
-  function backHome(){ if (inside) history.back(); else { setUrl('replaceState', url(G)); show(G, ''); } }
+  function backHome(){ if (inside) { inside = false; history.back(); } else { setUrl('replaceState', url(G)); show(G, ''); } }
   app.addEventListener('click', e => {
     const c = e.target.closest('.choose-list button'); if (c) { choose(c.dataset.grade); return; }
     const d = e.target.closest('[data-go]'); if (d && !e.metaKey && !e.ctrlKey && !e.shiftKey) { e.preventDefault(); go(d.dataset.go, d); return; }
@@ -817,13 +818,14 @@ const GRADES = {
     const t = e.target.closest('.tabs button'); if (t) { app.querySelectorAll('.tabs button').forEach(b => { b.setAttribute('aria-selected', b === t); document.getElementById('term' + b.dataset.term).hidden = b !== t; }); return; }
     const m = e.target.closest('.moreb'); if (m) { m.nextElementSibling.hidden = false; m.hidden = true; }
   });
-  window.addEventListener('hashchange', () => { const [g, p] = parse(); if (g) { if (g !== String(G)) try { localStorage.setItem(KEY, g); } catch (e) {} show(g, p); } });
+  window.addEventListener('hashchange', () => { const [g, p] = parse(); if (g) { if (g !== String(G)) try { localStorage.setItem(KEY, g); } catch (e) {} show(g, p); } else if (GRADES[G]) show(G, ''); });
   // 課題や3分数学を解いて戻ってきたとき、スタンプと連続日数を新しくする
   document.addEventListener('visibilitychange', () => { if (!document.hidden && GRADES[G] && !PLACE) { const y = window.scrollY; render(G, ''); window.scrollTo(0, y); } });
   window.addEventListener('pageshow', e => { if (e.persisted && GRADES[G] && !PLACE) render(G, ''); });
 
   let [g, p] = parse();
   if (!g) { try { g = localStorage.getItem(KEY); } catch (e) {} }
+  if (GRADES[g] && !parse()[0]) setUrl('replaceState', url(g));   // # なしで開いたとき、最初の履歴にも学年を入れる(「もどる」でここに帰ってこられるように)
   render(g, p);
 })();
 </script>
