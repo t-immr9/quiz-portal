@@ -11,7 +11,7 @@
 <style>
 /* 色は「行き先」の目印。同じ行き先は、ホームの標識も、開いた先のページの上の帯も、同じ色と同じ絵にする */
 :root{--bg:#F1F4F8;--ink:#14284A;--sub:#53637C;--card:#FFFFFF;--line:#D5DEEA;--accent:#FF7A2E;--navy:#14284A;--ok:#0B7D59;
---c-kyuka:#FF7A2E;--c-exam:#C5273D;--c-daily:#14284A;--c-test:#0B7D59;--c-slide:#1F5FC4;--c-game:#7440B5;--c-spi:#0A7383;--c-extra:#8A5A00;--c-cols:#3B5BDB;--c-rikei:#A12D74;--c-search:#14284A;
+--c-kyuka:#FF7A2E;--c-exam:#C5273D;--c-daily:#14284A;--c-test:#0B7D59;--c-slide:#1F5FC4;--c-game:#7440B5;--c-daichi:#4C7318;--c-spi:#0A7383;--c-extra:#8A5A00;--c-cols:#3B5BDB;--c-rikei:#A12D74;--c-search:#14284A;
 --head:"Zen Maru Gothic","Hiragino Maru Gothic ProN","Noto Sans JP",sans-serif;--body:"Noto Sans JP","Hiragino Sans","Yu Gothic",sans-serif}
 @media (prefers-color-scheme:dark){:root{--bg:#0D1A30;--ink:#EAF0F9;--sub:#A7B6CD;--card:#182C4B;--line:#2B4670;--c-daily:#27487A;--c-search:#27487A}}
 *{box-sizing:border-box}
@@ -221,6 +221,7 @@ a.sign:active{transform:scale(.985)}
           sonosaki=単元ごとのその先(理系大学を目指す人向けの自習スライド。g は 0 にして使う。
                    全学年で、「理系大学へ」のページに出る)
           kyuka=休業中課題(冬休み・春休み・夏休みの課題。b を必ず書く。休み中、ホームのいちばん上に大きく出る)
+          game=テストの範囲とは別のゲーム(g は 0。「ゲーム」のページのいちばん下の「中学校までの復習」に出る。今は「はじまりの大地」だけ)
    e    : 考査対策がどの考査のものか(下の SCHEDULE の exams にある名前。例 "2学期期末")
           今の考査のカードだけがホームの「テスト対策」に出て、ほかの考査のカードは「前のテスト対策を見る」の先に出る
           e を書かないカードは、いつも出る(SPI など、考査と関係ないもの)
@@ -375,6 +376,7 @@ const APPS = [
   {"g": 0, "k": "extra", "tag": "思考力・集中力", "name": "無言パズル", "href": "https://t-immr9.github.io/mugonpazuru/"},
   {"g": 0, "k": "extra", "tag": "中学の復習", "name": "中学校の内容の確認ドリル", "desc": "正負の数・文字式・方程式など、中学校の内容を40問の4択で確かめる。", "href": "https://t-immr9.github.io/suu1chuugakkounonaiyounokakunin/"},
   {"g": 0, "k": "extra", "top": true, "tag": "就職試験", "name": "SPI・一般常識ドリル", "short": "SPI・一般常識", "desc": "就職試験の練習。SPIの計算とことば、一般常識の国語・社会・理科・英語", "words": "言語 非言語 地理 日本史 世界史 政治 経済 国語 漢字 四字熟語 ことわざ 慣用句 品詞 俳句 百人一首 文学史 理科 物理 化学 生物 地学 英語 英単語 英文法 発音 アクセント 英会話 外来語", "href": "https://t-immr9.github.io/spi-drill/"},
+  {"g": 0, "k": "game", "tag": "中学校までの復習・RPG", "name": "はじまりの大地", "desc": "中学校までの数学を、旅をしながら学び直すRPG", "words": "中学 復習 分数 方程式 関数 図形", "href": "https://t-immr9.github.io/hajimari-rpg/"},
   {"g": 0, "k": "sonosaki", "tag": "その先・数学Ⅰ", "name": "数学Ⅰのその先", "slot": "1/1", "desc": "2次方程式・2次不等式：判別式と2次不等式の基本から、常に成り立つ条件、解の配置、条件つきの最大・最小、絶対値まで。データの分析：中央値・四分位数の性質、分散の公式、変量の変換、グループの合体、相関係数まで。図形と計量：15°の三角比、正弦定理・余弦定理の使い分け、円に内接する四角形、測量、空間図形まで。", "href": "https://t-immr9.github.io/sonosaki-slides/#suu1"},
   {"g": 0, "k": "sonosaki", "tag": "その先・数学A", "name": "数学Aのその先", "slot": "1/2", "desc": "図形の性質：三角形の五心、チェバ・メネラウス、円と四角形、接弦定理、方べきの定理から、作図、最短経路、空間図形、多面体まで。", "href": "https://t-immr9.github.io/sonosaki-slides/#suuA"},
   {"g": 0, "k": "sonosaki", "tag": "その先・数学Ⅱ", "name": "数学Ⅱのその先", "slot": "2/1", "desc": "三角関数：加法定理の応用、合成、最大・最小、和と積の公式。指数関数・対数関数：方程式と不等式、おきかえ、常用対数。微分法：接線、極値、最大・最小、実数解の個数。積分法：面積、1/6 公式。", "href": "https://t-immr9.github.io/sonosaki-slides/#suu2"},
@@ -509,6 +511,7 @@ const GRADES = {
     test:  '<path d="M4 7.5l2.5 2.5L11 5.5M4 16.5l2.5 2.5L11 14.5M4 25.5l2.5 2.5L11 23.5M16 8h12M16 17h12M16 26h12"/>',
     slide: '<path d="M3 5H29M5 5v16h22V5M16 21v4M10 29l6-4 6 4"/><path d="M10 16c2-7 5-7 6-3s4 4 6-3"/>',
     game:  '<path d="M10 9h12a7 7 0 0 1 7 7l.5 6.5a3.4 3.4 0 0 1-6 2.2L20.5 21h-9L8.5 24.7a3.4 3.4 0 0 1-6-2.2L3 16a7 7 0 0 1 7-7z"/><path d="M10.5 12.5v5M8 15h5"/><circle class="f" cx="20" cy="17" r="1.7"/><circle class="f" cx="23" cy="13.5" r="1.7"/>',
+    daichi:'<path d="M2 27L12 10l6 10 3.5-5.5L30 27z"/><path d="M8.8 15.5l3.2 2.5 3.2-2.5"/><circle class="f" cx="24" cy="7" r="3"/>',
     spi:   '<rect x="3" y="10" width="26" height="17" rx="3"/><path d="M11 10V7a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v3M3 17h26M16 15.5v3.5"/>',
     extra: '<path d="M5 9h8M9 5v8M19 9h8M6 20l6 6M12 20l-6 6M19 23h8"/><circle class="f" cx="23" cy="19" r="1.5"/><circle class="f" cx="23" cy="27" r="1.5"/>',
     cols:  '<path d="M16 8c-3-2.5-7-3-12-3v19c5 0 9 .5 12 3 3-2.5 7-3 12-3V5c-5 0-9 .5-12 3zM16 8v19"/>',
@@ -565,7 +568,7 @@ const GRADES = {
     const games = kousa.filter(isGame);
     const gNow = reward.length ? reward : games.filter(isNow).sort(flow);
     const gPast = games.filter(a => !gNow.includes(a) && !gNow.some(b => b.href === a.href)).sort((p, q) => back(p) - back(q) || flow(p, q));
-    return { mine, common, byTerm, kNow, kPast, yNow, yPast, yExam, reward, gNow, gPast,
+    return { mine, common, byTerm, kNow, kPast, yNow, yPast, yExam, reward, gNow, gPast, gBase: common.filter(a => a.k === 'game'),
       daily: mine.find(a => a.k === 'daily'), slides: mine.filter(a => a.k === 'slide'),
       extra: common.filter(a => a.k === 'extra' && !a.top), extraTop: common.filter(a => a.k === 'extra' && a.top),
       cols: common.filter(a => a.k === 'column'), sono: common.filter(a => a.k === 'sonosaki') };
@@ -583,7 +586,7 @@ const GRADES = {
     kyuka:  { name: '終わった休みの課題', lead: () => '' },
     search: { name: 'さがす',         lead: () => '単元の名前やアプリの名前で見つけられます。' }
   };
-  const placeOf = a => ({ kyuka: 'kyuka', reward: 'game', kousa: isGame(a) ? 'game' : 'exam', test: 'test', slide: 'slide', extra: a.top ? 'spi' : 'extra', column: 'cols', sonosaki: 'rikei', daily: 'daily' }[a.k] || 'extra');
+  const placeOf = a => ({ kyuka: 'kyuka', reward: 'game', game: 'daichi', kousa: isGame(a) ? 'game' : 'exam', test: 'test', slide: 'slide', extra: a.top ? 'spi' : 'extra', column: 'cols', sonosaki: 'rikei', daily: 'daily' }[a.k] || 'extra');
   const url = (g, p) => '#g' + g + (p ? '/' + p : '');
 
   /* ===== 部品 ===== */
@@ -592,7 +595,7 @@ const GRADES = {
     const m = a.k === 'sonosaki' && /^数学(.)/.exec(a.name), ep = a.k === 'column' && /第(\d+)回/.exec(a.tag || '');
     const mark = a.k === 'test' ? esc(a.n) : m ? esc(m[1]) : ep ? ep[1] : p === 'daily' ? '3分' : ic(p);
     // 種類の名前は、いろいろな種類がまざる「さがす」でだけ出す
-    const kind = o.kind ? (p === 'spi' ? '就職試験' : p === 'daily' ? '毎日3分' : a.k === 'column' ? a.group : a.k === 'test' ? termOf(a) + '学期の小テスト' : PLACES[p] && a.k !== 'kyuka' ? PLACES[p].name : '') : '';
+    const kind = o.kind ? (p === 'spi' ? '就職試験' : p === 'daichi' ? PLACES.game.name : p === 'daily' ? '毎日3分' : a.k === 'column' ? a.group : a.k === 'test' ? termOf(a) + '学期の小テスト' : PLACES[p] && a.k !== 'kyuka' ? PLACES[p].name : '') : '';
     const sub = [kind, a.k === 'reward' ? a.tag : a.desc].filter(Boolean).join('。');
     return '<li><a class="row" style="--c:var(--c-' + p + ')" href="' + esc(a.href) + '"' + tgt(a.href) + '><span class="num' + (p === 'kyuka' ? ' k' : '') + '">' + mark + '</span>' +
       '<span class="t">' + esc(a.name) + (sub ? '<span class="m">' + esc(sub) + '</span>' : '') + '</span>' + (badge ? '<span class="new">' + badge + '</span>' : ic('next')) + '</a></li>';
@@ -649,7 +652,7 @@ const GRADES = {
     if (ON_BREAK && L.daily) h.push(dailySign(g, L.daily));
     const d = [door(g, 'test')];
     if (L.slides.length) d.push(door(g, 'slide', L.slides.length === 1 ? L.slides[0].href : ''));   // 1枚だけなら、すぐ開く
-    if (L.gNow.length || L.gPast.length) d.push(door(g, 'game'));
+    if (L.gNow.length || L.gPast.length || L.gBase.length) d.push(door(g, 'game'));
     h.push('<nav class="doors" aria-label="よく使うもの" style="grid-template-columns:repeat(' + d.length + ',1fr)">' + d.join('') + '</nav>');
     const go = p => 'href="' + url(g, p) + '" data-go="' + p + '"', m = [];
     L.extraTop.forEach(a => m.push(mini('spi', a.short || a.name, a.tag || '', 'href="' + esc(a.href) + '"' + tgt(a.href))));
@@ -727,7 +730,8 @@ const GRADES = {
     test: (g, L) => '<div class="tabs" role="tablist">' + TERMS.map(t => '<button type="button" role="tab" id="tab' + t + '" aria-controls="term' + t + '" data-term="' + t + '" aria-selected="' + (t === CUR) + '">' + t + '学期<small>' + L.byTerm[t].length + '個</small></button>').join('') + '</div>' +
       TERMS.map(t => '<div role="tabpanel" id="term' + t + '" aria-labelledby="tab' + t + '"' + (t === CUR ? '' : ' hidden') + '>' + (L.byTerm[t].length ? '<ul class="rows">' + L.byTerm[t].map((a, i) => row(a, t === CUR && i === 0 ? '最新' : '')).join('') + '</ul>' : '<p class="empty">' + t + '学期の小テストは、まだありません。</p>') + '</div>').join(''),
     slide: (g, L) => rows(L.slides),
-    game: (g, L) => (L.gNow.length ? rows(L.gNow) : '<p class="empty">「' + esc(EXAM) + '」のゲームは準備中です。</p>') + (L.gPast.length ? '<h2>前のテストのゲーム</h2>' + rows(L.gPast) : ''),
+    game: (g, L) => (L.gNow.length ? rows(L.gNow) : '<p class="empty">「' + esc(EXAM) + '」のゲームは準備中です。</p>') + (L.gPast.length ? '<h2>前のテストのゲーム</h2>' + rows(L.gPast) : '') +
+      (L.gBase.length ? '<h2>中学校までの復習</h2><p class="note">すうがくRPGは、今の授業とテストの対策。はじまりの大地は、中学校までの復習です。</p>' + rows(L.gBase) : ''),
     extra: (g, L) => rows(L.extra),
     // シリーズごとに、新しい順で3本。残りは「ぜんぶ見る」で開く
     cols: (g, L) => colGroups(L.cols).map(gr => { const eps = L.cols.filter(a => a.group === gr);
@@ -748,7 +752,7 @@ const GRADES = {
   // 全角・半角、大文字・小文字、カタカナ・ひらがなのちがいを気にせずさがす
   const norm = s => String(s || '').normalize('NFKC').toLowerCase().replace(/[\u30a1-\u30f6]/g, c => String.fromCharCode(c.charCodeAt(0) - 0x60));
   // 生徒が打ちそうな別の言い方
-  const WORDS = { kyuka: '宿題 課題 休み 休業中課題', kousa: 'テスト対策 考査 勉強', test: '確認小テスト アクティブリコール', slide: '授業 スライド', reward: 'ゲーム 予習', extra: 'ドリル 練習', column: 'コラム 読みもの', sonosaki: '受験 大学 入試', daily: '毎日3分 ドリル' };
+  const WORDS = { kyuka: '宿題 課題 休み 休業中課題', kousa: 'テスト対策 考査 勉強', test: '確認小テスト アクティブリコール', slide: '授業 スライド', reward: 'ゲーム 予習', game: 'ゲーム', extra: 'ドリル 練習', column: 'コラム 読みもの', sonosaki: '受験 大学 入試', daily: '毎日3分 ドリル' };
   function wireSearch(L){
     const q = app.querySelector('#q'), found = app.querySelector('#found'); if (!q) return;
     const pool = [...new Set([...L.yNow, ...L.reward, ...L.yExam, ...L.kNow, ...L.byTerm[CUR], ...L.mine.filter(a => !L.kPast.includes(a)), ...L.common, ...L.kPast])].map(   // 今使うものを上に
