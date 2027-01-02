@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>2027年は「素数の年」！ 再来年とペアになる「双子素数」のふしぎ｜整数のふしぎ</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+<script defer src="../vendor/katex/katex.min.js"></script>
+<script defer src="../vendor/katex/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],strict:false})"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@500;700;900&family=Noto+Sans+JP:wght@400;500;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#10233d;--panel:#17335a;--grid-line:rgba(140,178,224,.14);--paper:#eef2f7;--paper-dim:#dbe3ee;--orange:#ff7a3d;--orange-dim:#c85f2c;--yellow:#ffcc33;--ink-text:#16233a;--paper-sub:#55637c}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:linear-gradient(var(--grid-line) 1px,transparent 1px) 0 0/40px 40px,linear-gradient(90deg,var(--grid-line) 1px,transparent 1px) 0 0/40px 40px,var(--ink);color:var(--paper);font-family:'Noto Sans JP',sans-serif;line-height:1.9}a{color:var(--orange)}
+.topbar{position:sticky;top:0;z-index:10;background:rgba(16,35,61,.96);backdrop-filter:blur(4px);border-bottom:1px solid #2c4f7c;padding:12px 20px}.topbar-inner{max-width:760px;margin:0 auto;font-family:'JetBrains Mono',monospace;font-size:.8rem}.topbar a{color:#9fb6d6;text-decoration:none}.topbar a:hover{color:#fff}
+.article{max-width:760px;margin:0 auto;padding:0 20px 100px}.eyecatch-wrap{margin:28px 0 0;border-radius:6px;overflow:hidden;border:1px solid #2c4f7c;background:var(--panel);min-height:180px}.eyecatch-wrap img{width:100%;height:auto;object-fit:cover;display:block}.article-meta{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:22px 0 10px}.pill{font-family:'JetBrains Mono',monospace;font-size:.7rem;letter-spacing:.06em;text-transform:uppercase;color:var(--orange);border:1px solid var(--orange-dim);border-radius:20px;padding:4px 12px}.article-date{font-family:'JetBrains Mono',monospace;font-size:.78rem;color:#7f96b8}
+h1.article-title{font-family:'Zen Kaku Gothic New',sans-serif;font-weight:900;font-size:clamp(1.6rem,4vw,2.3rem);color:#fff;margin:0 0 8px;letter-spacing:.01em}p.article-lead{color:#c3d2e6;font-size:1rem;margin:0 0 8px;max-width:60ch}.article-body{margin-top:36px}.article-body h2{font-family:'Zen Kaku Gothic New',sans-serif;font-weight:700;font-size:1.3rem;color:#fff;margin:44px 0 16px;padding-left:14px;border-left:4px solid var(--orange)}.article-body p{color:#dbe6f4;font-size:.98rem;margin:0 0 18px}.article-body strong{color:#fff}
+figure.inline-figure{margin:28px 0;padding:0}figure.inline-figure img{width:100%;border-radius:6px;border:1px solid #2c4f7c;display:block;background:var(--paper)}figure.inline-figure figcaption{font-size:.8rem;color:#7f96b8;margin-top:8px;text-align:center}.try-box{background:var(--paper);color:var(--ink-text);border-radius:6px;padding:20px 22px;margin:28px 0;box-shadow:0 3px 0 rgba(0,0,0,.18);border:1px solid var(--paper-dim)}.try-box .try-label{font-family:'JetBrains Mono',monospace;font-size:.7rem;letter-spacing:.06em;color:var(--orange-dim);text-transform:uppercase;display:block;margin-bottom:8px}.try-box p,.try-box li{color:var(--ink-text);font-size:.92rem}.try-box strong{color:var(--ink-text)}.try-box p{margin:0 0 10px}.try-box p:last-child{margin-bottom:0}.try-box ul{margin:8px 0 0;padding-left:1.4em}.try-box li{margin:6px 0;font-weight:500}.try-box li::marker{color:var(--orange-dim)}
+.calc-table{width:100%;border-collapse:collapse;margin:20px 0;font-family:'JetBrains Mono',monospace;font-size:.92rem}.calc-table td{padding:8px 10px;border-bottom:1px solid #2c4f7c}.calc-table td:first-child{color:#c3d2e6}.calc-table td:last-child{text-align:right;font-weight:600;color:#fff}.calc-table tr.highlight td{color:var(--orange);font-weight:700}.formula{font-family:'JetBrains Mono',monospace}.source-list{font-size:.82rem;color:#9fb6d6;padding-left:1.4em}.source-list li{margin-bottom:8px}.series-nav{margin-top:44px;padding-top:20px;border-top:1px solid #2c4f7c;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}.series-nav a,.back-link{font-family:'Zen Kaku Gothic New',sans-serif;font-weight:700;font-size:.86rem;text-decoration:none;color:#9fb6d6;border:1px solid #2c4f7c;border-radius:20px;padding:8px 16px}.series-nav a:hover,.back-link:hover{color:#fff;border-color:var(--orange)}.article-footer{margin-top:32px;padding-top:24px;border-top:1px solid #2c4f7c;display:flex;justify-content:center}
+
+/* 式(KaTeX) */
+.eq{font-size:1.2rem;text-align:center;margin:22px 0;color:#fff;overflow-x:auto;overflow-y:hidden}
+.article-body .katex{font-size:1.08em}
+/* やってみよう：素数の表と答え */
+.try-box .prime-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;list-style:none;margin:10px 0 14px;padding:0}
+.try-box .prime-grid li{margin:0;text-align:center;background:#fff;border:1px solid var(--paper-dim);border-radius:4px;padding:3px 0;font-family:'JetBrains Mono',monospace;font-weight:600}
+.try-box details{margin-top:14px;border-top:1px dashed var(--paper-dim);padding-top:10px}.try-box summary{cursor:pointer;font-weight:700;color:var(--orange-dim)}.try-box details p{margin:4px 0}
+.calc-table.wide td{text-align:right}.calc-table.wide td:first-child{text-align:left}
+.calc-table tr.head td{color:#7f96b8;font-size:.78rem;font-weight:500}
+@media(max-width:640px){.article{padding:0 16px 72px}h1.article-title{font-size:1.5rem}.article-body h2{font-size:1.15rem;margin:36px 0 12px}.calc-table{font-size:.82rem}.calc-table td{padding:7px 5px}.eyecatch-wrap{min-height:120px}}
+</style></head><body>
+<div class="topbar"><div class="topbar-inner"><a href="../">&larr; 数学演習室に戻る</a></div></div>
+<article class="article">
+<div class="eyecatch-wrap"><img src="../images/columns/seisu-09-eyecatch.webp" alt="2027と2029のカードに「素数」と書かれ、「差は2」の弧で結ばれている。間に2028のカードがある図" decoding="async"></div>
+<div class="article-meta"><span class="pill">整数のふしぎ</span><span class="article-date">第9回・2027年1月</span></div>
+<h1 class="article-title">2027年は「素数の年」！ 再来年とペアになる「双子素数」のふしぎ</h1>
+<p class="article-lead">あけましておめでとうございます。2027年が始まりました。この「2027」は、実は素数です。しかも、再来年の「2029」も素数です。こんなペアの年が来るのは、1997年と1999年のとき以来です。</p>
+<div class="article-body">
+<h2>2027は、本当に素数か</h2>
+<p>素数は、1とその数自身でしか割り切れない、2以上の整数のことだ。</p>
+<p>タイルで考えてみよう。6個のタイルは、\(2\times3\)の長方形に並べられる。でも、7個だと、横1列にしか並ばない。7が素数だからだ。</p>
+<figure class="inline-figure"><img src="../images/columns/seisu-09-figure1.webp" alt="6個のタイルは2×3の長方形に並ぶが、7個のタイルは横1列にしか並ばないことを示す図" loading="lazy" decoding="async"><figcaption>7は素数なので、長方形に並べられない</figcaption></figure>
+<p>では、2027個のタイルはどうだろう。1列のほかに並べ方がなければ、2027は素数だ。</p>
+<h2>調べるのは、45まででよい</h2>
+<p>2027までの数で、全部割ってみるのは大変だ。でも、45まで調べれば十分だ。</p>
+<p>ヒントは正方形にある。\(45\times45=2025\)だから、2025個のタイルは、ぴったり正方形に並ぶ。おととしの2025年は、「正方形の年」だったのだ。</p>
+<p>2027個は、それより2個多いだけだ。1つ大きい\(46\times46\)の正方形を作るには、2116個もいる。タイルが足りない。</p>
+<p>だから、もし2027個が長方形に並ぶなら、たてと横の両方が46以上になることはない。短い方は、必ず45以下だ。</p>
+<p>しかも、割ってみるのは素数だけでよい。たとえば、4で割り切れる数は、2でも割り切れるからだ。45以下の素数は、14個しかない。</p>
+<figure class="inline-figure"><img src="../images/columns/seisu-09-figure2.webp" alt="たて45個、横45個に並んだ2025個のタイルの正方形と、その横にある2個のタイル。46×46＝2116には足りないことを示す図" loading="lazy" decoding="async"><figcaption>2027個のタイルは、45×45の正方形より2個多いだけ</figcaption></figure>
+<div class="try-box"><span class="try-label">やってみよう</span><p>電卓で、2027を次の14個の素数で割ってみよう。答えが整数になれば、割り切れたことになる。</p>
+<ul class="prime-grid"><li>2</li><li>3</li><li>5</li><li>7</li><li>11</li><li>13</li><li>17</li><li>19</li><li>23</li><li>29</li><li>31</li><li>37</li><li>41</li><li>43</li></ul>
+<details><summary>答え</summary><p>どれで割っても、整数にならない。だから、2027は素数だ。2029も、同じ14個で確かめられる。</p></details></div>
+<h2>今年と再来年は「双子」</h2>
+<p>2027と2029のように、差が2の素数の組を「双子素数」という。3と5、11と13、17と19も双子素数だ。</p>
+<p>1900年から2100年までで、双子素数になる年を並べてみよう。</p>
+<table class="calc-table"><tr class="head"><td>双子素数の年</td><td>前の組から</td></tr><tr><td>1931年と1933年</td><td></td></tr><tr><td>1949年と1951年</td><td>18年</td></tr><tr><td>1997年と1999年</td><td>48年</td></tr><tr class="highlight"><td>2027年と2029年</td><td>30年</td></tr><tr><td>2081年と2083年</td><td>54年</td></tr><tr><td>2087年と2089年</td><td>6年</td></tr></table>
+<p>次の組は2081年と2083年だ。いま16歳の人が、2081年には70歳になる。</p>
+<div class="try-box"><span class="try-label">考えてみよう</span><p>表の18、48、30、54、6に共通することは何だろうか。</p>
+<details><summary>答え</summary><p>全部、6の倍数だ。なぜそうなるのかは、次の回で考えよう。</p></details></div>
+<h2>双子素数は、ずっと続くのか</h2>
+<p>1から100までに、双子素数は8組ある。1000までなら35組、1万までなら205組だ。数が大きくなるほど、まばらになっていく。</p>
+<figure class="inline-figure"><img src="../images/columns/seisu-09-figure3.webp" alt="1から100までの表。双子素数になる15個の数と、ほかの素数10個に色が付いている図" loading="lazy" decoding="async"><figcaption>100までの双子素数は、3と5、5と7、11と13、17と19、29と31、41と43、59と61、71と73の8組</figcaption></figure>
+<p>では、いつか最後の組が来るのだろうか。それとも、無限に続くのだろうか。</p>
+<p>実は、まだだれも答えを知らない。「無限にある」と予想されているが、証明されていない。</p>
+<p>手がかりはある。2013年に、数学者の張益唐（Yitang Zhang）が「差が7000万より小さい素数の組は、無限にある」と証明した。その後、数学者たちが協力して、2014年に7000万を246まで縮めた。2026年には、もっと縮めたという報告も続いたが、正しいかどうかの確認は、2026年12月の時点では、まだ終わっていない。目標の「差が2」には、まだ届いていない。</p>
+<p>今年と再来年は、そんな未解決の問題につながる年なのだ。</p>
+<h2>参考資料</h2>
+<ul class="source-list">
+<li><a href="https://t5k.org/top20/page.php?id=1" target="_blank" rel="noopener noreferrer">Twin Primes（PrimePages）</a></li>
+<li><a href="https://annals.math.princeton.edu/2014/179-3/p07" target="_blank" rel="noopener noreferrer">Yitang Zhang「Bounded gaps between primes」（Annals of Mathematics、2014年）</a></li>
+<li><a href="https://arxiv.org/abs/1409.8361" target="_blank" rel="noopener noreferrer">D. H. J. Polymath「The ‘bounded gaps between primes’ Polymath project - a retrospective」（arXiv、2014年）</a></li>
+<li><a href="https://arxiv.org/abs/2608.31126" target="_blank" rel="noopener noreferrer">Julia Stadlmann「Bounded gaps between primes」（arXiv、2026年8月）</a></li>
+</ul>
+</div>
+<div class="series-nav"><a href="seisu-08.html">&larr; 前の回：どんな偶数も、2つの素数の和になる？ 280年以上解けない「ゴールドバッハ予想」</a><a href="seisu-10.html">次の回：「三つ子の年」は、いつ来る？ 2k＋1で分かる素数のひみつ &rarr;</a></div>
+<div class="article-footer"><a class="back-link" href="../">&larr; 数学演習室に戻る</a></div>
+</article></body></html>

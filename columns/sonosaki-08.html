@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>球の体積を微分すると表面積。では、もう一度微分した「8πr」は何？｜授業のその先</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+<script defer src="../vendor/katex/katex.min.js"></script>
+<script defer src="../vendor/katex/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],strict:false})"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@500;700;900&family=Noto+Sans+JP:wght@400;500;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#10233d;--panel:#17335a;--grid-line:rgba(140,178,224,.14);--paper:#eef2f7;--paper-dim:#dbe3ee;--orange:#ff7a3d;--orange-dim:#c85f2c;--yellow:#ffcc33;--ink-text:#16233a;--paper-sub:#55637c}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:linear-gradient(var(--grid-line) 1px,transparent 1px) 0 0/40px 40px,linear-gradient(90deg,var(--grid-line) 1px,transparent 1px) 0 0/40px 40px,var(--ink);color:var(--paper);font-family:'Noto Sans JP',sans-serif;line-height:1.9}a{color:var(--orange)}
+.topbar{position:sticky;top:0;z-index:10;background:rgba(16,35,61,.96);backdrop-filter:blur(4px);border-bottom:1px solid #2c4f7c;padding:12px 20px}.topbar-inner{max-width:760px;margin:0 auto;font-family:'JetBrains Mono',monospace;font-size:.8rem}.topbar a{color:#9fb6d6;text-decoration:none}.topbar a:hover{color:#fff}
+.article{max-width:760px;margin:0 auto;padding:0 20px 100px}.eyecatch-wrap{margin:28px 0 0;border-radius:6px;overflow:hidden;border:1px solid #2c4f7c;background:var(--panel);min-height:180px}.eyecatch-wrap img{width:100%;height:auto;object-fit:cover;display:block}.article-meta{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:22px 0 10px}.pill{font-family:'JetBrains Mono',monospace;font-size:.7rem;letter-spacing:.06em;text-transform:uppercase;color:var(--orange);border:1px solid var(--orange-dim);border-radius:20px;padding:4px 12px}.article-date{font-family:'JetBrains Mono',monospace;font-size:.78rem;color:#7f96b8}
+h1.article-title{font-family:'Zen Kaku Gothic New',sans-serif;font-weight:900;font-size:clamp(1.6rem,4vw,2.3rem);color:#fff;margin:0 0 8px;letter-spacing:.01em}p.article-lead{color:#c3d2e6;font-size:1rem;margin:0 0 8px;max-width:60ch}.article-body{margin-top:36px}.article-body h2{font-family:'Zen Kaku Gothic New',sans-serif;font-weight:700;font-size:1.3rem;color:#fff;margin:44px 0 16px;padding-left:14px;border-left:4px solid var(--orange)}.article-body p{color:#dbe6f4;font-size:.98rem;margin:0 0 18px}.article-body strong{color:#fff}
+figure.inline-figure{margin:28px 0;padding:0}figure.inline-figure img{width:100%;border-radius:6px;border:1px solid #2c4f7c;display:block;background:var(--paper)}figure.inline-figure figcaption{font-size:.8rem;color:#7f96b8;margin-top:8px;text-align:center}.try-box{background:var(--paper);color:var(--ink-text);border-radius:6px;padding:20px 22px;margin:28px 0;box-shadow:0 3px 0 rgba(0,0,0,.18);border:1px solid var(--paper-dim)}.try-box .try-label{font-family:'JetBrains Mono',monospace;font-size:.7rem;letter-spacing:.06em;color:var(--orange-dim);text-transform:uppercase;display:block;margin-bottom:8px}.try-box p,.try-box li{color:var(--ink-text);font-size:.92rem}.try-box strong{color:var(--ink-text)}.try-box p{margin:0 0 10px}.try-box p:last-child{margin-bottom:0}.try-box ul{margin:8px 0 0;padding-left:1.4em}.try-box li{margin:6px 0;font-weight:500}.try-box li::marker{color:var(--orange-dim)}
+.calc-table{width:100%;border-collapse:collapse;margin:20px 0;font-family:'JetBrains Mono',monospace;font-size:.92rem}.calc-table td{padding:8px 10px;border-bottom:1px solid #2c4f7c}.calc-table td:first-child{color:#c3d2e6}.calc-table td:last-child{text-align:right;font-weight:600;color:#fff}.calc-table tr.highlight td{color:var(--orange);font-weight:700}.formula{font-family:'JetBrains Mono',monospace}.source-list{font-size:.82rem;color:#9fb6d6;padding-left:1.4em}.source-list li{margin-bottom:8px}.series-nav{margin-top:44px;padding-top:20px;border-top:1px solid #2c4f7c;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}.series-nav a,.back-link{font-family:'Zen Kaku Gothic New',sans-serif;font-weight:700;font-size:.86rem;text-decoration:none;color:#9fb6d6;border:1px solid #2c4f7c;border-radius:20px;padding:8px 16px}.series-nav a:hover,.back-link:hover{color:#fff;border-color:var(--orange)}.article-footer{margin-top:32px;padding-top:24px;border-top:1px solid #2c4f7c;display:flex;justify-content:center}
+
+/* 式(KaTeX) */
+.eq{font-size:1.2rem;text-align:center;margin:22px 0;color:#fff;overflow-x:auto;overflow-y:hidden}
+.article-body .katex{font-size:1.08em}
+/* やってみよう：答えの開閉 */
+.try-box details{margin-top:14px;border-top:1px dashed var(--paper-dim);padding-top:10px}.try-box summary{cursor:pointer;font-weight:700;color:var(--orange-dim)}.try-box details p{margin:4px 0}
+.calc-table.wide td{text-align:right}.calc-table.wide td:first-child{text-align:left}
+.calc-table tr.head td{color:#7f96b8;font-size:.78rem;font-weight:500}
+
+/* 授業のその先：図はSVGで記事内に描く */
+.eyecatch-wrap svg{ width:100%; height:auto; display:block; }
+figure.inline-figure svg{ width:100%; height:auto; display:block; border-radius:6px; border:1px solid #2c4f7c; }
+/* 式の途中で改行しない */
+.nw{white-space:nowrap}
+.calc-table.wide td:not(:first-child){color:#fff;font-weight:600}.calc-table.wide tr.head td{color:#7f96b8;font-weight:500}
+@media(max-width:640px){.article{padding:0 16px 72px}h1.article-title{font-size:1.5rem}.article-body h2{font-size:1.15rem;margin:36px 0 12px}.calc-table{font-size:.82rem}.calc-table td{padding:7px 5px}.eyecatch-wrap{min-height:120px}}
+</style></head><body>
+<div class="topbar"><div class="topbar-inner"><a href="../">&larr; 数学演習室に戻る</a></div></div>
+<article class="article">
+<div class="eyecatch-wrap"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" role="img" aria-label="球のイラストと、(4/3)πr³、4πr²、8πr、8π と微分で進む式。" style="display:block;width:100%;height:auto" font-family="'Hiragino Sans','Hiragino Kaku Gothic ProN','Noto Sans JP','Noto Sans CJK JP','Yu Gothic','Meiryo',sans-serif" font-weight="700">
+<rect x="0" y="0" width="1200" height="675" rx="0" fill="#10233d" />
+<defs><radialGradient id="sono08-glow"><stop offset="0" stop-color="#ffcc33" stop-opacity="0.75"/><stop offset="1" stop-color="#ffcc33" stop-opacity="0"/></radialGradient></defs>
+<path d="M40 0V675M80 0V675M120 0V675M160 0V675M200 0V675M240 0V675M280 0V675M320 0V675M360 0V675M400 0V675M440 0V675M480 0V675M520 0V675M560 0V675M600 0V675M640 0V675M680 0V675M720 0V675M760 0V675M800 0V675M840 0V675M880 0V675M920 0V675M960 0V675M1000 0V675M1040 0V675M1080 0V675M1120 0V675M1160 0V675M0 40H1200M0 80H1200M0 120H1200M0 160H1200M0 200H1200M0 240H1200M0 280H1200M0 320H1200M0 360H1200M0 400H1200M0 440H1200M0 480H1200M0 520H1200M0 560H1200M0 600H1200M0 640H1200" fill="none" stroke="rgba(140,178,224,0.14)" stroke-width="1"/>
+<circle cx="350" cy="337" r="208.5" fill="none" stroke="#ff7a3d" stroke-width="17"/>
+<path d="M150 337A200 62 0 0 0 550 337M350 137A72 200 0 0 1 350 537" fill="none" stroke="#ff7a3d" stroke-width="4"/>
+<circle cx="350" cy="337" r="95" fill="url(#sono08-glow)"/>
+<circle cx="350" cy="337" r="15" fill="#ffcc33"/>
+<text x="806" y="84" font-size="58" fill="#ffffff" text-anchor="middle">4</text>
+<line x1="780" y1="98" x2="832" y2="98" stroke="#ffffff" stroke-width="6"/>
+<text x="806" y="152" font-size="58" fill="#ffffff" text-anchor="middle">3</text>
+<text x="844" y="127" font-size="84" fill="#ffffff" text-anchor="start">π<tspan>r</tspan><tspan dy="-0.38em" font-size="62%">3</tspan></text>
+<text x="870" y="312" font-size="84" fill="#ffffff" text-anchor="middle">4π<tspan>r</tspan><tspan dy="-0.38em" font-size="62%">2</tspan></text>
+<text x="870" y="457" font-size="84" fill="#ffffff" text-anchor="middle">8πr</text>
+<text x="870" y="602" font-size="84" fill="#ffffff" text-anchor="middle">8π</text>
+<text x="985" y="457" font-size="84" fill="#ffcc33" text-anchor="start">？</text>
+<line x1="870" y1="174" x2="870" y2="197" stroke="#ff7a3d" stroke-width="9"/><polygon points="870.0,218.0 856.8,196.0 883.2,196.0" fill="#ff7a3d"/>
+<line x1="870" y1="330" x2="870" y2="353" stroke="#ff7a3d" stroke-width="9"/><polygon points="870.0,374.0 856.8,352.0 883.2,352.0" fill="#ff7a3d"/>
+<line x1="870" y1="475" x2="870" y2="498" stroke="#ff7a3d" stroke-width="9"/><polygon points="870.0,519.0 856.8,497.0 883.2,497.0" fill="#ff7a3d"/>
+</svg></div>
+<div class="article-meta"><span class="pill">授業のその先</span><span class="article-date">第8回・数学Ⅱ（微分法）</span></div>
+<h1 class="article-title">球の体積を微分すると表面積。では、もう一度微分した「8πr」は何？</h1>
+<p class="article-lead">バレーボールに、うすくペンキをぬったとする。ボールは少しだけ大きくなる。増えた体積は、どれくらいだろう。</p>
+<div class="article-body">
+<h2>① 体積を微分すると、表面積になる</h2>
+<p>球の体積は <span class="nw">\(V=\frac{4}{3}\pi r^3\)、</span>表面積は <span class="nw">\(S=4\pi r^2\)。</span>数学Ⅱで習う微分をすると、<span class="nw">\(\frac{4}{3}\pi r^3\)</span> は <span class="nw">\(4\pi r^2\)</span> になる。表面積が出てくるのだ。</p>
+<p>これは偶然ではない。ペンキの厚さを <span class="nw">\(t\)</span> とすると、増えた体積は、ほぼ「表面積×厚さ」。半径10cmの球に厚さ0.1cmぬると、ほぼ <span class="nw">\(40\pi\,\mathrm{cm^3}\)</span> 増える（ぴったりは約<span class="nw">\(40.4\pi\,\mathrm{cm^3}\)）。</span>「半径を少し大きくしたとき、体積が増える割合」が微分で、それが皮の面積になる。</p>
+<figure class="inline-figure"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 420" role="img" aria-label="球のまわりにうすい皮をかさねた図。増えた体積は、ほぼ表面積×厚さになる。" style="display:block;width:100%;height:auto" font-family="'Hiragino Sans','Hiragino Kaku Gothic ProN','Noto Sans JP','Noto Sans CJK JP','Yu Gothic','Meiryo',sans-serif" font-weight="700">
+<rect x="0" y="0" width="760" height="420" rx="0" fill="#eef2f7" />
+<defs><radialGradient id="sono08-ball" cx="0.38" cy="0.34" r="0.72"><stop offset="0" stop-color="#fffaf0"/><stop offset="0.55" stop-color="#ffe9a8"/><stop offset="1" stop-color="#ecc458"/></radialGradient></defs>
+<circle cx="380" cy="218" r="162.5" fill="#ff7a3d" stroke="#10233d" stroke-width="3"/>
+<circle cx="380" cy="218" r="150" fill="url(#sono08-ball)" stroke="#10233d" stroke-width="3"/>
+<line x1="380" y1="218" x2="530" y2="218" stroke="#10233d" stroke-width="5"/>
+<circle cx="380" cy="218" r="7" fill="#10233d"/>
+<text x="450" y="204" font-size="30" fill="#10233d" text-anchor="middle">r</text>
+<line x1="465.11" y1="151.51" x2="487.96" y2="133.65" stroke="#10233d" stroke-width="4"/><polygon points="496.6,126.9 491.6,139.9 482.7,128.6" fill="#10233d"/>
+<line x1="542.33" y1="91.17" x2="518.69" y2="109.64" stroke="#10233d" stroke-width="4"/><polygon points="510.0,116.4 515.0,103.4 523.9,114.7" fill="#10233d"/>
+<text x="548.63" y="90.25" font-size="30" fill="#10233d" text-anchor="start">t</text>
+<text x="24" y="48" font-size="28" fill="#10233d" text-anchor="start">中身＝体積</text>
+<line x1="492.32" y1="326.26" x2="560" y2="362" stroke="#10233d" stroke-width="3"/>
+<text x="516" y="396" font-size="28" fill="#10233d" text-anchor="start">皮＝表面積×厚さ</text>
+</svg><figcaption>増えた体積は、ほぼ「表面積×厚さ」</figcaption></figure>
+<h2>② もう一度微分した<span class="nw">「\(8\pi r\)」</span>は何？</h2>
+<p>では、<span class="nw">\(4\pi r^2\)</span> をもう一度微分するとどうなるか。答えは <span class="nw">\(8\pi r\)。</span>これは何を表すのだろう。</p>
+<p>半径を1ずつ大きくして、表面積を表にしてみる<span class="nw">（\(\pi\)</span>は省いて書く）。</p>
+<table class="calc-table wide"><tr class="head"><td>半径</td><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td></tr><tr><td>表面積</td><td>4</td><td>16</td><td>36</td><td>64</td><td>100</td></tr><tr><td>増え方</td><td></td><td>12</td><td>20</td><td>28</td><td>36</td></tr><tr><td>増え方の差</td><td></td><td></td><td>8</td><td>8</td><td>8</td></tr></table>
+<figure class="inline-figure"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 520" role="img" aria-label="半径1から5の球の表面積の棒グラフ。4π、16π、36π、64π、100π。増え方は12π、20π、28π、36πで、差はいつも8π。" style="display:block;width:100%;height:auto" font-family="'Hiragino Sans','Hiragino Kaku Gothic ProN','Noto Sans JP','Noto Sans CJK JP','Yu Gothic','Meiryo',sans-serif" font-weight="700">
+<rect x="0" y="0" width="760" height="520" rx="0" fill="#eef2f7" />
+<rect x="364" y="16" width="380" height="54" rx="10" fill="#ffcc33" />
+<text x="554" y="53" font-size="28" fill="#10233d" text-anchor="middle">増え方の差は いつも 8π</text>
+<rect x="52" y="443.6" width="64" height="12.4" rx="0" fill="#10233d" />
+<text x="84" y="431.6" font-size="28" fill="#10233d" text-anchor="middle">4π</text>
+<text x="84" y="496" font-size="28" fill="#10233d" text-anchor="middle">半径 1</text>
+<rect x="200" y="406.4" width="64" height="49.6" rx="0" fill="#10233d" />
+<text x="232" y="394.4" font-size="28" fill="#10233d" text-anchor="middle">16π</text>
+<text x="232" y="496" font-size="28" fill="#10233d" text-anchor="middle">2</text>
+<line x1="116" y1="443.6" x2="200" y2="443.6" stroke="#10233d" stroke-width="2" stroke-dasharray="5 5"/>
+<rect x="137" y="406.4" width="26" height="37.2" rx="0" fill="#ff7a3d" />
+<text x="182" y="394.4" font-size="28" fill="#10233d" text-anchor="end">+12π</text>
+<rect x="348" y="344.4" width="64" height="111.6" rx="0" fill="#10233d" />
+<text x="380" y="332.4" font-size="28" fill="#10233d" text-anchor="middle">36π</text>
+<text x="380" y="496" font-size="28" fill="#10233d" text-anchor="middle">3</text>
+<line x1="264" y1="406.4" x2="348" y2="406.4" stroke="#10233d" stroke-width="2" stroke-dasharray="5 5"/>
+<rect x="285" y="344.4" width="26" height="62" rx="0" fill="#ff7a3d" />
+<text x="330" y="332.4" font-size="28" fill="#10233d" text-anchor="end">+20π</text>
+<rect x="496" y="257.6" width="64" height="198.4" rx="0" fill="#10233d" />
+<text x="528" y="245.6" font-size="28" fill="#10233d" text-anchor="middle">64π</text>
+<text x="528" y="496" font-size="28" fill="#10233d" text-anchor="middle">4</text>
+<line x1="412" y1="344.4" x2="496" y2="344.4" stroke="#10233d" stroke-width="2" stroke-dasharray="5 5"/>
+<rect x="433" y="257.6" width="26" height="86.8" rx="0" fill="#ff7a3d" />
+<text x="478" y="245.6" font-size="28" fill="#10233d" text-anchor="end">+28π</text>
+<rect x="644" y="146" width="64" height="310" rx="0" fill="#10233d" />
+<text x="676" y="134" font-size="28" fill="#10233d" text-anchor="middle">100π</text>
+<text x="676" y="496" font-size="28" fill="#10233d" text-anchor="middle">5</text>
+<line x1="560" y1="257.6" x2="644" y2="257.6" stroke="#10233d" stroke-width="2" stroke-dasharray="5 5"/>
+<rect x="581" y="146" width="26" height="111.6" rx="0" fill="#ff7a3d" />
+<text x="626" y="134" font-size="28" fill="#10233d" text-anchor="end">+36π</text>
+<line x1="30" y1="456" x2="730" y2="456" stroke="#10233d" stroke-width="4"/>
+</svg><figcaption>増え方は 8π ずつ大きくなる</figcaption></figure>
+<p><span class="nw">\(8\pi r\)</span> は「半径が増えるとき、表面積が増える割合」だ。半径を10から11にすると、表面積は <span class="nw">\(400\pi\)</span> から <span class="nw">\(484\pi\)</span> になり、<span class="nw">\(84\pi\)</span> 増える。<span class="nw">\(8\pi r\)</span> で見積もると <span class="nw">\(80\pi\)。</span>これは「ほぼ」で、「ぴったり」ではない。半径が1増えたときのぴったりの増え方は <span class="nw">\(8\pi r+4\pi\)</span> だ<span class="nw">（\(r=10\)</span> なら <span class="nw">\(84\pi\)）。</span></p>
+<p>正直に言うと、<span class="nw">\(8\pi r\)</span> は、体積や表面積のように「物」としては見えない。体積が中身、表面積が皮なら、<span class="nw">\(8\pi r\)</span> は「皮が広がる勢い」。距離に対する速さのようなものだ。形は消えるけれど、意味はちゃんとある。</p>
+<p>さらに微分すると <span class="nw">\(8\pi\)。</span>表の「増え方の差」が、いつも 8 になっていることと同じだ。速さに対する加速度のように、「勢いの増え方」は、どの大きさの球でも同じ。もう一度微分すると 0 になる。</p>
+<h2>③ 実は、球じゃなくても言える</h2>
+<p>円でも同じことが起きる。面積 <span class="nw">\(\pi r^2\)</span> を微分すると <span class="nw">\(2\pi r\)。</span>これは円周だ。</p>
+<p>立方体はどうか。一辺を <span class="nw">\(a\)</span> とすると、体積 <span class="nw">\(a^3\)</span> を微分して <span class="nw">\(3a^2\)。</span>表面積 <span class="nw">\(6a^2\)</span> の半分にしかならない。こつは、中心から面までの長さで測ること。その長さを <span class="nw">\(a\)</span>（一辺は <span class="nw">\(2a\)）</span>とすると、体積は <span class="nw">\(8a^3\)、</span>微分して <span class="nw">\(24a^2\)。</span>表面積 <span class="nw">\(6\times(2a)^2=24a^2\)</span> とぴったり同じになる。</p>
+<figure class="inline-figure"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 440" role="img" aria-label="左は半径rの円で、面積πr²を微分すると円周2πr。右は中心から面まで a、一辺2aの立方体で、体積8a³を微分すると表面積24a²。" style="display:block;width:100%;height:auto" font-family="'Hiragino Sans','Hiragino Kaku Gothic ProN','Noto Sans JP','Noto Sans CJK JP','Yu Gothic','Meiryo',sans-serif" font-weight="700">
+<rect x="0" y="0" width="760" height="440" rx="0" fill="#eef2f7" />
+<circle cx="180" cy="172" r="110" fill="none" stroke="#10233d" stroke-width="5"/>
+<line x1="180" y1="172" x2="290" y2="172" stroke="#ff7a3d" stroke-width="6"/>
+<circle cx="180" cy="172" r="9" fill="#ffcc33" stroke="#10233d" stroke-width="2"/>
+<text x="236" y="158" font-size="30" fill="#10233d" text-anchor="middle">r</text>
+<text x="180" y="350" font-size="28" fill="#10233d" text-anchor="middle">面積 π<tspan>r</tspan><tspan dy="-0.38em" font-size="62%">2</tspan></text>
+<text x="180" y="398" font-size="28" fill="#10233d" text-anchor="middle">微分すると 2πr（円周）</text>
+<path d="M545 75V225H695M545 225L435 270" fill="none" stroke="#10233d" stroke-width="2.5" stroke-dasharray="7 7"/>
+<path d="M435 120h150v150h-150zM435 120l110 -45h150l-110 45M585 270l110 -45v-150" fill="none" stroke="#10233d" stroke-width="5" stroke-linejoin="round"/>
+<line x1="565" y1="172.5" x2="510" y2="195" stroke="#ff7a3d" stroke-width="6"/>
+<circle cx="510" cy="195" r="5" fill="#ff7a3d"/>
+<circle cx="565" cy="172.5" r="9" fill="#ffcc33" stroke="#10233d" stroke-width="2"/>
+<text x="525" y="172" font-size="30" fill="#10233d" text-anchor="middle">a</text>
+<text x="510" y="304" font-size="30" fill="#10233d" text-anchor="middle">2a</text>
+<text x="565" y="350" font-size="28" fill="#10233d" text-anchor="middle">体積 8<tspan>a</tspan><tspan dy="-0.38em" font-size="62%">3</tspan></text>
+<text x="565" y="398" font-size="28" fill="#10233d" text-anchor="middle">微分すると 24<tspan>a</tspan><tspan dy="-0.38em" font-size="62%">2</tspan><tspan dy="0.24em">（表面積）</tspan></text>
+</svg><figcaption>中心から面までの長さで測るのがこつ</figcaption></figure>
+<p>球も立方体も、中に球がぴったり入り、中心からどの面までも同じ長さになる形だ。そういう形なら、その長さで測れば「体積を微分すると表面積」が成り立つ。細長い箱のように、中心から面までの長さがそろわない形では、そのままは言えない。</p>
+<div class="try-box"><span class="try-label">やってみよう</span><p>半径5の球で、<span class="nw">\(8\pi r\)</span> はいくつ？ 半径を5から6にしたとき、表面積は本当はいくつ増える？</p>
+<details><summary>答え</summary><p><span class="nw">\(8\pi r\)</span> は <span class="nw">\(40\pi\)。</span>本当の増え方は <span class="nw">\(144\pi-100\pi=44\pi\)。</span><span class="nw">\(8\pi r+4\pi\)</span> と合っている</p></details></div>
+<h2>授業のその先</h2>
+<p>微分は「増える割合」。授業では接線の傾きとして習うが、形の世界では、中身→皮→皮が広がる勢い→いつも同じ、と順にたどれる。身の回りの丸い物や箱でも、確かめてみよう。</p>
+<h2>参考資料</h2>
+<ul class="source-list">
+<li><a href="https://math.hmc.edu/funfacts/surface-area-of-a-sphere/" target="_blank" rel="noopener noreferrer">Harvey Mudd College Math Fun Facts「Surface Area of a Sphere」</a></li>
+</ul>
+</div>
+<div class="series-nav"><a href="sonosaki-07.html">&larr; 前の回へ：高い所ほど、初日の出が早い？ 水平線までの距離と三平方の定理</a><span></span></div>
+<div class="article-footer"><a class="back-link" href="../">&larr; 数学演習室に戻る</a></div>
+</article></body></html>

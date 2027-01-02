@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>「三つ子の年」は、いつ来る？ 2k＋1で分かる素数のひみつ｜整数のふしぎ</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+<script defer src="../vendor/katex/katex.min.js"></script>
+<script defer src="../vendor/katex/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],strict:false})"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@500;700;900&family=Noto+Sans+JP:wght@400;500;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#10233d;--panel:#17335a;--grid-line:rgba(140,178,224,.14);--paper:#eef2f7;--paper-dim:#dbe3ee;--orange:#ff7a3d;--orange-dim:#c85f2c;--yellow:#ffcc33;--ink-text:#16233a;--paper-sub:#55637c}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:linear-gradient(var(--grid-line) 1px,transparent 1px) 0 0/40px 40px,linear-gradient(90deg,var(--grid-line) 1px,transparent 1px) 0 0/40px 40px,var(--ink);color:var(--paper);font-family:'Noto Sans JP',sans-serif;line-height:1.9}a{color:var(--orange)}
+.topbar{position:sticky;top:0;z-index:10;background:rgba(16,35,61,.96);backdrop-filter:blur(4px);border-bottom:1px solid #2c4f7c;padding:12px 20px}.topbar-inner{max-width:760px;margin:0 auto;font-family:'JetBrains Mono',monospace;font-size:.8rem}.topbar a{color:#9fb6d6;text-decoration:none}.topbar a:hover{color:#fff}
+.article{max-width:760px;margin:0 auto;padding:0 20px 100px}.eyecatch-wrap{margin:28px 0 0;border-radius:6px;overflow:hidden;border:1px solid #2c4f7c;background:var(--panel);min-height:180px}.eyecatch-wrap img{width:100%;height:auto;object-fit:cover;display:block}.article-meta{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:22px 0 10px}.pill{font-family:'JetBrains Mono',monospace;font-size:.7rem;letter-spacing:.06em;text-transform:uppercase;color:var(--orange);border:1px solid var(--orange-dim);border-radius:20px;padding:4px 12px}.article-date{font-family:'JetBrains Mono',monospace;font-size:.78rem;color:#7f96b8}
+h1.article-title{font-family:'Zen Kaku Gothic New',sans-serif;font-weight:900;font-size:clamp(1.6rem,4vw,2.3rem);color:#fff;margin:0 0 8px;letter-spacing:.01em}p.article-lead{color:#c3d2e6;font-size:1rem;margin:0 0 8px;max-width:60ch}.article-body{margin-top:36px}.article-body h2{font-family:'Zen Kaku Gothic New',sans-serif;font-weight:700;font-size:1.3rem;color:#fff;margin:44px 0 16px;padding-left:14px;border-left:4px solid var(--orange)}.article-body p{color:#dbe6f4;font-size:.98rem;margin:0 0 18px}.article-body strong{color:#fff}
+figure.inline-figure{margin:28px 0;padding:0}figure.inline-figure img{width:100%;border-radius:6px;border:1px solid #2c4f7c;display:block;background:var(--paper)}figure.inline-figure figcaption{font-size:.8rem;color:#7f96b8;margin-top:8px;text-align:center}.try-box{background:var(--paper);color:var(--ink-text);border-radius:6px;padding:20px 22px;margin:28px 0;box-shadow:0 3px 0 rgba(0,0,0,.18);border:1px solid var(--paper-dim)}.try-box .try-label{font-family:'JetBrains Mono',monospace;font-size:.7rem;letter-spacing:.06em;color:var(--orange-dim);text-transform:uppercase;display:block;margin-bottom:8px}.try-box p,.try-box li{color:var(--ink-text);font-size:.92rem}.try-box strong{color:var(--ink-text)}.try-box p{margin:0 0 10px}.try-box p:last-child{margin-bottom:0}.try-box ul{margin:8px 0 0;padding-left:1.4em}.try-box li{margin:6px 0;font-weight:500}.try-box li::marker{color:var(--orange-dim)}
+.calc-table{width:100%;border-collapse:collapse;margin:20px 0;font-family:'JetBrains Mono',monospace;font-size:.92rem}.calc-table td{padding:8px 10px;border-bottom:1px solid #2c4f7c}.calc-table td:first-child{color:#c3d2e6}.calc-table td:last-child{text-align:right;font-weight:600;color:#fff}.calc-table tr.highlight td{color:var(--orange);font-weight:700}.formula{font-family:'JetBrains Mono',monospace}.source-list{font-size:.82rem;color:#9fb6d6;padding-left:1.4em}.source-list li{margin-bottom:8px}.series-nav{margin-top:44px;padding-top:20px;border-top:1px solid #2c4f7c;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}.series-nav a,.back-link{font-family:'Zen Kaku Gothic New',sans-serif;font-weight:700;font-size:.86rem;text-decoration:none;color:#9fb6d6;border:1px solid #2c4f7c;border-radius:20px;padding:8px 16px}.series-nav a:hover,.back-link:hover{color:#fff;border-color:var(--orange)}.article-footer{margin-top:32px;padding-top:24px;border-top:1px solid #2c4f7c;display:flex;justify-content:center}
+
+/* 式(KaTeX) */
+.eq{font-size:1.2rem;text-align:center;margin:22px 0;color:#fff;overflow-x:auto;overflow-y:hidden}
+.article-body .katex{font-size:1.08em}
+.try-box details{margin-top:14px;border-top:1px dashed var(--paper-dim);padding-top:10px}.try-box summary{cursor:pointer;font-weight:700;color:var(--orange-dim)}.try-box details p{margin:4px 0}
+.calc-table.wide td{text-align:right}.calc-table.wide td:first-child{text-align:left}
+.calc-table tr.head td{color:#7f96b8;font-size:.78rem;font-weight:500}
+/* 式の途中で改行しない */
+.nw{white-space:nowrap}
+.article-body>ul:not(.source-list){color:#dbe6f4;font-size:.98rem;margin:0 0 18px;padding-left:1.4em}
+/* k に3、4、5を入れた表(3の倍数だけオレンジの太字) */
+.k-table td,.k-table td:last-child{font-weight:400;color:#dbe6f4}.k-table tr.head td{vertical-align:bottom}.k-table td.m3,.k-table td.m3:last-child{font-weight:700;color:var(--orange)}
+/* 囲みの中の表 */
+.try-box .calc-table{margin:12px 0}.try-box .calc-table td,.try-box .calc-table td:first-child,.try-box .calc-table td:last-child{color:var(--ink-text);border-bottom-color:#c5d0df}.try-box .calc-table tr.head td{color:var(--paper-sub)}
+@media(max-width:640px){.article{padding:0 16px 72px}h1.article-title{font-size:1.5rem}.article-body h2{font-size:1.15rem;margin:36px 0 12px}.calc-table{font-size:.82rem}.calc-table td{padding:7px 5px}.eyecatch-wrap{min-height:120px}}
+/* 長い式は、スマホの幅に収まる大きさにする */
+@media(max-width:640px){.article-body .long .katex{font-size:min(1.08em,4vw)}}
+</style></head><body>
+<div class="topbar"><div class="topbar-inner"><a href="../">&larr; 数学演習室に戻る</a></div></div>
+<article class="article">
+<div class="eyecatch-wrap"><img src="../images/columns/seisu-10-eyecatch.webp" alt="2027と2029のカードには「素数」、点線の枠の2031のカードには「3×677」と書かれた図" decoding="async"></div>
+<div class="article-meta"><span class="pill">整数のふしぎ</span><span class="article-date">第10回・2027年1月</span></div>
+<h1 class="article-title">「三つ子の年」は、いつ来る？ 2k＋1で分かる素数のひみつ</h1>
+<p class="article-lead">2027年と2029年は、どちらも素数の年です。このように、差が2の素数の組を「双子素数」といいます。では、次の2031年も素数なら？ 差が2で3つ並ぶ、「三つ子の年」になります。そんな年は、いつ来るのでしょうか。</p>
+<div class="article-body">
+<h2>2031は、素数だろうか</h2>
+<div class="try-box"><span class="try-label">考えてみよう</span><p>2031は素数だろうか。電卓を使わずに調べてみよう。</p>
+<details><summary>答え</summary><p>素数ではない。<span class="nw">\(2+0+3+1=6\)</span>で、6は3の倍数だから、2031も3の倍数だ<span class="nw">（\(2031=3\times677\)）。</span>第7回の「9の倍数」の見分け方と、同じしくみだ。</p></details></div>
+<p>2031年は、三つ子の年にはならなかった。では、もっと先ならどうだろう。</p>
+<h2>3つ並べると、3の倍数がまざる</h2>
+<div class="try-box"><span class="try-label">やってみよう</span><p>続いた奇数を3つ、好きに選んでみよう。その中に、3の倍数はあるだろうか。</p>
+<details><summary>答え</summary><table class="calc-table"><tr class="head"><td>続いた3つの奇数</td><td>3の倍数</td></tr><tr><td>5、7、9</td><td>9</td></tr><tr><td>13、15、17</td><td>15</td></tr><tr><td>21、23、25</td><td>21</td></tr><tr><td>2027、2029、2031</td><td>2031</td></tr></table><p>どの組にも、3の倍数が1つまざっている。</p></details></div>
+<figure class="inline-figure"><img src="../images/columns/seisu-10-figure1.webp" alt="5から25までの奇数の列。3の倍数の9、15、21に色が付き、続いた3つの奇数に1つずつ入っていることを示す図" loading="lazy" decoding="async"><figcaption>3の倍数は、奇数の列の中に2つおきに出てくる</figcaption></figure>
+<p>でも、これだけでは「いつもそうなる」とは言い切れない。奇数は無限にあるので、全部は試せないからだ。そこで、文字式を使う。</p>
+<h2>文字式で証明する</h2>
+<p>奇数は、<span class="nw">\(2k+1\)</span>と表せる<span class="nw">（\(k\)</span>は整数）。たとえば、<span class="nw">\(k=2\)</span>なら5、<span class="nw">\(k=1013\)</span>なら2027だ。</p>
+<p>続いた3つの奇数は、<span class="nw">\(2k+1\)、</span><span class="nw">\(2k+3\)、</span><span class="nw">\(2k+5\)</span>になる。まず、<span class="nw">\(k\)</span>に3、4、5を入れてみよう。</p>
+<table class="calc-table wide k-table"><tr class="head"><td><span class="nw">\(k\)</span></td><td><span class="nw">\(k\)</span>を3で<span class="nw">割った余り</span></td><td><span class="nw">\(2k+1\)</span></td><td><span class="nw">\(2k+3\)</span></td><td><span class="nw">\(2k+5\)</span></td></tr><tr><td>3</td><td>0</td><td>7</td><td class="m3">9</td><td>11</td></tr><tr><td>4</td><td>1</td><td class="m3">9</td><td>11</td><td>13</td></tr><tr><td>5</td><td>2</td><td>11</td><td>13</td><td class="m3">15</td></tr></table>
+<p>3の倍数の場所は、<span class="nw">\(k\)</span>を3で割った余りで変わる。余りは0、1、2のどれかなので、3つの場合に分けて、3の倍数になる式を確かめよう<span class="nw">（\(m\)</span>は整数）。</p>
+<ul><li>余りが0のとき<span class="nw">（\(k=3m\)）：</span>真ん中の<span class="nw">\(2k+3\)</span>が、3の倍数になる。<br><span class="nw long">\(2k+3=2\times3m+3=6m+3=3(2m+1)\)</span></li><li>余りが1のとき<span class="nw">（\(k=3m+1\)）：</span>最初の<span class="nw">\(2k+1\)</span>が、3の倍数になる。<br><span class="nw long">\(2k+1=2(3m+1)+1=6m+3=3(2m+1)\)</span></li><li>余りが2のとき<span class="nw">（\(k=3m+2\)）：</span>最後の<span class="nw">\(2k+5\)</span>が、3の倍数になる。<br><span class="nw long">\(2k+5=2(3m+2)+5=6m+9=3(2m+3)\)</span></li></ul>
+<p>どの場合も、3つのうち1つが「3×整数」の形になった。つまり、必ず3の倍数がまざる。</p>
+<figure class="inline-figure"><img src="../images/columns/seisu-10-figure2.webp" alt="kを3で割った余りが0なら2k＋3、1なら2k＋1、2なら2k＋5が、3の倍数になることを示す表" loading="lazy" decoding="async"><figcaption>どの場合も、3つのうち1つが「3×整数」の形になる</figcaption></figure>
+<p>ところが、3の倍数で素数なのは、3だけだ。だから、差が2で3つ並ぶ素数は、3、5、7の1組しかない。三つ子の年は、いつまで待っても来ないのだ。</p>
+<h2>双子の真ん中は、いつも6の倍数</h2>
+<p>似た考え方で、双子素数のひみつも1つ分かる。2027と2029にはさまれた、2028を見てみよう。</p>
+<p>まず、2028は奇数と奇数の間にあるから、2の倍数だ。</p>
+<p>次に、2027、2028、2029のように3つ続いた整数には、3の倍数が必ず1つある。2027と2029は3より大きい素数だから、3の倍数ではない。残る2028が、3の倍数だ。</p>
+<p>2の倍数で、3の倍数でもある数は、6の倍数だ。たしかに、<span class="nw">\(2028=6\times338\)</span>になっている。</p>
+<p>ほかの双子素数でも、真ん中は必ず6の倍数になる（3と5の組だけは例外）。だから、双子素数の年と、次の双子素数の年の間も、18年、48年、30年、54年のように、いつも6の倍数になる。</p>
+<figure class="inline-figure"><img src="../images/columns/seisu-10-figure3.webp" alt="2025から2031までの数直線。2027と2029が素数で、その真ん中の2028は6の倍数になっている図" loading="lazy" decoding="async"><figcaption>素数の2027と2029にはさまれた2028は、2の倍数で、3の倍数でもある</figcaption></figure>
+<h2>「来ない」と言い切れる</h2>
+<p>いくつ試しても、分かるのは試した分だけだ。でも文字式なら、無限にある奇数をまとめて調べられる。それが証明の力だ。</p>
+<p>一方、双子素数が無限にあるかどうかは、まだだれも証明できていない。三つ子なら数行で分かるのに、双子は世界中の数学者にも分からない。素数は、そこがおもしろい。</p>
+<h2>参考資料</h2>
+<ul class="source-list">
+<li><a href="https://t5k.org/top20/page.php?id=1" target="_blank" rel="noopener noreferrer">Twin Primes（PrimePages）</a></li>
+</ul>
+</div>
+<div class="series-nav"><a href="seisu-09.html">&larr; 前の回：2027年は「素数の年」！ 再来年とペアになる「双子素数」のふしぎ</a><span></span></div>
+<div class="article-footer"><a class="back-link" href="../">&larr; 数学演習室に戻る</a></div>
+</article></body></html>

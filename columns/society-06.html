@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>A4とB5、大きいのはどっち？ 半分に折っても形が変わらない紙のひみつ｜数学と社会</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+<script defer src="../vendor/katex/katex.min.js"></script>
+<script defer src="../vendor/katex/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],strict:false})"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@500;700;900&family=Noto+Sans+JP:wght@400;500;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#10233d;--panel:#17335a;--grid-line:rgba(140,178,224,.14);--paper:#eef2f7;--paper-dim:#dbe3ee;--orange:#ff7a3d;--orange-dim:#c85f2c;--yellow:#ffcc33;--ink-text:#16233a;--paper-sub:#55637c}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:linear-gradient(var(--grid-line) 1px,transparent 1px) 0 0/40px 40px,linear-gradient(90deg,var(--grid-line) 1px,transparent 1px) 0 0/40px 40px,var(--ink);color:var(--paper);font-family:'Noto Sans JP',sans-serif;line-height:1.9}a{color:var(--orange)}
+.topbar{position:sticky;top:0;z-index:10;background:rgba(16,35,61,.96);backdrop-filter:blur(4px);border-bottom:1px solid #2c4f7c;padding:12px 20px}.topbar-inner{max-width:760px;margin:0 auto;font-family:'JetBrains Mono',monospace;font-size:.8rem}.topbar a{color:#9fb6d6;text-decoration:none}.topbar a:hover{color:#fff}
+.article{max-width:760px;margin:0 auto;padding:0 20px 100px}.eyecatch-wrap{margin:28px 0 0;border-radius:6px;overflow:hidden;border:1px solid #2c4f7c;background:var(--panel);min-height:180px}.eyecatch-wrap img{width:100%;height:auto;object-fit:cover;display:block}.article-meta{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:22px 0 10px}.pill{font-family:'JetBrains Mono',monospace;font-size:.7rem;letter-spacing:.06em;text-transform:uppercase;color:var(--orange);border:1px solid var(--orange-dim);border-radius:20px;padding:4px 12px}.article-date{font-family:'JetBrains Mono',monospace;font-size:.78rem;color:#7f96b8}
+h1.article-title{font-family:'Zen Kaku Gothic New',sans-serif;font-weight:900;font-size:clamp(1.6rem,4vw,2.3rem);color:#fff;margin:0 0 8px;letter-spacing:.01em}p.article-lead{color:#c3d2e6;font-size:1rem;margin:0 0 8px;max-width:60ch}.article-body{margin-top:36px}.article-body h2{font-family:'Zen Kaku Gothic New',sans-serif;font-weight:700;font-size:1.3rem;color:#fff;margin:44px 0 16px;padding-left:14px;border-left:4px solid var(--orange)}.article-body p{color:#dbe6f4;font-size:.98rem;margin:0 0 18px}.article-body strong{color:#fff}
+figure.inline-figure{margin:28px 0;padding:0}figure.inline-figure img{width:100%;border-radius:6px;border:1px solid #2c4f7c;display:block;background:var(--paper)}figure.inline-figure figcaption{font-size:.8rem;color:#7f96b8;margin-top:8px;text-align:center}.try-box{background:var(--paper);color:var(--ink-text);border-radius:6px;padding:20px 22px;margin:28px 0;box-shadow:0 3px 0 rgba(0,0,0,.18);border:1px solid var(--paper-dim)}.try-box .try-label{font-family:'JetBrains Mono',monospace;font-size:.7rem;letter-spacing:.06em;color:var(--orange-dim);text-transform:uppercase;display:block;margin-bottom:8px}.try-box p,.try-box li{color:var(--ink-text);font-size:.92rem}.try-box strong{color:var(--ink-text)}.try-box p{margin:0 0 10px}.try-box p:last-child{margin-bottom:0}.try-box ul{margin:8px 0 0;padding-left:1.4em}.try-box li{margin:6px 0;font-weight:500}.try-box li::marker{color:var(--orange-dim)}
+.calc-table{width:100%;border-collapse:collapse;margin:20px 0;font-family:'JetBrains Mono',monospace;font-size:.92rem}.calc-table td{padding:8px 10px;border-bottom:1px solid #2c4f7c}.calc-table td:first-child{color:#c3d2e6}.calc-table td:last-child{text-align:right;font-weight:600;color:#fff}.calc-table tr.highlight td{color:var(--orange);font-weight:700}.formula{font-family:'JetBrains Mono',monospace}.source-list{font-size:.82rem;color:#9fb6d6;padding-left:1.4em}.source-list li{margin-bottom:8px}.series-nav{margin-top:44px;padding-top:20px;border-top:1px solid #2c4f7c;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}.series-nav a,.back-link{font-family:'Zen Kaku Gothic New',sans-serif;font-weight:700;font-size:.86rem;text-decoration:none;color:#9fb6d6;border:1px solid #2c4f7c;border-radius:20px;padding:8px 16px}.series-nav a:hover,.back-link:hover{color:#fff;border-color:var(--orange)}.article-footer{margin-top:32px;padding-top:24px;border-top:1px solid #2c4f7c;display:flex;justify-content:center}
+
+/* 式(KaTeX) */
+.eq{font-size:1.2rem;text-align:center;margin:22px 0;color:#fff;overflow-x:auto;overflow-y:hidden}
+.article-body .katex{font-size:1.08em}
+.calc-table.wide td{text-align:right}.calc-table.wide td:first-child{text-align:left}
+.calc-table tr.head td{color:#7f96b8;font-size:.78rem;font-weight:500}
+/* 式の途中で改行しない */
+.nw{white-space:nowrap}
+/* 答えの開閉 */
+.try-box details{margin-top:14px;border-top:1px dashed var(--paper-dim);padding-top:10px}.try-box summary{cursor:pointer;font-weight:700;color:var(--orange-dim)}.try-box details p{margin:4px 0}
+@media(max-width:640px){.article{padding:0 16px 72px}h1.article-title{font-size:1.5rem}.article-body h2{font-size:1.15rem;margin:36px 0 12px}.calc-table{font-size:.82rem}.calc-table td{padding:7px 5px}.eyecatch-wrap{min-height:120px}}
+</style></head><body>
+<div class="topbar"><div class="topbar-inner"><a href="../">&larr; 数学演習室に戻る</a></div></div>
+<article class="article">
+<div class="eyecatch-wrap"><img src="../images/columns/society-06-eyecatch.webp" alt="まん中に折り目の点線がある縦長の紙と、半分に折った、同じ形で小さい紙。どちらの紙にも、短い辺に1、長い辺に√2と書かれている" decoding="async"></div>
+<div class="article-meta"><span class="pill">数学と社会</span><span class="article-date">第6回</span><span class="article-date">2027.01</span></div>
+<h1 class="article-title">A4とB5、大きいのはどっち？ 半分に折っても形が変わらない紙のひみつ</h1>
+<p class="article-lead">「この紙、A4？ B5？」。紙の大きさは、アルファベットと数字で呼ばれます。では、A4とB5は、どちらが大きいでしょうか。「5のほうが大きいからB5」と思った人は、いませんか。</p>
+<div class="article-body">
+<h2>数字が大きいほど、紙は小さい</h2>
+<div class="try-box"><span class="try-label">まず予想しよう</span><p>A3、A4、B4、B5を、大きい順に並べてみよう。</p>
+<details><summary>答え</summary><p>A3、B4、A4、B5の順だ。</p></details></div>
+<table class="calc-table wide"><tr class="head"><td>紙</td><td>短い辺×長い辺</td><td>広さ（A4で何枚分）</td></tr><tr><td>A3</td><td><span class="nw">\(297\times420\,\mathrm{mm}\)</span></td><td>2枚分</td></tr><tr><td>B4</td><td><span class="nw">\(257\times364\,\mathrm{mm}\)</span></td><td>約1.5枚分</td></tr><tr><td>A4</td><td><span class="nw">\(210\times297\,\mathrm{mm}\)</span></td><td>1枚分</td></tr><tr><td>B5</td><td><span class="nw">\(182\times257\,\mathrm{mm}\)</span></td><td>約0.75枚分</td></tr></table>
+<figure class="inline-figure"><img src="../images/columns/society-06-figure1.webp" alt="A3、B4、A4、B5の紙を、左下の角をそろえて重ねた図。A3がいちばん大きく、B4、A4、B5の順に小さくなる" loading="lazy" decoding="async"><figcaption>大きい順に、A3、B4、A4、B5。数字が同じなら、AよりBのほうが大きい</figcaption></figure>
+<div class="try-box"><span class="try-label">大切なポイント</span><ul><li>数字が1つ大きくなると、広さは半分になる。A3の半分がA4、B4の半分がB5だ。</li><li>数字が同じなら、BはAの約1.5倍の広さになる。</li></ul></div>
+<p>いつものノートは、ほぼB5だ。よくある「セミB5」のノートは<span class="nw">\(179\times252\,\mathrm{mm}\)</span>で、B5より少しだけ小さい。A4の紙は、そのノートより横に約3cm、縦に約4.5cm大きい。</p>
+<h2>半分に折っても、同じ形</h2>
+<p>数学の授業のプリントは、B4の縦向きだ（細長い2列に分けて、式を下へ書いていく）。これを、まん中で横に折ってみよう。上下が半分になって、B5になる。いつものノートと、ほぼ同じ大きさだ。</p>
+<figure class="inline-figure"><img src="../images/columns/society-06-figure2.webp" alt="縦向きのB4の紙に、まん中で横に折る点線がある。折るとB5になり、縦に置くと、もとのB4とほぼ同じ形で、ノートとほぼ同じ大きさになる" loading="lazy" decoding="async"><figcaption>B4のプリントを横に折ると、ノートとほぼ同じB5になる</figcaption></figure>
+<p>折る前と後で、「長い辺÷短い辺」をくらべよう。B4は<span class="nw">\(364\div257\)</span>で約1.42、B5は<span class="nw">\(257\div182\)</span>で約1.41。広さは半分なのに、形はほぼ同じだ。これが、中学で習った「相似」だ。</p>
+<div class="try-box"><span class="try-label">やってみよう</span><p>B4のプリントを横に折って、ノートに重ねてみよう。</p>
+<details><summary>答え</summary><p>ほぼ重なる。セミB5のノートなら、プリントのほうが横に3mm、縦に5mmだけ大きい。</p></details></div>
+<p>当たり前に見えるが、ほかの長方形ではこうならない。たとえば、<span class="nw">\(10\,\mathrm{cm}\times20\,\mathrm{cm}\)</span>の長方形を半分に折ると、正方形になってしまう。</p>
+<h2>形が変わらないのは、<span class="nw">\(\sqrt{2}\)</span>だけ</h2>
+<p>形が変わらない長方形を、式で探そう。短い辺を1、長い辺を<span class="nw">\(x\)</span>とする。長い辺を半分にすると、2つの辺は<span class="nw">\(x\)</span>の半分と1になり、今度は1が長い辺だ。形が同じなら、辺の比も等しい。</p>
+<figure class="inline-figure"><img src="../images/columns/society-06-figure3.webp" alt="短い辺が1、長い辺がxの紙を半分に折ると、短い辺がxの半分、長い辺が1の紙になる図" loading="lazy" decoding="async"><figcaption>折る前の「x：1」と、折ったあとの「1：xの半分」が同じになる長さを探す</figcaption></figure>
+<div class="eq">\[ x:1=1:(x\div2) \]</div>
+<p>外側どうし、内側どうしをかけると、<span class="nw">\(x^2\div2=1\)。</span>つまり<span class="nw">\(x^2=2\)</span>だから、<span class="nw">\(x=\sqrt{2}\)、</span>約1.414だ。A判もB判も、この<span class="nw">「\(1:\sqrt{2}\)」</span>の形で作られている。</p>
+<div class="try-box"><span class="try-label">やってみよう</span><p>ノートの2つの辺を定規で測り、電卓で「長い辺÷短い辺」を計算してみよう。</p>
+<details><summary>答え</summary><p><span class="nw">\(179\times252\,\mathrm{mm}\)</span>のノートなら、<span class="nw">\(252\div179\)</span>で約1.41になる。紙の寸法はミリ単位で丸めてあるので、<span class="nw">\(\sqrt{2}\)</span>とぴったり同じにはならない。</p></details></div>
+<h2>AとBは、何がちがう？</h2>
+<p>形は同じで、ちがうのは大きさだ。A判のはじまりのA0は約<span class="nw">\(1\,\mathrm{m^2}\)、</span>B判のはじまりのB0は約<span class="nw">\(1.5\,\mathrm{m^2}\)</span>ある。どちらも、半分、また半分と切って、A4やB4になる。</p>
+<p>A判は、ドイツの規格がもとで、今は国際規格になっている。日本のB判は、江戸時代の「美濃紙」という和紙の大きさがもとになっている。</p>
+<div class="try-box"><span class="try-label">考えてみよう</span><p>A5とB6は、どちらが大きいだろう。大切なポイントの2つを使って、説明してみよう。</p></div>
+<p>ただの四角い紙に見えて、どれだけ半分にしても形がくずれない。そのひみつが<span class="nw">\(\sqrt{2}\)</span>だ。次にプリントを配られたら、A4かB4か、当ててみてほしい。</p>
+<h2>参考資料</h2>
+<ul class="source-list">
+<li><a href="https://www.gojo.co.jp/gallery/base" target="_blank" rel="noopener noreferrer">紙の豆知識（五條製紙）</a></li>
+<li><a href="https://www.kokuyo.com/stationery/category/notebook-paper/notebook/12802/" target="_blank" rel="noopener noreferrer">キャンパスノート B5 A罫・7mm 30枚（コクヨ）</a></li>
+<li><a href="https://www.fujifilm.com/fb/ja/support/colorprint/howto/basic/paper-10" target="_blank" rel="noopener noreferrer">かみの基礎講座：共通の決め事 ～サイズ～（富士フイルムビジネスイノベーション）</a></li>
+<li><a href="https://www.cl.cam.ac.uk/~mgk25/iso-paper.html" target="_blank" rel="noopener noreferrer">International standard paper sizes（Markus Kuhn、ケンブリッジ大学のサイト）</a></li>
+<li><a href="https://kikakurui.com/p/P0138-1998-01.html" target="_blank" rel="noopener noreferrer">JIS P 0138：1998 紙加工仕上寸法</a></li>
+</ul>
+</div>
+<div class="series-nav"><a href="society-05.html">&larr; 前の回：クラス40人、誕生日が同じ人がいる確率は？「誕生日のパラドックス」</a><a href="society-07.html">次の回：行き80km、帰り20kmなら、平均は時速50km？ アクアラインの渋滞と「平均の速さ」 &rarr;</a></div>
+<div class="article-footer"><a class="back-link" href="../">&larr; 数学演習室に戻る</a></div>
+</article></body></html>

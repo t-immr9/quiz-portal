@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>行き80km、帰り20kmなら、平均は時速50km？ アクアラインの渋滞と「平均の速さ」｜数学と社会</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+<script defer src="../vendor/katex/katex.min.js"></script>
+<script defer src="../vendor/katex/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],strict:false})"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@500;700;900&family=Noto+Sans+JP:wght@400;500;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#10233d;--panel:#17335a;--grid-line:rgba(140,178,224,.14);--paper:#eef2f7;--paper-dim:#dbe3ee;--orange:#ff7a3d;--orange-dim:#c85f2c;--yellow:#ffcc33;--ink-text:#16233a;--paper-sub:#55637c}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:linear-gradient(var(--grid-line) 1px,transparent 1px) 0 0/40px 40px,linear-gradient(90deg,var(--grid-line) 1px,transparent 1px) 0 0/40px 40px,var(--ink);color:var(--paper);font-family:'Noto Sans JP',sans-serif;line-height:1.9}a{color:var(--orange)}
+.topbar{position:sticky;top:0;z-index:10;background:rgba(16,35,61,.96);backdrop-filter:blur(4px);border-bottom:1px solid #2c4f7c;padding:12px 20px}.topbar-inner{max-width:760px;margin:0 auto;font-family:'JetBrains Mono',monospace;font-size:.8rem}.topbar a{color:#9fb6d6;text-decoration:none}.topbar a:hover{color:#fff}
+.article{max-width:760px;margin:0 auto;padding:0 20px 100px}.eyecatch-wrap{margin:28px 0 0;border-radius:6px;overflow:hidden;border:1px solid #2c4f7c;background:var(--panel);min-height:180px}.eyecatch-wrap img{width:100%;height:auto;object-fit:cover;display:block}.article-meta{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:22px 0 10px}.pill{font-family:'JetBrains Mono',monospace;font-size:.7rem;letter-spacing:.06em;text-transform:uppercase;color:var(--orange);border:1px solid var(--orange-dim);border-radius:20px;padding:4px 12px}.article-date{font-family:'JetBrains Mono',monospace;font-size:.78rem;color:#7f96b8}
+h1.article-title{font-family:'Zen Kaku Gothic New',sans-serif;font-weight:900;font-size:clamp(1.6rem,4vw,2.3rem);color:#fff;margin:0 0 8px;letter-spacing:.01em}p.article-lead{color:#c3d2e6;font-size:1rem;margin:0 0 8px;max-width:60ch}.article-body{margin-top:36px}.article-body h2{font-family:'Zen Kaku Gothic New',sans-serif;font-weight:700;font-size:1.3rem;color:#fff;margin:44px 0 16px;padding-left:14px;border-left:4px solid var(--orange)}.article-body p{color:#dbe6f4;font-size:.98rem;margin:0 0 18px}.article-body strong{color:#fff}
+figure.inline-figure{margin:28px 0;padding:0}figure.inline-figure img{width:100%;border-radius:6px;border:1px solid #2c4f7c;display:block;background:var(--paper)}figure.inline-figure figcaption{font-size:.8rem;color:#7f96b8;margin-top:8px;text-align:center}.try-box{background:var(--paper);color:var(--ink-text);border-radius:6px;padding:20px 22px;margin:28px 0;box-shadow:0 3px 0 rgba(0,0,0,.18);border:1px solid var(--paper-dim)}.try-box .try-label{font-family:'JetBrains Mono',monospace;font-size:.7rem;letter-spacing:.06em;color:var(--orange-dim);text-transform:uppercase;display:block;margin-bottom:8px}.try-box p,.try-box li{color:var(--ink-text);font-size:.92rem}.try-box strong{color:var(--ink-text)}.try-box p{margin:0 0 10px}.try-box p:last-child{margin-bottom:0}.try-box ul{margin:8px 0 0;padding-left:1.4em}.try-box li{margin:6px 0;font-weight:500}.try-box li::marker{color:var(--orange-dim)}
+.calc-table{width:100%;border-collapse:collapse;margin:20px 0;font-family:'JetBrains Mono',monospace;font-size:.92rem}.calc-table td{padding:8px 10px;border-bottom:1px solid #2c4f7c}.calc-table td:first-child{color:#c3d2e6}.calc-table td:last-child{text-align:right;font-weight:600;color:#fff}.calc-table tr.highlight td{color:var(--orange);font-weight:700}.formula{font-family:'JetBrains Mono',monospace}.source-list{font-size:.82rem;color:#9fb6d6;padding-left:1.4em}.source-list li{margin-bottom:8px}.series-nav{margin-top:44px;padding-top:20px;border-top:1px solid #2c4f7c;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}.series-nav a,.back-link{font-family:'Zen Kaku Gothic New',sans-serif;font-weight:700;font-size:.86rem;text-decoration:none;color:#9fb6d6;border:1px solid #2c4f7c;border-radius:20px;padding:8px 16px}.series-nav a:hover,.back-link:hover{color:#fff;border-color:var(--orange)}.article-footer{margin-top:32px;padding-top:24px;border-top:1px solid #2c4f7c;display:flex;justify-content:center}
+
+/* 式(KaTeX) */
+.eq{font-size:1.2rem;text-align:center;margin:22px 0;color:#fff;overflow-x:auto;overflow-y:hidden}
+.article-body .katex{font-size:1.08em}
+.calc-table.wide td{text-align:right}.calc-table.wide td:first-child{text-align:left}
+.calc-table tr.head td{color:#7f96b8;font-size:.78rem;font-weight:500}
+/* 式の途中で改行しない */
+.nw{white-space:nowrap}
+/* 答えの開閉 */
+.try-box details{margin-top:14px;border-top:1px dashed var(--paper-dim);padding-top:10px}.try-box summary{cursor:pointer;font-weight:700;color:var(--orange-dim)}.try-box details p{margin:4px 0}
+/* 式の途中で改行しない */
+.nw{white-space:nowrap}
+@media(max-width:640px){.article{padding:0 16px 72px}h1.article-title{font-size:1.5rem}.article-body h2{font-size:1.15rem;margin:36px 0 12px}.calc-table{font-size:.82rem}.calc-table td{padding:7px 5px}.eyecatch-wrap{min-height:120px}}
+</style></head><body>
+<div class="topbar"><div class="topbar-inner"><a href="../">&larr; 数学演習室に戻る</a></div></div>
+<article class="article">
+<div class="eyecatch-wrap"><img src="../images/columns/society-07-eyecatch.webp" alt="アクアラインの行きは車が1台すいすい走り、帰りは車が7台つながって渋滞している絵。「行き80km、帰り20kmなら、平均は時速50km？」と書いてある" decoding="async"></div>
+<div class="article-meta"><span class="pill">数学と社会</span><span class="article-date">第7回</span><span class="article-date">2027.01</span></div>
+<h1 class="article-title">行き80km、帰り20kmなら、平均は時速50km？ アクアラインの渋滞と「平均の速さ」</h1>
+<p class="article-lead">アクアラインを、車で往復するとします。行きはすいていて、時速80km。帰りは渋滞で、時速20km。往復の平均の速さは、時速何kmでしょうか。「80と20のまん中だから、時速50km」と思った人は、いませんか。</p>
+<div class="article-body">
+<h2>まず、計算しやすい数にする</h2>
+<p>東京湾アクアラインは、木更津と川崎を結ぶ、長さ15.1kmの道路だ。時速80kmは、この道路を設計するときに、もとにした速さである。混む時期には、「15kmの渋滞を抜けるのに約45分」という予測が出ることもある。45分は0.75時間だから、<span class="nw">\(15\div0.75\)</span>で、時速20kmになる。</p>
+<p>この記事では、片道を切りよく16kmとする。行きはずっと時速80km、帰りはずっと時速20kmで走ったと考える。本当の渋滞では、場所や時間によって速さが変わる。これは、計算のために簡単にした話だ。</p>
+<div class="try-box"><span class="try-label">まず予想しよう</span><p>往復の平均の速さは、次のどれだろう。</p>
+<ul><li>時速32km</li><li>時速40km</li><li>時速50km</li></ul></div>
+<h2>時間を出すと、答えが見える</h2>
+<p>平均の速さは、「全体の道のり÷全体の時間」で求める。だから、先に時間を出そう。</p>
+<table class="calc-table wide"><tr class="head"><td></td><td>道のり</td><td>速さ</td><td>かかる時間</td></tr><tr><td>行き</td><td>16km</td><td>時速80km</td><td><span class="nw">\(16\div80=0.2\)</span>時間（12分）</td></tr><tr><td>帰り</td><td>16km</td><td>時速20km</td><td><span class="nw">\(16\div20=0.8\)</span>時間（48分）</td></tr><tr><td>往復</td><td>32km</td><td>？</td><td>1時間（60分）</td></tr></table>
+<p>往復の32kmに、ちょうど1時間かかった。だから、平均の速さは<strong>時速32km</strong>だ。50kmより、ずっと遅い。</p>
+<h2>遅いほうに引っぱられる</h2>
+<p>どうして、まん中の50kmにならないのだろう。1時間の中身を見てみよう。時速80kmで走ったのは、12分だけ。残りの48分は、時速20kmだった。遅い時間のほうが、4倍も長い。だから平均は、長く続いた「時速20km」のほうへ引っぱられる。</p>
+<figure class="inline-figure"><img src="../images/columns/society-07-figure.webp" alt="往復の道のりと時間をくらべた2本の帯。道のりは行き16km、帰り16kmで半分ずつ。時間は行き12分、帰り48分で、帰りが4倍長い" loading="lazy" decoding="async"><figcaption>道のりは半分ずつでも、時間は帰りのほうが4倍長い</figcaption></figure>
+<p>では、50kmになるのは、どんなときか。それは、同じ「時間」ずつ走ったときだ。時速80kmで30分走ると40km、時速20kmで30分走ると10km。合わせて1時間で50km進むから、平均は時速50kmになる。</p>
+<figure class="inline-figure"><img src="../images/columns/society-07-figure2.webp" alt="同じ時間ずつ走ったときの2本の帯。時間は30分と30分で半分ずつ。道のりは時速80kmで40km、時速20kmで10km、合わせて50km" loading="lazy" decoding="async"><figcaption>同じ時間ずつ走ると、平均はちょうどまん中の時速50kmになる</figcaption></figure>
+<div class="try-box"><span class="try-label">大切なポイント</span><ul><li>同じ<strong>時間</strong>ずつ走るなら、速さをたして2でわればよい。</li><li>同じ<strong>道のり</strong>を走るなら、時間を出してから計算する。往復は、こちらだ。</li></ul></div>
+<h2>道のりが分からなくても</h2>
+<p>片道が16kmでなくても、答えは同じだ。1kmだけ行って、帰ってくるとしよう。1kmにかかる時間は「1÷速さ」、つまり速さの<strong>逆数</strong>になる。行きは80分の1時間、帰りは20分の1時間だ。この2つをたす。</p>
+<div class="eq">\[ \frac{1}{80}+\frac{1}{20}=\frac{5}{80}=\frac{1}{16} \]</div>
+<p>往復の2kmに、16分の1時間かかる。<span class="nw">\(2\div\frac{1}{16}=32\)</span>で、やはり時速32kmだ。長い道のりも、この1kmの往復のくり返しと考えられるから、平均は変わらない。逆数を使うこの平均には、「調和平均」という名前がある。</p>
+<div class="try-box"><span class="try-label">やってみよう</span><p>駅まで2km。行きは自転車で時速12km、帰りは自転車を押して歩いて、時速4km。往復の平均の速さは？</p>
+<details><summary>答え</summary><p>行きは10分、帰りは30分。4kmに40分かかるから、時速6kmだ。12と4のまん中の、時速8kmではない。</p></details></div>
+<div class="try-box"><span class="try-label">考えてみよう</span><p>帰りが時速20kmのままだと、行きをどれだけ速くしても、往復の平均は時速40kmに届かない。なぜだろう。ヒントは、帰りだけでかかる48分だ。</p></div>
+<p>「平均」と聞くと、たして2でわりたくなる。でも、速さの平均で先に見るのは、時間だ。次に家族の車で渋滞にはまったら、進んだ道のりとかかった時間から、平均の速さを計算してみてほしい。</p>
+<h2>参考資料</h2>
+<ul class="source-list">
+<li><a href="https://www.pref.chiba.lg.jp/doukei/aqualine/aqualinegaiyou/" target="_blank" rel="noopener noreferrer">東京湾アクアラインの概要（千葉県）</a></li>
+<li><a href="https://jafmate.jp/car/traffic_topics_20261225_1200215.html" target="_blank" rel="noopener noreferrer">【首都高・東京湾アクアライン】年末年始の渋滞予測2026-2027年、1月2日は最大27km、通過に約3時間（JAF Mate）</a></li>
+</ul>
+</div>
+<div class="series-nav"><a href="society-06.html">&larr; 前の回：A4とB5、大きいのはどっち？ 半分に折っても形が変わらない紙のひみつ</a><span></span></div>
+<div class="article-footer"><a class="back-link" href="../">&larr; 数学演習室に戻る</a></div>
+</article></body></html>

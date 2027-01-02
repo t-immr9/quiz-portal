@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>AIは坂を下りながら学ぶ 「接線の傾き」が、まちがいを減らす道しるべになる｜なぜ学ぶ？数学のつながり</title>
+<link rel="stylesheet" href="../../vendor/katex/katex.min.css">
+<link rel="stylesheet" href="motion.css">
+<style>
+/* 式の途中で改行しない */
+.nw{white-space:nowrap}
+/* 図3 の数字とボタン(この回だけ) */
+#n-ai{display:grid;grid-template-columns:auto 1fr;gap:2px 16px;margin:12px 0 0;font-size:16px;line-height:1.7}
+#n-ai dt{color:var(--mut)}#n-ai dd{margin:0;font-weight:700;font-variant-numeric:tabular-nums}#n-ai .an{color:var(--b);font-size:19px}
+#m-ai{min-height:1.85em;margin:6px 0 0;color:var(--c);font-weight:700}
+#fig-ai button:disabled{opacity:.5;cursor:default}
+</style>
+</head>
+<body>
+<div class="topbar"><div class="topbar-inner"><a href="../../">&larr; 数学演習室に戻る</a></div></div>
+<article class="article">
+<div class="article-meta"><span class="pill">なぜ学ぶ？数学のつながり</span><span class="article-date">第6回・数学Ⅱ（微分法・積分法）</span></div>
+<h1 class="article-title">AIは坂を下りながら学ぶ<br>「接線の傾き」が、まちがいを減らす道しるべになる</h1>
+<p class="article-lead">霧で何も見えない山の上に、立っているとします。谷底まで下りたいとき、たよりになるのは、足もとの傾きだけです。実はAIも、これとよく似たやり方で学びます。その「傾き」を出すのが、数学Ⅱの微分です。</p>
+<div class="article-body">
+
+<div class="box"><b>この記事で分かること</b><ul><li>傾きの正と負が、進む向きを教えてくれること</li><li>傾きを使って、グラフの谷底を探す方法</li><li>AIが、まちがいを減らしていくしくみ</li></ul></div>
+
+<h2>1. 中学からのつながり：傾きは「道しるべ」</h2>
+<p>中学の一次関数では、傾きが正なら右上がり、負なら右下がりでした。曲線では、場所によって傾きが変わります。そこで、その場所の<b>接線の傾き</b>を、微分で求めます（第4回でくわしく見ました）。</p>
+<p><span class="nw">\(y=x^2\)</span> を微分すると、<span class="nw">\(2x\)</span> です。<span class="nw">\(x=3\)</span> での傾きは 6、<span class="nw">\(x=-2\)</span> での傾きは −4。谷底の <span class="nw">\(x=0\)</span> では、傾きも 0 です。</p>
+<p>ここからは、この傾きを、進む向きを決める「道しるべ」として使います。</p>
+<ul><li><b>傾きが正（右上がり）：</b> 左へ進むと、下る</li><li><b>傾きが負（右下がり）：</b> 右へ進むと、下る</li></ul>
+<p>どちらも、傾きの符号と反対の向きです。</p>
+<figure class="fig">
+<figcaption>図1　傾きが正なら左へ、負なら右へ。進む向きは、傾きの符号と反対</figcaption>
+<p class="look"><b>見るところ</b>接線の傾きの符号と、矢印の向き</p>
+<p class="guess"><b>予想</b>\(x=1\) なら、右と左のどちらへ進むと下る？</p>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-label="y＝x²のグラフ。x＝3では傾きが6で正なので左へ、x＝−2では傾きが−4で負なので右へ進むと、傾き0の谷底へ下る" style="display:block;width:100%;height:auto" font-family="'Hiragino Sans','Hiragino Kaku Gothic ProN','Noto Sans JP','Noto Sans CJK JP','Yu Gothic','Meiryo',sans-serif" font-weight="700">
+<rect x="0" y="0" width="800" height="600" rx="0" fill="#fbfaf7" />
+<line x1="60" y1="500" x2="740" y2="500" stroke="#5b6475" stroke-width="4"/>
+<line x1="685" y1="122" x2="685" y2="500" stroke="#5b6475" stroke-width="3" stroke-dasharray="8 8"/>
+<line x1="210" y1="332" x2="210" y2="500" stroke="#5b6475" stroke-width="3" stroke-dasharray="8 8"/>
+<polyline points="96.0,69.9 101.1,84.1 106.1,98.1 111.2,111.9 116.3,125.4 121.3,138.6 126.4,151.6 131.5,164.4 136.5,177.0 141.6,189.3 146.7,201.3 151.7,213.2 156.8,224.7 161.9,236.1 166.9,247.2 172.0,258.1 177.1,268.7 182.1,279.1 187.2,289.3 192.3,299.2 197.3,308.9 202.4,318.3 207.5,327.5 212.5,336.5 217.6,345.2 222.7,353.7 227.7,361.9 232.8,369.9 237.9,377.7 242.9,385.2 248.0,392.5 253.1,399.5 258.1,406.3 263.2,412.9 268.3,419.2 273.3,425.3 278.4,431.2 283.5,436.8 288.5,442.2 293.6,447.3 298.7,452.2 303.7,456.9 308.8,461.3 313.9,465.5 318.9,469.4 324.0,473.1 329.1,476.6 334.1,479.8 339.2,482.8 344.3,485.5 349.3,488.1 354.4,490.3 359.5,492.4 364.5,494.1 369.6,495.7 374.7,497.0 379.7,498.1 384.8,498.9 389.9,499.5 394.9,499.9 400.0,500.0 405.1,499.9 410.1,499.5 415.2,498.9 420.3,498.1 425.3,497.0 430.4,495.7 435.5,494.1 440.5,492.4 445.6,490.3 450.7,488.1 455.7,485.5 460.8,482.8 465.9,479.8 470.9,476.6 476.0,473.1 481.1,469.4 486.1,465.5 491.2,461.3 496.3,456.9 501.3,452.2 506.4,447.3 511.5,442.2 516.5,436.8 521.6,431.2 526.7,425.3 531.7,419.2 536.8,412.9 541.9,406.3 546.9,399.5 552.0,392.5 557.1,385.2 562.1,377.7 567.2,369.9 572.3,361.9 577.3,353.7 582.4,345.2 587.5,336.5 592.5,327.5 597.6,318.3 602.7,308.9 607.7,299.2 612.8,289.3 617.9,279.1 622.9,268.7 628.0,258.1 633.1,247.2 638.1,236.1 643.2,224.7 648.3,213.2 653.3,201.3 658.4,189.3 663.5,177.0 668.5,164.4 673.6,151.6 678.7,138.6 683.7,125.4 688.8,111.9 693.9,98.1 698.9,84.1 704.0,69.9" fill="none" stroke="#1d2433" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="135" y="100" style="font-size:36px;fill:#1d2433" text-anchor="start">y ＝ x²</text>
+<line x1="628" y1="273.2" x2="704" y2="71.6" stroke="#c8382d" stroke-width="7"/>
+<line x1="143.5" y1="214.4" x2="276.5" y2="449.6" stroke="#c8382d" stroke-width="7"/>
+<circle cx="685" cy="122" r="14" fill="#c8382d"/>
+<circle cx="210" cy="332" r="14" fill="#c8382d"/>
+<circle cx="400" cy="500" r="14" fill="#2f6fed"/>
+<text x="685" y="540" style="font-size:34px;fill:#1d2433" text-anchor="middle">3</text>
+<text x="210" y="540" style="font-size:34px;fill:#1d2433" text-anchor="middle">−2</text>
+<text x="640" y="120" style="font-size:36px;fill:#c8382d" text-anchor="end">傾き 6（正）</text>
+<text x="630" y="166" style="font-size:34px;fill:#18805a" text-anchor="end">左へ進むと下る</text>
+<line x1="625" y1="205" x2="529.2" y2="205" stroke="#18805a" stroke-width="11"/><polygon points="495.0,205.0 530.2,183.9 530.2,226.1" fill="#18805a"/>
+<text x="250" y="300" style="font-size:36px;fill:#c8382d" text-anchor="start">傾き −4（負）</text>
+<text x="255" y="346" style="font-size:34px;fill:#18805a" text-anchor="start">右へ進むと下る</text>
+<line x1="268" y1="385" x2="363.8" y2="385" stroke="#18805a" stroke-width="11"/><polygon points="398.0,385.0 362.8,406.1 362.8,363.9" fill="#18805a"/>
+<text x="400" y="560" style="font-size:36px;fill:#2f6fed" text-anchor="middle">谷底：傾き 0</text>
+</svg>
+</figure>
+
+<h2>2. 傾きをたよりに、谷底へ</h2>
+<p>進み方の決まりは、1つだけです。</p>
+<div class="fm"><b>新しい <span class="nw">\(x\)</span> ＝ 今の <span class="nw">\(x\)</span> − 0.1 × 傾き</b></div>
+<p>0.1 は、歩幅を決める数です。<span class="nw">\(y=x^2\)</span> の上を、<span class="nw">\(x=3\)</span> から始めてみましょう。</p>
+<div class="tw"><table><tr><th></th><th>今の <span class="nw">\(x\)</span></th><th>傾き <span class="nw">\(2x\)</span></th><th>0.1×傾き</th><th>新しい <span class="nw">\(x\)</span></th></tr><tr><td>1歩目</td><td>3</td><td>6</td><td>0.6</td><td>2.4</td></tr><tr><td>2歩目</td><td>2.4</td><td>4.8</td><td>0.48</td><td>1.92</td></tr><tr><td>3歩目</td><td>1.92</td><td>3.84</td><td>0.384</td><td>1.536</td></tr></table></div>
+<p>谷底の 0 に近づいていきます。谷底に近いほど傾きがゆるいので、1歩も自然に小さくなります。</p>
+<p>では、歩幅を大きくすれば、早く着くでしょうか。0.1 を 1 に変えると、<span class="nw">\(3-1\times6=-3\)。</span>谷底を飛びこえました。次は <span class="nw">\(-3-1\times(-6)=3\)</span> で、元の場所です。3 と −3 を行ったり来たりして、いつまでも谷底に着きません。</p>
+<figure class="fig">
+<figcaption>図2　歩幅が大きすぎると、谷底を飛びこえてしまう</figcaption>
+<p class="look"><b>見るところ</b>となりの丸との間の長さ</p>
+<p class="guess"><b>予想</b>右の図で、もう1歩進むと、どこへ行く？</p>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 560" role="img" aria-label="y＝x²のグラフを2つならべた図。左は0.1×傾きずつ進み、x＝3から谷底へ近づく。右は1×傾きずつ進み、3と−3を行ったり来たりする" style="display:block;width:100%;height:auto" font-family="'Hiragino Sans','Hiragino Kaku Gothic ProN','Noto Sans JP','Noto Sans CJK JP','Yu Gothic','Meiryo',sans-serif" font-weight="700">
+<rect x="0" y="0" width="800" height="560" rx="0" fill="#fbfaf7" />
+<line x1="400" y1="20" x2="400" y2="540" stroke="#d5d8de" stroke-width="3"/>
+<line x1="18" y1="430" x2="382" y2="430" stroke="#5b6475" stroke-width="3"/>
+<polyline points="28.4,92.4 31.3,103.6 34.1,114.5 37.0,125.3 39.8,135.9 42.7,146.3 45.6,156.6 48.4,166.6 51.3,176.4 54.1,186.1 57.0,195.6 59.9,204.8 62.7,213.9 65.6,222.9 68.4,231.6 71.3,240.1 74.2,248.5 77.0,256.6 79.9,264.6 82.7,272.4 85.6,280.0 88.5,287.4 91.3,294.6 94.2,301.6 97.0,308.5 99.9,315.1 102.8,321.6 105.6,327.9 108.5,334.0 111.3,339.9 114.2,345.6 117.1,351.1 119.9,356.5 122.8,361.6 125.6,366.6 128.5,371.4 131.4,376.0 134.2,380.4 137.1,384.6 139.9,388.6 142.8,392.5 145.7,396.1 148.5,399.6 151.4,402.9 154.2,406.0 157.1,408.9 160.0,411.6 162.8,414.2 165.7,416.5 168.5,418.7 171.4,420.6 174.3,422.4 177.1,424.0 180.0,425.4 182.8,426.6 185.7,427.7 188.6,428.5 191.4,429.2 194.3,429.6 197.1,429.9 200.0,430.0 202.9,429.9 205.7,429.6 208.6,429.2 211.4,428.5 214.3,427.7 217.2,426.6 220.0,425.4 222.9,424.0 225.7,422.4 228.6,420.6 231.5,418.7 234.3,416.5 237.2,414.2 240.0,411.6 242.9,408.9 245.8,406.0 248.6,402.9 251.5,399.6 254.3,396.1 257.2,392.5 260.1,388.6 262.9,384.6 265.8,380.4 268.6,376.0 271.5,371.4 274.4,366.6 277.2,361.6 280.1,356.5 282.9,351.1 285.8,345.6 288.7,339.9 291.5,334.0 294.4,327.9 297.2,321.6 300.1,315.1 303.0,308.5 305.8,301.6 308.7,294.6 311.5,287.4 314.4,280.0 317.3,272.4 320.1,264.6 323.0,256.6 325.8,248.5 328.7,240.1 331.6,231.6 334.4,222.9 337.3,213.9 340.1,204.8 343.0,195.6 345.9,186.1 348.7,176.4 351.6,166.6 354.4,156.6 357.3,146.3 360.2,135.9 363.0,125.3 365.9,114.5 368.7,103.6 371.6,92.4" fill="none" stroke="#1d2433" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="200" y="50" style="font-size:38px;fill:#1d2433" text-anchor="middle">0.1 × 傾き</text>
+<text x="200" y="530" style="font-size:38px;fill:#18805a" text-anchor="middle">谷底に近づく</text>
+<text x="44" y="468" style="font-size:34px;fill:#5b6475" text-anchor="middle">−3</text>
+<text x="200" y="468" style="font-size:34px;fill:#5b6475" text-anchor="middle">0</text>
+<text x="356" y="468" style="font-size:34px;fill:#5b6475" text-anchor="middle">3</text>
+<line x1="418" y1="430" x2="782" y2="430" stroke="#5b6475" stroke-width="3"/>
+<polyline points="428.4,92.4 431.3,103.6 434.1,114.5 437.0,125.3 439.8,135.9 442.7,146.3 445.6,156.6 448.4,166.6 451.3,176.4 454.1,186.1 457.0,195.6 459.9,204.8 462.7,213.9 465.6,222.9 468.4,231.6 471.3,240.1 474.2,248.5 477.0,256.6 479.9,264.6 482.7,272.4 485.6,280.0 488.5,287.4 491.3,294.6 494.2,301.6 497.0,308.5 499.9,315.1 502.8,321.6 505.6,327.9 508.5,334.0 511.3,339.9 514.2,345.6 517.1,351.1 519.9,356.5 522.8,361.6 525.6,366.6 528.5,371.4 531.4,376.0 534.2,380.4 537.1,384.6 539.9,388.6 542.8,392.5 545.7,396.1 548.5,399.6 551.4,402.9 554.2,406.0 557.1,408.9 560.0,411.6 562.8,414.2 565.7,416.5 568.5,418.7 571.4,420.6 574.3,422.4 577.1,424.0 580.0,425.4 582.8,426.6 585.7,427.7 588.6,428.5 591.4,429.2 594.3,429.6 597.1,429.9 600.0,430.0 602.9,429.9 605.7,429.6 608.6,429.2 611.4,428.5 614.3,427.7 617.2,426.6 620.0,425.4 622.9,424.0 625.7,422.4 628.6,420.6 631.5,418.7 634.3,416.5 637.2,414.2 640.0,411.6 642.9,408.9 645.8,406.0 648.6,402.9 651.5,399.6 654.3,396.1 657.2,392.5 660.1,388.6 662.9,384.6 665.8,380.4 668.6,376.0 671.5,371.4 674.4,366.6 677.2,361.6 680.1,356.5 682.9,351.1 685.8,345.6 688.7,339.9 691.5,334.0 694.4,327.9 697.2,321.6 700.1,315.1 703.0,308.5 705.8,301.6 708.7,294.6 711.5,287.4 714.4,280.0 717.3,272.4 720.1,264.6 723.0,256.6 725.8,248.5 728.7,240.1 731.6,231.6 734.4,222.9 737.3,213.9 740.1,204.8 743.0,195.6 745.9,186.1 748.7,176.4 751.6,166.6 754.4,156.6 757.3,146.3 760.2,135.9 763.0,125.3 765.9,114.5 768.7,103.6 771.6,92.4" fill="none" stroke="#1d2433" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="600" y="50" style="font-size:38px;fill:#1d2433" text-anchor="middle">1 × 傾き</text>
+<text x="600" y="530" style="font-size:38px;fill:#c8382d" text-anchor="middle">行ったり来たり</text>
+<text x="444" y="468" style="font-size:34px;fill:#5b6475" text-anchor="middle">−3</text>
+<text x="600" y="468" style="font-size:34px;fill:#5b6475" text-anchor="middle">0</text>
+<text x="756" y="468" style="font-size:34px;fill:#5b6475" text-anchor="middle">3</text>
+<circle cx="251.12" cy="400.04" r="10" fill="#2f6fed"/>
+<circle cx="263.9" cy="383.19" r="10" fill="#2f6fed"/>
+<circle cx="279.87" cy="356.86" r="10" fill="#2f6fed"/>
+<circle cx="299.84" cy="315.72" r="10" fill="#2f6fed"/>
+<circle cx="324.8" cy="251.44" r="10" fill="#2f6fed"/>
+<circle cx="356" cy="151" r="15" fill="#c8382d"/>
+<text x="336" y="162" style="font-size:34px;fill:#c8382d" text-anchor="end">はじめ</text>
+<line x1="732" y1="137" x2="487" y2="137" stroke="#c8382d" stroke-width="6"/><polygon points="468.0,137.0 488.0,125.0 488.0,149.0" fill="#c8382d"/>
+<line x1="468" y1="177" x2="713" y2="177" stroke="#c8382d" stroke-width="6"/><polygon points="732.0,177.0 712.0,189.0 712.0,165.0" fill="#c8382d"/>
+<circle cx="756" cy="151" r="15" fill="#c8382d"/>
+<circle cx="444" cy="151" r="12" fill="#2f6fed"/>
+<text x="745" y="112" style="font-size:34px;fill:#c8382d" text-anchor="end">はじめ</text>
+</svg>
+</figure>
+
+<h2>3. AIは「まちがいの坂」を下りる</h2>
+<p>ここからが本題です。入れた数を <span class="nw">\(a\)</span> 倍して答えるだけの、とても小さなAIを考えます。2 を入れたら、6 と答えてほしい。はじめは <span class="nw">\(a=1\)</span> なので、答えは 2。大まちがいです。</p>
+<p>まちがいの大きさ <span class="nw">\(E\)</span> を、「答えと正解のずれの2乗」で表します。2乗すると、ずれが正でも負でも、0以上の数になるからです。AIの答えは <span class="nw">\(2a\)</span> なので、</p>
+<div class="fm">\[ E=(2a-6)^2=4a^2-24a+36 \]</div>
+<p>これは <span class="nw">\(a\)</span> の2次関数です。グラフは谷の形で、谷底では、まちがいが 0 になります。つまり、<b>まちがいを減らすことが、谷底を探すことに変わりました。</b></p>
+<p><span class="nw">\(E\)</span> を <span class="nw">\(a\)</span> で微分すると、<span class="nw">\(8a-24\)。</span>あとは、2章と同じです。<span class="nw">\(a=1\)</span> での傾きは −16 なので、<span class="nw">\(1-0.1\times(-16)=2.6\)</span> に直します。</p>
+<div class="tw"><table><tr><th>直した回数</th><th><span class="nw">\(a\)</span></th><th>AIの答え <span class="nw">\(2a\)</span></th><th>まちがい <span class="nw">\(E\)</span></th><th>傾き</th></tr><tr><td>0回</td><td>1</td><td>2</td><td>16</td><td>−16</td></tr><tr><td>1回</td><td>2.6</td><td>5.2</td><td>0.64</td><td>−3.2</td></tr><tr><td>2回</td><td>2.92</td><td>5.84</td><td>約0.026</td><td>−0.64</td></tr><tr><td>3回</td><td>2.984</td><td>5.968</td><td>約0.001</td><td>−0.128</td></tr></table></div>
+<figure class="fig" id="fig-ai">
+<figcaption>図3　AIが、まちがいの坂を下りる</figcaption>
+<p class="look"><b>見るところ</b>AIの答えの数字</p>
+<p class="guess"><b>予想</b>1歩目と2歩目、大きく動くのはどちら？</p>
+<svg viewBox="0 0 360 272" role="img" aria-label="まちがいEのグラフ（谷の形）の上を、赤い点がa＝1から1歩ずつ下り、谷底のa＝3に近づく図"></svg>
+<div class="ctl"><button type="button" id="b-ai">1歩進む</button><button type="button" id="r-ai">はじめにもどす</button></div>
+<dl id="n-ai" aria-live="polite"><dt>直した回数</dt><dd></dd><dt>a</dt><dd></dd><dt>AIの答え（正解は 6）</dt><dd class="an"></dd><dt>まちがい E</dt><dd></dd><dt>傾き</dt><dd></dd></dl>
+<p id="m-ai" role="status"></p>
+<p class="sm">aを直すたびに、AIの答えが正解の6に近づく</p>
+</figure>
+<p>AIに教えたのは、正解の 6 だけです。<span class="nw">「\(a\)</span> は 3 だよ」とは教えていません。それでも、傾きをたよりに直すうちに、答えは 6 に近づきました。これが、AIが学ぶしくみの、いちばん小さな形です。</p>
+
+<h2>4. 本当のAIでは</h2>
+<p>このやり方を<b>勾配降下法</b>といいます。「勾配」は、傾きのことです。今のAIによく使われる「ニューラルネットワーク」も、この方法をもとにして学びます。</p>
+<p>さっきの例なら、<span class="nw">\(2a=6\)</span> を解けば、すぐに <span class="nw">\(a=3\)</span> と分かります。それでも坂を下りるのは、本当のAIでは、直す数がとても多いからです。2020年に発表された「GPT-3」という文章のAIでは、約1750億個もあります。一度に解いて決めるのはむずかしいので、傾きを見ながら、少しずつ直すのです。直す数がたくさんあるときの傾きは、大学で学ぶ「偏微分」で求めます。</p>
+<p>ただし、谷は1つとは限りません。浅い谷に入って、もっと深い谷に着けないこともあります。そこで、歩幅や、始める場所を変えるなどの工夫をします。</p>
+<div class="box"><b>一言でまとめると</b><br>傾きは、求めて終わりの数ではありません。次にどちらへ進めばよいかを、教えてくれる数です。その小さな1歩のくり返しが、AIの学びにつながっています。</div>
+<div class="box"><b>考えてみよう</b><br>① 2章で、<span class="nw">\(x=-2\)</span> から始めると、1歩目は右と左のどちらへ進む？<br>② 3章のAIで、<span class="nw">\(a=5\)</span> から始めると、1回直したあとの <span class="nw">\(a\)</span> はいくつ？<br>③ 2章の 0.1 を 1.1 に変えると、<span class="nw">\(x\)</span> はどうなっていく？</div>
+<h2>参考資料</h2>
+<ul class="source-list">
+<li><a href="https://www.mext.go.jp/content/20200609-mxt_jogai01-000007843_007.pdf" target="_blank" rel="noopener noreferrer">高等学校情報科「情報Ⅱ」教員研修用教材 第3章後半（文部科学省、PDF）</a></li>
+<li><a href="https://developers.google.com/machine-learning/crash-course/linear-regression/gradient-descent?hl=ja" target="_blank" rel="noopener noreferrer">線形回帰：勾配降下法（Google 機械学習集中講座）</a></li>
+<li><a href="https://developers.google.com/machine-learning/crash-course/linear-regression/gradient-descent-exercise?hl=ja" target="_blank" rel="noopener noreferrer">線形回帰：勾配降下法の演習（Google 機械学習集中講座）</a></li>
+<li><a href="https://cvw.cac.cornell.edu/SciML/mlp/gradient-descent" target="_blank" rel="noopener noreferrer">Gradient Descent（コーネル大学、英語）</a></li>
+<li><a href="https://arxiv.org/abs/2005.14165" target="_blank" rel="noopener noreferrer">Language Models are Few-Shot Learners（GPT-3の論文、英語）</a></li>
+</ul>
+</div>
+<div class="series-nav"><a href="05-gojohou.html">&larr; 前の回へ：ユークリッドの互除法</a><span></span></div>
+<div class="article-footer"><a class="back-link" href="../../">&larr; 数学演習室に戻る</a></div>
+</article>
+<script src="../../vendor/katex/katex.min.js"></script>
+<script src="../../vendor/katex/contrib/auto-render.min.js"></script>
+<script src="motion.js"></script>
+<script>
+(function () {
+'use strict';
+const { S } = MF;
+MF.math();
+
+/* 図3 入れた数を a 倍するAI。まちがい E＝(2a−6)²、傾き 8a−24、新しい a ＝ a − 0.1 × 傾き */
+const err = a => (2 * a - 6) ** 2, slope = a => 8 * a - 24;
+const LAST = 3, A = [1];
+for (let i = 0; i < LAST; i++) A.push(A[i] - 0.1 * slope(A[i]));
+const P = MF.plot({ x: [0, 6], y: [0, 40], box: [36, 12, 308, 212] });
+const txt = (v, d) => String(+v.toFixed(d)).replace('-', '−');           // 2.60 → 2.6、マイナスは「−」
+const go = document.getElementById('b-ai'), back = document.getElementById('r-ai');
+const cells = document.querySelectorAll('#n-ai dd'), msg = document.getElementById('m-ai');
+
+const F = MF.fig('fig-ai', {
+  params: { n: { value: 0 }, a: { value: A[0] } },                        // n:直した回数、a:赤い点の今の場所
+  draw(F) {
+    const a = F.p.a, X = P.X, Y = P.Y, tan = v => err(a) + slope(a) * (v - a);
+    let s = MF.axes(P, { x: { step: 1 }, y: { step: 10 } });
+    s += S.path(S.fn(err, 0, 6, 120, P), 'fg', 3);
+    s += S.line(X(3), Y(27.5), X(3), Y(6.5), 'a', 1.8, 'stroke-dasharray="5 4"');
+    s += S.label(X(3), Y(36.5), '赤い点が、今の場所', 'b', 'middle') + S.label(X(3), Y(29), '谷底：a ＝ 3', 'a', 'middle');
+    A.slice(0, F.p.n).forEach(v => { s += S.dot(X(v), Y(err(v)), 5, 'a') + S.dot(X(v), Y(err(v)), 3, 'card'); });
+    s += S.line(X(a - 0.5), Y(tan(a - 0.5)), X(a + 0.5), Y(tan(a + 0.5)), 'b', 2.5) + S.dot(X(a), Y(err(a)), 7, 'b');
+    s += S.label(X(3), 264, '横：a　縦：まちがい E', 'fg', 'middle');
+    return { svg: s };
+  }
+});
+
+/* 下の数字は、ボタンを押したときに1回だけ書きかえる(点がすべっている間は変えない) */
+function show() {
+  const n = F.p.n, a = A[n];
+  [n + '回', txt(a, 3), txt(2 * a, 3), (n > 1 ? '約' : '') + txt(err(a), n > 1 ? 3 : 2), txt(slope(a), 3)].forEach((t, i) => { cells[i].textContent = t; });
+  msg.textContent = n >= LAST ? '谷底（a ＝ 3）のすぐ近くまで来ました' : '';
+  go.disabled = n >= LAST;
+}
+let raf = 0;
+function put(a) { F.set('a', a); F.draw(); }
+/* 1歩進む:0.6秒かけて、曲線の上をすべる。「動きを減らす」設定では、すぐ次の場所へ移す */
+go.addEventListener('click', () => {
+  if (F.p.n >= LAST) return;
+  cancelAnimationFrame(raf);
+  F.set('n', F.p.n + 1);
+  show();
+  const from = F.p.a, to = A[F.p.n];
+  if (MF.RM.matches) { put(to); return; }
+  let t0 = null;
+  const step = t => {
+    if (t0 === null) t0 = t;
+    const k = Math.min(1, (t - t0) / 600);
+    put(k < 1 ? from + (to - from) * k * k * (3 - 2 * k) : to);
+    if (k < 1) raf = requestAnimationFrame(step);
+  };
+  raf = requestAnimationFrame(step);
+});
+back.addEventListener('click', () => {
+  cancelAnimationFrame(raf);
+  F.set('n', 0);
+  show();
+  put(A[0]);
+});
+show();
+})();
+</script>
+</body>
+</html>
